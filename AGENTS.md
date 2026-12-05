@@ -5,17 +5,17 @@
 ## 硬性边界
 
 - 只写静态资源。不要引入打包器、框架、Node 构建流程或 `node_modules`；改完直接刷新浏览器就能看到效果。
-- 不实现后端能力。`/play/`、`/downloads/*`、`/api/*` 由 `feedback-server` 提供（在 `.cn` 上），`/shared/` 与 `/api/community/*` 由独立的 community-field 服务提供；这里只写指向它们的链接，不要在本仓库放同名目录去"接管"这些路径。
+- 不实现后端能力。`/play/`、`/api/*` 由 `feedback-server` 提供（在 `.cn` 上），`/shared/` 与 `/api/community/*` 由独立的 community-field 服务提供；这里只写指向它们的链接，不要在本仓库放同名目录去"接管"这些路径。
 - 新增上线文件必须同时加进 `scripts/stage.sh` 的白名单，否则不会出现在 `dist/` 里。
 - 不动 `analytics.js` 的接口路径与事件名（`apk_download`、`web_launch`、加载成功等）。后端在 `/play/` 的 HTML 里注入同一个文件，改动会同时影响落地页与游戏内统计。
 
 ## 域名与链接规则
 
 - **canonical / og:url / og:image / hreflang / sitemap / robots 的 `Sitemap:` 一律用 `https://game.supuzz.com`**（主站）。
-- **游戏与下载必须用 `https://game.supuzz.cn/...` 绝对地址**（Pages 没有反向代理，写成 `/play/` 会 404）。
+- **游戏必须用 `https://game.supuzz.cn/...` 绝对地址**（Pages 没有反向代理，写成 `/play/` 会 404）。
 - 普通页面之间的跳转仍用根路径（`/guide.html`），因为两个域名都是同一份文件树。
 - `sitemap.xml` 只能列 `game.supuzz.com` 同源页面（Google 要求 `<loc>` 与 sitemap 同 host）；`/play/` 在 `.cn` 上，靠站内链接发现，不要写进 `.com` 的 sitemap。改页面时同步更新 `<lastmod>`。
-- `.cn` 上除 `/play/`、`/downloads/`、`/api/`、`/shared/`、`/analytics.js`、`/release.json` 外一律 301 到 `.com`。往 `.cn` 加任何"需要在 .cn 直接打开"的路径，都要先改 `ops/nginx/littlefield.inc`。
+- `.cn` 上除 `/play/`、`/api/`、`/shared/`、`/analytics.js`、`/release.json` 外一律 301 到 `.com`。往 `.cn` 加任何"需要在 .cn 直接打开"的路径，都要先改 `ops/nginx/littlefield.inc`。
 
 ## 品牌命名
 
@@ -41,10 +41,10 @@
 - 全站共享 `site.css`；`comic.css` 是漫画风覆盖层，加载在 `site.css` 之后，改视觉优先改这里。
 - 玩法长文共用 `stories.css`；图鉴页用 `guide.js`。
 - 图片放 `assets/`，新增图片先压到合适尺寸并补进 `assets/README.md` 的来源说明。
-- 首页与图鉴页都有 `data-game-event` 埋点属性，新增下载/游玩按钮时沿用 `apk_download` / `web_launch`，不要自造事件名。
+- 首页与图鉴页都有 `data-game-event="web_launch"` 埋点属性，新增游玩按钮时沿用该事件名，不要自造。`apk_download` 仅为历史事件保留，页面已不再提供 APK 下载。
 - 页面上的版本号、按钮禁用态都由 `site.js` 拉 `/release.json` 决定。这个接口挂在 `.cn`，跨域取；取不到时按钮会**保持置灰**（不是样式坏了）。改 `site.js` 或 Nginx 时务必保留这条路径。
 - 每个可收藏页面都要带完整图标组：根目录 `/favicon.ico`、`/assets/favicon-16x16.png`、`/assets/favicon-32x32.png`、`/assets/apple-touch-icon.png` 与 `/manifest.json`（英文页用 `/en/manifest.json`）。只声明 SVG 图标时，部分浏览器和收藏夹不会显示图标；新增页面照抄首页 `<head>`。
-- `/shared/` 由 Nginx 直接托管，后端不会注入统计。游戏构建里的 `shared-analytics.js` 只在路径以 `/shared/` 开头时加载本站 `/analytics.js`；`/play/` 仍由服务端注入。不要改成无条件加载，否则 `/play/` 会重复上报 PV，离线 APK 也会尝试请求统计接口。
+- `/shared/` 由 Nginx 直接托管，后端不会注入统计。游戏构建里的 `shared-analytics.js` 只在路径以 `/shared/` 开头时加载本站 `/analytics.js`；`/play/` 仍由服务端注入。不要改成无条件加载，否则 `/play/` 会重复上报 PV。
 - `.com` 上的埋点是跨域上报，依赖 `game.supuzz.cn` 的 Nginx 放行 `OPTIONS`；不要顺手把 `ops/nginx/littlefield.inc` 里那三个 `limit_except` 改回只允许 POST。
 
 ## 提交前自检

@@ -5,15 +5,15 @@
 #
 # 分工：
 #   静态落地页（本仓库） -> Nginx 直接读磁盘
-#   /play/ 与 /downloads/ -> feedback-server(127.0.0.1:8080)
-#   /api/*                -> feedback-server(127.0.0.1:8080)
+#   /play/               -> feedback-server(127.0.0.1:8080)
+#   /api/*               -> feedback-server(127.0.0.1:8080)
 
 # 静态站点根目录，对应 scripts/deploy.sh 的 DEPLOY_REMOTE_PATH
 root /var/www/littlefield;
 index index.html;
 
 # ------------------------------------------------------------------
-# 动态：网页版游戏与 APK 下载，仍由后端提供
+# 动态：网页版游戏，仍由后端提供
 # ------------------------------------------------------------------
 location = /play {
     return 301 /play/;
@@ -28,15 +28,6 @@ location /play/ {
     proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_read_timeout 120s;
-}
-location /downloads/ {
-    limit_except GET HEAD { deny all; }
-    proxy_pass http://127.0.0.1:8080/game/downloads/;
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $remote_addr;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_read_timeout 300s;
 }
 
 # ------------------------------------------------------------------
@@ -137,7 +128,7 @@ location ~* ^/assets/.*\.(svg|jpe?g|png|webp|gif|ico)$ {
     add_header Cache-Control "public, max-age=604800" always;
     try_files $uri =404;
 }
-# 落地页用 /release.json 判断 APK/网页版是否已发布，据此解除按钮的禁用态。
+# 落地页用 /release.json 判断网页版是否已发布，据此解除按钮的禁用态。
 # 它必须能从这里取到，否则按钮会一直是灰的；.com（Pages）上跨域来取，后端已带 CORS。
 location = /release.json {
     limit_except GET HEAD { deny all; }

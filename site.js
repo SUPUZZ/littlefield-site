@@ -3,20 +3,20 @@
   // 介绍页有中英两版，这里用到的提示文案跟着 <html lang> 走，别让英文页漏出中文。
   const COPY = {
     'zh-CN': {
-      noApk: 'APK 尚未发布', pending: '上传后开放下载', failed: '暂时无法获取发布信息，请稍后刷新',
+      pending: '等待发布', failed: '暂时无法获取发布信息，请稍后刷新',
       communitySoon: '共享体验 · 即将开放', communityReady: '进入共享世界',
       communityPendingNote: '共享服务尚未部署，入口会在服务上线后自动开放。',
       communityReadyNote: '体验模式 · 服务器统一地图与公库 · 不是实时联机'
     },
     en: {
-      noApk: 'APK not released yet', pending: 'Available once uploaded', failed: 'Release info unavailable — please refresh',
+      pending: 'Waiting for release', failed: 'Release info unavailable — please refresh',
       communitySoon: 'Shared Field · Coming soon', communityReady: 'Enter the shared field',
       communityPendingNote: 'The shared server is not deployed yet; this entrance unlocks automatically when it is.',
       communityReadyNote: 'Preview mode · server-owned map and treasury · not real-time multiplayer'
     }
   };
   const copy = COPY[document.documentElement.lang] ?? COPY['zh-CN'];
-  // .com 是 GitHub Pages 上的纯静态站，发布信息与下载/游玩地址都在 .cn；
+  // .com 是 GitHub Pages 上的纯静态站，发布信息与游玩地址都在 .cn；
   // 返回的 url 是根路径，跨域时要补全，否则点下去会 404。
   const apiOrigin = location.hostname === 'game.supuzz.cn' ? '' : 'https://game.supuzz.cn';
   const absolute = url => /^https?:\/\//.test(url) ? url : apiOrigin + url;
@@ -52,25 +52,16 @@
   const applyRelease = release => {
     releaseInfo = release;
     const version = document.getElementById('release-version');
-    const size = document.getElementById('release-size');
-    if (version) version.textContent = release.apk ? release.apk.version : copy.noApk;
-    if (size) size.textContent = release.apk ? (release.apk.size / 1024 / 1024).toFixed(1) + ' MB' : copy.pending;
+    if (version) version.textContent = release.web ? release.web.version : copy.pending;
     document.querySelectorAll('[data-game-event]').forEach(link => {
       const isCommunity = link.dataset.community === '1';
-      const available = isCommunity ? communityReady : (link.dataset.gameEvent === 'apk_download' ? release.apk : release.web);
+      const available = isCommunity ? communityReady : release.web;
       link.setAttribute('aria-disabled', String(!available));
       if (available) {
-        if (isCommunity) {
-          link.href = communityHref();
-        } else {
-          const url = absolute(available.url);
-          link.href = link.dataset.gameEvent === 'web_launch' ? withLang(url) : url;
-        }
+        link.href = isCommunity ? communityHref() : withLang(absolute(available.url));
         link.removeAttribute('tabindex');
       }
     });
-    const checksum = document.querySelector('.checksum');
-    if (checksum) checksum.hidden = !release.apk;
     updateCommunityEntry();
   };
 
@@ -108,8 +99,8 @@
   }).catch(() => {
     const cached = readCache();
     if (cached) { applyRelease(cached); return; }
-    const size = document.getElementById('release-size');
-    if (size) size.textContent = copy.failed;
+    const version = document.getElementById('release-version');
+    if (version) version.textContent = copy.failed;
   });
 
   document.addEventListener('click', event => {

@@ -7,13 +7,13 @@
 | 域名 | 谁在伺服 | 角色 |
 | --- | --- | --- |
 | <https://game.supuzz.com/> | GitHub Pages（DNS `CNAME → supuzz.github.io`） | **官网**，canonical 指向这里 |
-| <https://game.supuzz.cn/> | 阿里云 ECS | 页面 301 到 `.com`；只保留游戏、下载、接口（游戏真正的容器） |
+| <https://game.supuzz.cn/> | 阿里云 ECS | 页面 301 到 `.com`；只保留游戏与接口（游戏真正的容器） |
 
 两边是同一份源码，push 后自动发 Pages；`.cn` 那份只在需要更新 `/analytics.js` 时手动发（见「发布」）。
 
 中文在根目录、英文在 `en/`。
 
-本仓库只负责**页面本身**：介绍页、田园图鉴、玩法长文、隐私政策、样式、图标与埋点脚本。游戏运行包、APK 下载、后台管理仍然由 `feedback-server`（`api.supuzz.cn`）提供，本仓库不包含任何后端代码。
+本仓库只负责**页面本身**：介绍页、田园图鉴、玩法长文、隐私政策、样式、图标与埋点脚本。游戏运行包与后台管理仍然由 `feedback-server`（`api.supuzz.cn`）提供，本仓库不包含任何后端代码。
 
 ## 技术形态
 
@@ -47,15 +47,13 @@
 
 ## 与后端的边界
 
-`.cn` 上仍然保留这四类路径（其余页面一律 301 到 `.com`），所以动态能力写成 `.cn` 的绝对地址：
+`.cn` 上仍然保留游戏、接口与共享体验路径（其余页面一律 301 到 `.com`），所以动态能力写成 `.cn` 的绝对地址：
 
 | 地址 | 用途 | 由谁提供 |
 | --- | --- | --- |
 | `https://game.supuzz.cn/play/` | 网页版游戏入口（当前加密发布包） | feedback-server |
-| `https://game.supuzz.cn/downloads/latest.apk` | APK 最新版下载（302 到固定版本） | feedback-server |
-| `https://game.supuzz.cn/downloads/latest.apk.sha256` | APK 校验值 | feedback-server |
-| `https://game.supuzz.cn/release.json` | 当前 APK/网页版版本；落地页据此解除按钮禁用 | feedback-server |
-| `https://game.supuzz.cn/api/game/events` | 下载/点击/加载事件埋点 | feedback-server |
+| `https://game.supuzz.cn/release.json` | 当前网页版版本；落地页据此解除按钮禁用 | feedback-server |
+| `https://game.supuzz.cn/api/game/events` | 点击/加载事件埋点 | feedback-server |
 | `https://game.supuzz.cn/api/game/support` 等 | 游戏内打赏、档案 | feedback-server |
 | `https://api.supuzz.cn/admin/*` | 后台（游戏发布、统计、打赏） | feedback-server，游戏域名上 404 |
 
@@ -64,7 +62,6 @@
 | 路径 | 为什么不能跳 |
 | --- | --- |
 | `/play/` | 游戏的真实 origin，存档、CSP 都绑在这里 |
-| `/downloads/*` | APK 由后端下发 |
 | `/api/*` | 埋点与游戏接口 |
 | `/analytics.js` | `/play/` 的 CSP 是 `script-src 'self'`，跳到 `.com` 会被拦掉 |
 | `/release.json` | 落地页靠它判断版本；取不到就一直是"按钮置灰"状态 |
@@ -96,7 +93,7 @@ python3 -m http.server 4173
 # 打开 http://127.0.0.1:4173/
 ```
 
-本地预览时指向 `.cn` 的游戏与下载链接会真的连到线上，其余资源都在本地。
+本地预览时指向 `.cn` 的游戏链接会真的连到线上，其余资源都在本地。
 
 ## 自检
 
@@ -129,11 +126,10 @@ Nginx 配置在 `ops/nginx/`，**不会自动下发**——改配置要手动替
 
 - 官网在 `game.supuzz.com`（Pages），游戏跑在 `game.supuzz.cn`（阿里云），两者是**不同 origin**。
 - 玩家存档（localStorage）绑定 `game.supuzz.cn`。**不要为了命名好看把它换到 `box.supuzz.com` 之类的新域名**——2026-11-02 评估过，会让约 155 台设备（30 天）的农场归零，已决定不迁。
-- Android 不受域名影响：游戏包内置在 APK 里，origin 是 `appassets.androidplatform.net`。
 
 ## 发布游戏新版本
 
-与改页面无关：登录 <https://api.supuzz.cn/admin/login> → **游戏发布**，上传 APK / 加密游戏 ZIP。落地页的下载与 `/play/` 入口会自动指向新版本，本仓库无需改动，也无需重新部署。
+与改页面无关：登录 <https://api.supuzz.cn/admin/login> → **游戏发布**，上传加密游戏 ZIP。版本号从 ZIP 内的 `version.txt` 自动读取，无需填写；落地页的版本号与 `/play/` 入口会自动指向新版本，本仓库无需改动，也无需重新部署。
 
 页面与游戏版本是两条独立的发布链路。
 

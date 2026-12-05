@@ -7,11 +7,11 @@
 | `game.supuzz.com` | 阿里云 ECS + Nginx（DNS 暂未切 Pages） | 站点根目录 `/var/www/littlefield` |
 | `game.supuzz.cn` | 阿里云 ECS + Nginx | 本目录的配置；页面 301 到 `.com` |
 
-`.cn` 现在只承担游戏与接口：`/play/`、`/downloads/`、`/api/`、`/analytics.js`、`/release.json`。其余路径在 `location /` 里按 `$host` 判断后 301 到 `.com`；`.com` 自身（DNS 切换前仍指向本机）不会进这个分支，所以不会循环。
+`.cn` 现在只承担游戏与接口：`/play/`、`/api/`、`/analytics.js`、`/release.json`。其余路径在 `location /` 里按 `$host` 判断后 301 到 `.com`；`.com` 自身（DNS 切换前仍指向本机）不会进这个分支，所以不会循环。
 
-`.cn` 上，`/` 由 Nginx 直接读 `/var/www/littlefield`，`/play/`、`/downloads/`、`/api/` 转发给 `feedback-server`。首次从"后端伺服静态页"切到"Nginx 读磁盘"分三步，**顺序不能反**（先把文件放上去，再改 Nginx，否则首页会 404）。
+`.cn` 上，`/` 由 Nginx 直接读 `/var/www/littlefield`，`/play/`、`/api/` 转发给 `feedback-server`。首次从"后端伺服静态页"切到"Nginx 读磁盘"分三步，**顺序不能反**（先把文件放上去，再改 Nginx，否则首页会 404）。
 
-> 移动端相关：`/play/` 与 `/downloads/` 的 `proxy_pass` 必须带 `/game/` 前缀（后端整个游戏插件挂在 `/game` 下）。写错会 404，且只有线上才暴露得出来。
+> 移动端相关：`/play/` 的 `proxy_pass` 必须带 `/game/` 前缀（后端整个游戏插件挂在 `/game` 下）。写错会 404，且只有线上才暴露得出来。
 
 ## 1. 放静态文件
 
@@ -69,12 +69,11 @@ curl -sI https://game.supuzz.cn/ | head -1                    # 200，来自静�
 curl -s  https://game.supuzz.cn/ | grep -o '<title>[^<]*'      # 中文标题
 curl -sI https://game.supuzz.cn/en/ | head -1                 # 200
 curl -sI https://game.supuzz.cn/play/ | head -1               # 200，后端
-curl -sI https://game.supuzz.cn/downloads/latest.apk | head -1 # 302 → 固定版本
 curl -sI https://game.supuzz.cn/admin | head -1               # 404
 curl -sI https://game.supuzz.com/ | head -1                   # 备用域名同样 200
 ```
 
-再打开页面点一次「下载 Android APK」和「打开网页版」，到 <https://api.supuzz.cn/admin/game> 确认 PV 与 `apk_download` / `web_launch` 事件仍在增长——`analytics.js` 换了伺服方，这一步必须实测。
+再打开页面点一次「打开网页版」，到 <https://api.supuzz.cn/admin/game> 确认 PV 与 `web_launch` 事件仍在增长——`analytics.js` 换了伺服方，这一步必须实测。
 
 ## 回滚
 
@@ -91,7 +90,7 @@ nginx -t && systemctl reload nginx
 新站稳定跑过一段时间后再做，交由 `feedback-server` 仓库处理：
 
 1. 删除 `game-site/` 目录；
-2. 移除 `src/game-publishing.ts` 里 `SITE_FILES` 白名单与 `/*`、`/en` 静态路由（`/play/`、`/downloads/`、`/api/` 全部保留）；
+2. 移除 `src/game-publishing.ts` 里 `SITE_FILES` 白名单与 `/*`、`/en` 静态路由（`/play/`、`/api/` 全部保留）；
 3. 去掉 `Dockerfile` 的 `COPY game-site`、`scripts/build-package.sh` 的 `cp -r game-site`；
 4. 更新 `GAME-DEPLOY.md`，说明页面改由本仓库发布。
 
