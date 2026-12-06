@@ -54,7 +54,8 @@
 | `https://game.supuzz.cn/play/` | 网页版游戏入口（当前加密发布包） | feedback-server |
 | `https://game.supuzz.cn/release.json` | 当前网页版版本；落地页据此解除按钮禁用 | feedback-server |
 | `https://game.supuzz.cn/api/game/events` | 点击/加载事件埋点 | feedback-server |
-| `https://game.supuzz.cn/api/game/play/*` | 游玩时长与农场搭建摘要 | feedback-server |
+| `https://game.supuzz.cn/api/game/play/*` | 游玩时长、搭建摘要与预览状态 | feedback-server |
+| `https://game.supuzz.cn/api/game/preview?token=...` | 后台只读游戏预览数据 | feedback-server |
 | `https://api.supuzz.cn/admin/*` | 后台（游戏发布、统计、玩家情况） | feedback-server，游戏域名上 404 |
 
 `.cn` 上不会被重定向、必须留在本机的只有：

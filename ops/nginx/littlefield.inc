@@ -117,6 +117,28 @@ location = /api/game/play/heartbeat {
     proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
 }
+location = /api/game/play/preview {
+    limit_except POST OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 2m;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+location = /api/game/preview {
+    limit_except GET OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 4k;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
 location = /api/game/play/build {
     limit_except POST OPTIONS { deny all; }
     limit_req zone=littlefield_analytics burst=20 nodelay;
