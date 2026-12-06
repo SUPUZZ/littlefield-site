@@ -58,7 +58,7 @@ location /api/community/ {
 # ------------------------------------------------------------------
 # 埋点与游戏 API
 # 落地页自 2026-11 起主域是 game.supuzz.com（GitHub Pages），埋点跨域上报，
-# 因此下面三个 location 必须放行 OPTIONS，否则浏览器预检会被 403 拦掉，
+# 因此下面的 location 必须放行 OPTIONS，否则浏览器预检会被 403 拦掉，
 # 页面能用但统计全丢。OPTIONS 由 @fastify/cors 直接应答 204。
 # ------------------------------------------------------------------
 location = /api/pageview {
@@ -88,17 +88,6 @@ location = /api/game/events {
     limit_req zone=littlefield_analytics burst=20 nodelay;
     limit_req_status 429;
     client_max_body_size 4k;
-    proxy_pass http://127.0.0.1:8080;
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $remote_addr;
-    proxy_set_header X-Forwarded-Proto $scheme;
-}
-location = /api/game/support {
-    limit_except GET POST OPTIONS { deny all; }
-    limit_req zone=littlefield_analytics burst=20 nodelay;
-    limit_req_status 429;
-    client_max_body_size 4m;
     proxy_pass http://127.0.0.1:8080;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
