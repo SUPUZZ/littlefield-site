@@ -25,9 +25,11 @@
 
 ## 页面与语言
 
-- 中文放在根目录，英文放在 `en/`，两边**结构对应**：`index.html` ↔ `en/index.html`，`guide.html` ↔ `en/guide.html`，`privacy.html` ↔ `en/privacy.html`。
-- 改中文页的可见文案时同步改英文页；链接不要跨语言串。
-- **进入游戏的链接必须显式带语言**：中文页 `.../play/?lang=zh-CN`，英文页 `.../play/?lang=en`。游戏的语言优先级是 `?lang` → localStorage → 浏览器语言 → 默认 zh-CN，不带参数时英文系统的人会直接进英文版。
+- 中文放在根目录，英文放在 `en/`，日文放在 `ja/`，三边**结构对应**：`index.html` ↔ `en/index.html` ↔ `ja/index.html`，`guide.html` / `changelog.html` / `privacy.html` 同理。导航栏三个模块固定为首页 / 田园图鉴 / 游戏更新日志；移动端收进 `.nav-menu`。
+- **顶栏与底栏是同一个组件**：`site-chrome.js` 统一渲染顶部工具栏和底部栏，两者共用 `.site-bar` 样式。页面里只留 `<div data-chrome="toolbar">` / `<div data-chrome="footer">` 占位（内含 `noscript` 静态链接做兜底），**不要在 HTML 里直接写 `<header>` / `<footer>`**。改菜单项、语言切换或游玩按钮只改组件，改样式只改 `.site-bar`。新增页面必须引入 `/site-chrome.js` 并放上两个占位。
+- 改中文页的可见文案时同步改英文页与日文页；链接不要跨语言串。
+- **进入游戏的链接必须显式带语言**：中文页 `.../play/?lang=zh-CN`，英文页 `.../play/?lang=en`。游戏本体只有 zh-CN / en 两种界面，日文页也用 `?lang=en` 并在 FAQ 说明；`site.js` 对 `html[lang="ja"]` 同样映射为 `en`。
+- 游戏语言优先级是 `?lang` → localStorage → 浏览器语言 → 默认 zh-CN，不带参数时英文系统的人会直接进英文版。
 - 新增可索引页面时：
   1. 在对应语言目录加 HTML；
   2. 更新 `sitemap.xml`（首页与图鉴带 `hreflang` 组，长文页面单独一条），并更新该页 `<lastmod>`；
@@ -42,8 +44,9 @@
 - 玩法长文共用 `stories.css`；图鉴页用 `guide.js`。
 - 图片放 `assets/`，新增图片先压到合适尺寸并补进 `assets/README.md` 的来源说明。
 - 首页与图鉴页都有 `data-game-event="web_launch"` 埋点属性，新增游玩按钮时沿用该事件名，不要自造。`apk_download` 仅为历史事件保留，页面已不再提供 APK 下载。
+- 移动端底部悬浮游玩条 `.mobile-download` 只放在三个首页（`<body class="has-mobile-download">`），内页不要加；CSS 靠这个 class 给首页底部留 110px 空间。游玩按钮仍走顶栏/底栏组件，内页不再单独放悬浮条。
 - 页面上的版本号、按钮禁用态都由 `site.js` 拉 `/release.json` 决定。这个接口挂在 `.cn`，跨域取；取不到时按钮会**保持置灰**（不是样式坏了）。改 `site.js` 或 Nginx 时务必保留这条路径。
-- 每个可收藏页面都要带完整图标组：根目录 `/favicon.ico`、`/assets/favicon-16x16.png`、`/assets/favicon-32x32.png`、`/assets/apple-touch-icon.png` 与 `/manifest.json`（英文页用 `/en/manifest.json`）。只声明 SVG 图标时，部分浏览器和收藏夹不会显示图标；新增页面照抄首页 `<head>`。
+- 每个可收藏页面都要带完整图标组：根目录 `/favicon.ico`、`/assets/favicon-16x16.png`、`/assets/favicon-32x32.png`、`/assets/apple-touch-icon.png` 与 `/manifest.json`（英文页用 `/en/manifest.json`，日文页用 `/ja/manifest.json`）。只声明 SVG 图标时，部分浏览器和收藏夹不会显示图标；新增页面照抄首页 `<head>`。
 - `/shared/` 由 Nginx 直接托管，后端不会注入统计。游戏构建里的 `shared-analytics.js` 只在路径以 `/shared/` 开头时加载本站 `/analytics.js`；`/play/` 仍由服务端注入。不要改成无条件加载，否则 `/play/` 会重复上报 PV。
 - `.com` 上的埋点是跨域上报，依赖 `game.supuzz.cn` 的 Nginx 放行 `OPTIONS`；不要顺手把 `ops/nginx/littlefield.inc` 里那三个 `limit_except` 改回只允许 POST。
 

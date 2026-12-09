@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#fff8e8">
+  <title>ゲーム更新履歴 · SUPUZZ 田园｜バージョン履歴</title>
+  <meta name="description" content="SUPUZZ 田园のゲーム更新履歴：v1.14 から v1.75 までの追加内容、改善、修正をバージョンごとに記録しています。">
+  <link rel="canonical" href="https://game.supuzz.com/ja/changelog.html">
+  <link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html">
+  <link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html">
+  <link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SUPUZZ 田园">
+  <meta property="og:title" content="ゲーム更新履歴 · SUPUZZ 田园｜バージョン履歴">
+  <meta property="og:description" content="ゲーム本体の追加内容、改善、修正をバージョンごとに記録しています。">
+  <meta property="og:url" content="https://game.supuzz.com/ja/changelog.html">
+  <meta property="og:image" content="https://game.supuzz.com/assets/farm-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SUPUZZ 田园：乡间小屋、菜田和农场伙伴">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/ja/manifest.json">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://game.supuzz.cn" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/stories.css">
+  <script defer src="/analytics.js"></script>
+  <script defer src="/site-chrome.js"></script>
+  <script defer src="/site.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://game.supuzz.com/ja/#website","url":"https://game.supuzz.com/ja/","name":"SUPUZZ 田园","inLanguage":"ja"},{"@type":"WebPage","@id":"https://game.supuzz.com/ja/changelog.html#webpage","url":"https://game.supuzz.com/ja/changelog.html","name":"ゲーム更新履歴 · SUPUZZ 田园｜バージョン履歴","inLanguage":"ja","isPartOf":{"@id":"https://game.supuzz.com/ja/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://game.supuzz.com/ja/"},{"@type":"ListItem","position":2,"name":"ゲーム更新履歴","item":"https://game.supuzz.com/ja/changelog.html"}]},{"@type":"ItemList","name":"ゲーム更新履歴","itemListElement":[{"@type":"ListItem","position":1,"name":"v1.75 · サンゴのクリックを修正し、余計な読み込み画面を削除","datePublished":"2026-12-09"},{"@type":"ListItem","position":2,"name":"v1.67 · 高画質 + 九地域の読み込み","datePublished":"2026-12-08"},{"@type":"ListItem","position":3,"name":"v1.54 · サンゴの土台を海水ブルーに戻す","datePublished":"2026-12-06"},{"@type":"ListItem","position":4,"name":"v1.14 · 海底のサンゴ群がやってきた","datePublished":"2026-12-05"}]}]}</script>
+  <link rel="stylesheet" href="/comic.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <div data-chrome="toolbar"><noscript><a href="/ja/">ホーム</a><a href="/ja/guide.html">フィールド図鑑</a><a href="/ja/changelog.html">ゲーム更新履歴</a><a href="/ja/privacy.html">プライバシー</a></noscript></div>
+  <main id="main" class="changelog wrap">
+    <nav class="crumbs" aria-label="パンくずリスト"><a href="/ja/">ホーム</a><span aria-hidden="true">/</span><span>ゲーム更新履歴</span></nav>
+    <ol class="changelog-list">
+      <li><time datetime="2026-12-09">2026-12-09</time><div><ul><li>起動と読み込みを集中改善。暗号化パケットの先読みとスクリプトの一括解析で、進捗バーは序盤に速く進み、準備が整うまで94%で止まります。</li><li>読み込み画面に七種類の軽い文言を追加し、切り替え間隔を遅くしました。ゲーム本体とは別に動くため、初期化が止まっても文言は切り替わります。</li><li>周辺エリアを画面の実際の表示範囲で読み込むため、回転・傾き・ズームでも未構築の縁が出ません。最初の画面は九エリアだけを生成し、共有農場の初回同期量を削減しました。</li><li>サンゴ、海扇、珊瑚丘を再度クリックできるように修正。読み込み完了後は空白のフェードを待たずにすぐゲームへ入ります。プレビュー表示も下部へ移動し、スマホ上部を隠さなくなりました。</li></ul></div></li>
+      <li><time datetime="2026-12-08">2026-12-08</time><div><ul><li>スマホで高画質描画（2048シャドウ、アンチエイリアス、全画面輪郭、高ピクセル比）を復活。描画予算を抑え、フレーム落ちが続くと解像度を自動で段階的に下げ、回復すれば戻します。</li><li>共有農場の性能を改善。画面外の魚や飛行動物はアニメーションを止め、同じ地域のサンゴの静的ジオメトリを少数のインスタンスメッシュに統合して描画呼び出しを削減しました。</li><li>エリア読み込みをカメラ周辺24×20のブロックに変更し、地図の移動やズーム時のみ切り替えます。範囲は画面の四隅を地面に投影して算出します。</li><li>見た目を調整：サンゴは季節ごとに色を変え、より落ち着いた色調に。建物は積雪量に応じた雪の帽子を表示し、研究所の屋根を修正。最小ズームを制限し、旧セーブの極端な縮小は自動で引き上げます。</li><li>最初の風景を春らしく再構成。花壇・路灯・ベンチを追加し、初回画面の動物はカニ1匹のみに。迎賓庭園から花壇とベンチを削除し、ペット欄では海洋生物を優先表示します。</li></ul></div></li>
+      <li><time datetime="2026-12-06">2026-12-06</time><div><ul><li>タコペットは這行・ジャンプを経て水中の浮遊巡遊へ。触手の曲線、尻尾の揺れ、目、アイコンを描き直し、横向きの大きい体と常に開いた白い目になりました。</li><li>マンタ、クラゲ、フグなどの海洋生物を追加し、ペット欄の「海洋生物」グループにまとめました。魚は同一种族で群れを作りつつ個体差を保持し、クラゲの触手は根元から先端まで波打ちます。</li><li>マンタは複数回の造型修正を実施。胸びれの左右対称、翼の左右方向への展開、上面と下面の配色を統一し、翼を扇状に動かしながら尻尾を左右に振って遊ぎます。</li><li>サンゴの配色は海域ごとの近い色に絞り、台座は明るくしたうえで海水色に戻しました。成熟後の繁殖は最大2片に抑制し、地図が珊瑚で埋まるのを防ぎます。</li><li>管理画面に閲覧専用の3D農場プレビューを追加。投げ銭と星球間ランキングを撤去し、設定からニックネーム編集を削除しました。利用時間と配置概要は后台へ同期されますが、完全なセーブデータは端末内に残ります。</li></ul></div></li>
+      <li><time datetime="2026-12-05">2026-12-05</time><div><ul><li>海底サンゴ群が登場。鹿角サンゴ、海扇、管状スポンジ、脳サンゴ、イソギンチャクなどを水中でも陸上でも設置できます。約10分で成長し、周囲が緑豊かなほどコイン収益が上がります。</li><li>成熟すると周囲へ繁殖を続け、母サンゴ1片につき最大6片まで。地図全体の上限はなく、広い地図ほど多くの珊瑚群を育てられます。</li></ul></div></li>
+    </ol>
+  </main>
+  <div data-chrome="footer"><noscript><a href="/ja/">ホーム</a><a href="/ja/guide.html">フィールド図鑑</a><a href="/ja/changelog.html">ゲーム更新履歴</a><a href="/ja/privacy.html">プライバシー</a></noscript></div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // 介绍页有中英两版，这里用到的提示文案跟着 <html lang> 走，别让英文页漏出中文。
+  // 介绍页有中英日三版，这里用到的提示文案跟着 <html lang> 走，别让英文页漏出别的语言。
   const COPY = {
     'zh-CN': {
       pending: '等待发布', failed: '暂时无法获取发布信息，请稍后刷新',
@@ -13,6 +13,12 @@
       communitySoon: 'Shared Field · Coming soon', communityReady: 'Enter the shared field',
       communityPendingNote: 'The shared server is not deployed yet; this entrance unlocks automatically when it is.',
       communityReadyNote: 'Preview mode · server-owned map and treasury · not real-time multiplayer'
+    },
+    ja: {
+      pending: '公開情報を確認中', failed: '公開情報を取得できませんでした。しばらくしてから更新してください',
+      communitySoon: 'シェア農場 · 近日公開', communityReady: 'シェア農場へ入る',
+      communityPendingNote: '共有サーバーはまだ稼働していません。公開後に入口が自動で開きます。',
+      communityReadyNote: '体験モード · サーバー上の共有マップと金庫 · リアルタイムの同時プレイではありません'
     }
   };
   const copy = COPY[document.documentElement.lang] ?? COPY['zh-CN'];
@@ -25,7 +31,9 @@
 
   // 进入游戏要带上当前页面语言：release.json 给的是裸路径 /play/，
   // 直接用它会把落地页的 ?lang= 丢掉，英文系统的人又会掉进英文版。
-  const pageLang = /^en/i.test(document.documentElement.lang || '') ? 'en' : 'zh-CN';
+  // 游戏本体只有 zh-CN / en；日语页显式用 en，避免日语浏览器落到中文界面。
+  const htmlLang = document.documentElement.lang || '';
+  const pageLang = /^ja/i.test(htmlLang) ? 'en' : (/^en/i.test(htmlLang) ? 'en' : 'zh-CN');
   const withLang = url => url + (url.includes('?') ? '&' : '?') + 'lang=' + pageLang;
   const communityHref = () => apiOrigin + '/shared/?community=1&lang=' + pageLang;
 

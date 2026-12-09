@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#fff8e8">
+  <title>Game Changelog · SUPUZZ Garden | Version History</title>
+  <meta name="description" content="SUPUZZ Garden game changelog: every release from v1.14 to v1.75 with new content, improvements and fixes.">
+  <link rel="canonical" href="https://game.supuzz.com/en/changelog.html">
+  <link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html">
+  <link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html">
+  <link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SUPUZZ Garden">
+  <meta property="og:title" content="Game Changelog · SUPUZZ Garden | Version History">
+  <meta property="og:description" content="Every game client release with new content, improvements and fixes.">
+  <meta property="og:url" content="https://game.supuzz.com/en/changelog.html">
+  <meta property="og:image" content="https://game.supuzz.com/assets/farm-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SUPUZZ 田园：乡间小屋、菜田和农场伙伴">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/en/manifest.json">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://game.supuzz.cn" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/stories.css">
+  <script defer src="/analytics.js"></script>
+  <script defer src="/site-chrome.js"></script>
+  <script defer src="/site.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://game.supuzz.com/en/#website","url":"https://game.supuzz.com/en/","name":"SUPUZZ Garden","inLanguage":"en"},{"@type":"WebPage","@id":"https://game.supuzz.com/en/changelog.html#webpage","url":"https://game.supuzz.com/en/changelog.html","name":"Game Changelog · SUPUZZ Garden | Version History","inLanguage":"en","isPartOf":{"@id":"https://game.supuzz.com/en/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://game.supuzz.com/en/"},{"@type":"ListItem","position":2,"name":"Game changelog","item":"https://game.supuzz.com/en/changelog.html"}]},{"@type":"ItemList","name":"Game Changelog","itemListElement":[{"@type":"ListItem","position":1,"name":"v1.75 · Coral clicks fixed, extra loading page removed","datePublished":"2026-12-09"},{"@type":"ListItem","position":2,"name":"v1.67 · HD visuals + nine-region loading","datePublished":"2026-12-08"},{"@type":"ListItem","position":3,"name":"v1.54 · Coral bases back to seawater blue","datePublished":"2026-12-06"},{"@type":"ListItem","position":4,"name":"v1.14 · The undersea coral cluster is here","datePublished":"2026-12-05"}]}]}</script>
+  <link rel="stylesheet" href="/comic.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div data-chrome="toolbar"><noscript><a href="/en/">Home</a><a href="/en/guide.html">Field guide</a><a href="/en/changelog.html">Game changelog</a><a href="/en/privacy.html">Privacy</a></noscript></div>
+  <main id="main" class="changelog wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><span>Game changelog</span></nav>
+    <ol class="changelog-list">
+      <li><time datetime="2026-12-09">2026-12-09</time><div><ul><li>Startup and loading were streamlined: encrypted bundles are prefetched and parsed in one pass, while the progress bar eases in and holds at 94% until the scene is truly ready.</li><li>Seven light loading lines now rotate more slowly, driven independently of the game bundle so they keep changing even if scene setup stalls.</li><li>Surrounding areas load from the actual screen footprint, so rotating, tilting and zooming no longer reveal unbuilt edges; the first frame builds only nine areas, cutting the shared-field sync cost.</li><li>Coral, sea fans and reef mounds can be clicked again, and the loading layer hides immediately instead of fading through a blank page. The preview hint moved to the bottom so it no longer covers the top of phones.</li></ul></div></li>
+      <li><time datetime="2026-12-08">2026-12-08</time><div><ul><li>High-quality rendering returned to phones (2048 shadows, antialiasing, full-screen outlines, higher pixel ratio), with a tighter pixel budget and automatic resolution scaling when frames drop.</li><li>Shared-field performance improved: off-screen fish and flying animals stop updating their animations, and coral geometry in each area is merged into a few instanced meshes to cut draw calls.</li><li>Areas now load in 24×20 tiles around the camera and switch only when the map moves or zooms instead of being corrected every frame; the footprint is projected from the screen corners.</li><li>Visual updates: coral changes color with the seasons in softer tones, buildings show snow caps by depth, and the research institute roof was fixed. Minimum zoom is capped and older saves with extreme zoom are lifted.</li><li>The opening scene was rebuilt with a spring setting, flowerbeds, lamps and benches; only one crab appears on the first screen, and the welcome garden lost its flowerbed and bench. Sea creatures move up in the pet list.</li></ul></div></li>
+      <li><time datetime="2026-12-06">2026-12-06</time><div><ul><li>The octopus pet evolved from crawling and hopping to free swimming: tentacle curves, tail sway, eyes and icons were all redrawn, ending with a larger side-view profile and permanently open white eyes.</li><li>Added manta rays, jellyfish and pufferfish under the pet list’s “Sea creatures” group. Fish now school by species while keeping individual sizes and speeds, and jellyfish tentacles ripple from root to tip.</li><li>Manta rays went through several shape fixes: symmetric pectoral fins, wings extended left and right, matching top and bottom colors, and swimming with flapping fins and a swaying tail.</li><li>Coral colors were narrowed to neighboring hues per reef, and bases were brightened then returned to seawater blue. Mature coral now spawns at most two children so the map does not fill up.</li><li>The admin panel gained a read-only 3D farm preview; tipping and the cross-world leaderboard were removed, and nickname editing left the settings page. Playtime and a layout summary sync to the backend while full saves stay on the device.</li></ul></div></li>
+      <li><time datetime="2026-12-05">2026-12-05</time><div><ul><li>Underwater coral reefs arrived: staghorn coral, sea fans, tube sponges, brain coral and anemones can be planted in water or on land. They mature in about ten minutes and earn more coins with greener surroundings.</li><li>Mature reefs keep spreading to nearby spots, up to six children per parent, with no map-wide cap — the bigger the map, the more reefs can grow.</li></ul></div></li>
+    </ol>
+  </main>
+  <div data-chrome="footer"><noscript><a href="/en/">Home</a><a href="/en/guide.html">Field guide</a><a href="/en/changelog.html">Game changelog</a><a href="/en/privacy.html">Privacy</a></noscript></div>
+</body>
+</html>

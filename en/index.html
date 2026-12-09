@@ -8,6 +8,7 @@
   <title>SUPUZZ Garden (Little Field) - Free Online Game</title>
   <meta name="description" content="A cozy creative world to build, explore, grow and play in your browser. Formerly known as Little Field.">
   <link rel="canonical" href="https://game.supuzz.com/en/">
+  <link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/">
   <link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/">
   <link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/">
@@ -21,6 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="SUPUZZ Garden: a country house, vegetable plots and farm friends">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:locale:alternate" content="zh_CN">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" sizes="any">
@@ -32,16 +34,14 @@
   <link rel="preload" as="image" href="/assets/farm-comic.jpg" fetchpriority="high">
   <link rel="stylesheet" href="/site.css">
   <script defer src="/analytics.js"></script>
+  <script defer src="/site-chrome.js"></script>
   <script defer src="/site.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://game.supuzz.com/en/#website","url":"https://game.supuzz.com/en/","name":"SUPUZZ Garden","alternateName":["SUPUZZ 田园"],"inLanguage":"en"},{"@type":"VideoGame","name":"SUPUZZ Garden","alternateName":["SUPUZZ 田园","Little Field","田野之间"],"slogan":"Create Your Little World","url":"https://game.supuzz.com/en/","inLanguage":"en","genre":["Simulation","Farming"],"playMode":["SinglePlayer"],"gamePlatform":["Web browser"],"publisher":{"@type":"Organization","name":"SUPUZZ","logo":{"@type":"ImageObject","url":"https://game.supuzz.com/assets/favicon-512.png","width":512,"height":512}},"description":"A cozy creative world to build, explore, grow and play. Formerly known as Little Field.","@id":"https://game.supuzz.com/en/#videogame","applicationCategory":"GameApplication","isAccessibleForFree":true,"image":"https://game.supuzz.com/assets/farm-preview.jpg","screenshot":"https://game.supuzz.com/assets/farm-comic.jpg","isPartOf":{"@id":"https://game.supuzz.com/en/#website"}}]}</script>
   <link rel="stylesheet" href="/comic.css">
 </head>
-<body>
+<body class="has-mobile-download">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="brand" href="/en/" aria-label="SUPUZZ Garden home"><img src="/assets/icon.svg" alt="" width="36" height="36"><span>SUPUZZ Garden<small>CREATE YOUR LITTLE WORLD</small></span></a>
-    <nav aria-label="Main navigation"><a href="#life">Farm life</a><a href="/en/guide.html">Field guide</a><a href="#questions">FAQ</a><a href="#community">Community</a><a class="nav-lang" href="/" hreflang="zh-CN" lang="zh-CN" title="切换到中文">中文</a><a class="nav-play" href="https://game.supuzz.cn/play/?lang=en" data-game-event="web_launch" aria-disabled="true" tabindex="-1"><span class="nav-play-full">Start farming</span><span class="nav-play-short">Play</span> <span aria-hidden="true">↗</span></a></nav>
-  </header>
+  <div data-chrome="toolbar"><noscript><a href="/en/">Home</a><a href="/en/guide.html">Field guide</a><a href="/en/changelog.html">Game changelog</a><a href="/en/privacy.html">Privacy</a></noscript></div>
   <main id="main">
     <section class="hero wrap">
       <div class="hero-copy">
@@ -129,7 +129,7 @@
       <details><summary>Is the game itself available in English?</summary><p>Yes — the game is fully bilingual alongside the website. It opens in your browser's language, and the globe button at the top right of the game switches between English and Chinese at any time; the choice is remembered on your device. Opening the game from these English pages starts it in English directly, and the <a href="/en/guide.html">field guide</a> lists every item in both languages.</p></details>
     </div></section>
   </main>
-  <footer class="wrap"><a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>SUPUZZ Garden<small>CREATE YOUR LITTLE WORLD</small></span></a><p>Keep a little time for a life that grows slowly.</p><div><a href="/en/guide.html">Field guide</a><a href="/en/privacy.html">Privacy</a><a href="/" hreflang="zh-CN" lang="zh-CN">中文</a><span>© 2026 SUPUZZ</span></div></footer>
+  <div data-chrome="footer"><noscript><a href="/en/">Home</a><a href="/en/guide.html">Field guide</a><a href="/en/changelog.html">Game changelog</a><a href="/en/privacy.html">Privacy</a></noscript></div>
   <div class="mobile-download"><a href="https://game.supuzz.cn/play/?lang=en" class="button primary" data-game-event="web_launch" aria-disabled="true" tabindex="-1">Open web version ↗</a></div>
 </body>
 </html>

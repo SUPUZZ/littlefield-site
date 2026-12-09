@@ -2,46 +2,90 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://game.supuzz.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/en/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/ja/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/guide.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/guide.html"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/en/guide.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/guide.html"/>
   </url>
   <url>
+    <loc>https://game.supuzz.com/ja/guide.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/guide.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/changelog.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/en/changelog.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/ja/changelog.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html"/>
+  </url>
+  <url>
     <loc>https://game.supuzz.com/farming-game.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://game.supuzz.com/farm-ipo.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://game.supuzz.com/why-stock-trades-lose.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://game.supuzz.com/money-basics-for-kids.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>

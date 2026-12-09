@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#fff8e8">
+  <title>游戏更新日志 · SUPUZZ 田园｜版本更新记录</title>
+  <meta name="description" content="SUPUZZ 田园游戏更新日志：按版本记录 v1.14 到 v1.75 的新增内容、体验优化与问题修复。">
+  <link rel="canonical" href="https://game.supuzz.com/changelog.html">
+  <link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html">
+  <link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html">
+  <link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SUPUZZ 田园">
+  <meta property="og:title" content="游戏更新日志 · SUPUZZ 田园｜版本更新记录">
+  <meta property="og:description" content="按版本记录游戏客户端的新增内容、体验优化与问题修复。">
+  <meta property="og:url" content="https://game.supuzz.com/changelog.html">
+  <meta property="og:image" content="https://game.supuzz.com/assets/farm-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SUPUZZ 田园：乡间小屋、菜田和农场伙伴">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://game.supuzz.cn" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/stories.css">
+  <script defer src="/analytics.js"></script>
+  <script defer src="/site-chrome.js"></script>
+  <script defer src="/site.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://game.supuzz.com/#website","url":"https://game.supuzz.com/","name":"SUPUZZ 田园","inLanguage":"zh-CN"},{"@type":"WebPage","@id":"https://game.supuzz.com/changelog.html#webpage","url":"https://game.supuzz.com/changelog.html","name":"游戏更新日志 · SUPUZZ 田园｜版本更新记录","inLanguage":"zh-CN","isPartOf":{"@id":"https://game.supuzz.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://game.supuzz.com/"},{"@type":"ListItem","position":2,"name":"游戏更新日志","item":"https://game.supuzz.com/changelog.html"}]},{"@type":"ItemList","name":"游戏更新日志","itemListElement":[{"@type":"ListItem","position":1,"name":"v1.75 · 修复珊瑚点击，去掉多余加载页","datePublished":"2026-12-09"},{"@type":"ListItem","position":2,"name":"v1.67 · 高清画面 + 九宫格区域加载","datePublished":"2026-12-08"},{"@type":"ListItem","position":3,"name":"v1.54 · 珊瑚底座改回海水蓝","datePublished":"2026-12-06"},{"@type":"ListItem","position":4,"name":"v1.14 · 海底珊瑚群来了","datePublished":"2026-12-05"}]}]}</script>
+  <link rel="stylesheet" href="/comic.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div data-chrome="toolbar"><noscript><a href="/">首页</a><a href="/guide.html">田园图鉴</a><a href="/changelog.html">游戏更新日志</a><a href="/privacy.html">隐私说明</a></noscript></div>
+  <main id="main" class="changelog wrap">
+    <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span>游戏更新日志</span></nav>
+    <ol class="changelog-list">
+      <li><time datetime="2026-12-09">2026-12-09</time><div><ul><li>启动与加载集中优化：加密包预取、脚本一次解析；进度条先快后慢，并停在 94% 直到场景真正准备好。</li><li>加载页加入七句轻快文案轮播，切换放慢；轮播独立于游戏主包，场景初始化卡住时也能继续切换。</li><li>周边区域按屏幕实际覆盖范围加载，旋转、倾斜、缩放都不会露出未建好的边缘；首屏只建九块区域，减少共享社区首次同步量。</li><li>修复珊瑚、海扇和珊瑚丘无法点击的问题；加载完成后直接进入游戏，不再等淡出页。预览提示移到底部，不再挡住手机顶部。</li></ul></div></li>
+      <li><time datetime="2026-12-08">2026-12-08</time><div><ul><li>手机端恢复高清渲染（2048 阴影、抗锯齿、全屏描边、高像素比），同时收紧渲染预算；持续掉帧时自动逐级降低分辨率，流畅后再逐步提高。</li><li>共享社区性能优化：看不到的鱼和飞行动物不再更新模型动画；同一地区的珊瑚静态几何合并为少量实例化网格，减少绘制调用。</li><li>区域加载改为镜头周围 24×20 的区块，只在地图移动或缩放时切换，不再每帧纠正；周边按屏幕四角投影计算范围。</li><li>视觉调整：珊瑚四季换色且更素雅，建筑按积雪厚度显示雪帽，研究所屋顶修正；限制最小缩放，旧存档里过小的缩放会自动抬高。</li><li>初始场景重做：春日小景、花坛路灯长椅，第一屏只留一只螃蟹，迎宾花园去掉花圃和长椅；宠物栏优先展示海洋生物。</li></ul></div></li>
+      <li><time datetime="2026-12-06">2026-12-06</time><div><ul><li>章鱼宠物从贴地爬行、跳跃逐步改为水中漂浮巡游，重做触手曲线、摆尾、眼睛和图标，最终呈侧视大体型与常开白眼珠。</li><li>新增魔鬼鱼、水母、河豚等海洋生物，统一归入宠物栏「海洋生物」分组；鱼群加入同种群体游动并保留个体差异，水母触手从根部到末端逐段波动。</li><li>魔鬼鱼经多轮造型修复：胸鳍左右对称、翼形改为左右展开、俯视与仰视配色一致，游动时扇动胸鳍并左右摆尾。</li><li>珊瑚配色收敛为同一海域的邻近色，底座先提亮再改回海水蓝；成熟后繁殖上限收紧到 2 片，避免地图被占满。</li><li>后台新增玩家农场的只读 3D 预览，只看不存；移除打赏入口与跨星球资源榜，设置页不再显示昵称编辑。前台使用时长与农场布局摘要会同步后台，完整存档仍保存在本机。</li></ul></div></li>
+      <li><time datetime="2026-12-05">2026-12-05</time><div><ul><li>海底珊瑚群上线：鹿角珊瑚、海扇、管状海绵、脑珊瑚、海葵等组成，水里和岸上都能种；约 10 分钟长成，附近绿化越好金币产出越高。</li><li>成熟后向周边持续繁殖，每片母珊瑚最多 6 片，不再有全场数量上限，地图越大能长出的珊瑚群越多。</li></ul></div></li>
+    </ol>
+  </main>
+  <div data-chrome="footer"><noscript><a href="/">首页</a><a href="/guide.html">田园图鉴</a><a href="/changelog.html">游戏更新日志</a><a href="/privacy.html">隐私说明</a></noscript></div>
+</body>
+</html>

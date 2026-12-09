@@ -11,7 +11,7 @@
 
 两边是同一份源码，push 后自动发 Pages；`.cn` 那份只在需要更新 `/analytics.js` 时手动发（见「发布」）。
 
-中文在根目录、英文在 `en/`。
+中文在根目录、英文在 `en/`、日文在 `ja/`；三语页面结构对应。顶栏与底栏由 `site-chrome.js` 统一渲染、共用样式的导航栏包含首页 / 田园图鉴 / 游戏更新日志三个模块，移动端折叠显示；页面里只保留 `data-chrome` 占位。
 
 本仓库只负责**页面本身**：介绍页、田园图鉴、玩法长文、隐私政策、样式、图标与埋点脚本。游戏运行包与后台管理仍然由 `feedback-server`（`api.supuzz.cn`）提供，本仓库不包含任何后端代码。
 
@@ -27,16 +27,19 @@
 .
 ├── index.html                  # 中文首页（落地页主体）
 ├── guide.html                  # 田园图鉴（种植/动物/经营说明）
+├── changelog.html              # 更新日志（官网页面改动，按日期）
 ├── guide.js                    # 图鉴页交互
 ├── farming-game.html           # 玩法长文
 ├── farm-ipo.html               # 玩法长文（资本市场）
 ├── why-stock-trades-lose.html  # 玩法长文
 ├── money-basics-for-kids.html  # 玩法长文
 ├── privacy.html                # 隐私政策
-├── en/                         # 英文版（index / guide / privacy）
+├── en/                         # 英文版（index / guide / changelog / privacy）
+├── ja/                         # 日文版（index / guide / changelog / privacy）
 ├── assets/                     # 图标与游戏截图（来源见 assets/README.md）
 ├── site.css / comic.css / stories.css
 ├── site.js                     # 首页与页面交互
+├── site-chrome.js              # 顶栏 + 底栏共用组件（页面里只留 data-chrome 占位）
 ├── analytics.js                # 访问与转化埋点
 ├── robots.txt / sitemap.xml
 ├── ops/nginx/                  # game.supuzz.cn 的 Nginx 配置与切换说明

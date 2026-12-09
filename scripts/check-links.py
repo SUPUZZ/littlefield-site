@@ -63,9 +63,10 @@ def resolve(page: str, url: str) -> str | None:
 
 def check_html() -> int:
     pages = sorted(p for p in os.listdir(ROOT) if p.endswith(".html"))
-    en_dir = os.path.join(ROOT, "en")
-    if os.path.isdir(en_dir):
-        pages += [f"en/{p}" for p in sorted(os.listdir(en_dir)) if p.endswith(".html")]
+    for folder in ("en", "ja"):
+        sub = os.path.join(ROOT, folder)
+        if os.path.isdir(sub):
+            pages += [f"{folder}/{p}" for p in sorted(os.listdir(sub)) if p.endswith(".html")]
 
     checked = 0
     for page in pages:
