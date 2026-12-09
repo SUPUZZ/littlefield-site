@@ -28,3 +28,7 @@
 .story-start p{flex-basis:100%;font-size:15px;line-height:1.9;margin:0 0 6px}
 .hero .eyebrow{letter-spacing:1px;line-height:1.9}
 @media(max-width:760px){.stories{padding-block:12px 48px}.stories .section-heading{display:block}.stories h2{font-size:30px}.stories .section-heading>p{margin-top:18px;min-width:0}.story-cards{grid-template-columns:1fr;gap:16px}.story-cards article{padding:24px}.story-cards h3{font-size:19px}.story{padding-block:16px 50px}.breadcrumbs{margin-bottom:32px}.story-intro{font-size:16px}.story-toc{padding:20px}.story h2{font-size:21px}.story section p{font-size:15px}.story-start{padding:22px}.story-start .button{width:100%}}
+
+/* 博客专栏页标题与长文标题保持同一节奏 */
+.stories .section-heading h1{font-family:Georgia,"STSong","SimSun",serif;font-size:38px;font-weight:500;line-height:1.5;letter-spacing:1px;margin:0}
+@media(max-width:760px){.stories .section-heading h1{font-size:30px}}

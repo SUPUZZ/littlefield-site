@@ -88,4 +88,52 @@
     <loc>https://game.supuzz.com/money-basics-for-kids.html</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
+  <url>
+    <loc>https://game.supuzz.com/blog.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/en/blog.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/ja/blog.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/blog-coral-reef.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-coral-reef.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/en/blog-coral-reef.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-coral-reef.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/ja/blog-coral-reef.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-coral-reef.html"/>
+  </url>
 </urlset>

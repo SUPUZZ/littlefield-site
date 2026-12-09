@@ -16,7 +16,7 @@
     'zh-CN': {
       prefix: '', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN',
       navLabel: '主导航', footerNavLabel: '页脚导航',
-      home: '首页', guide: '田园图鉴', changelog: '游戏更新日志', privacy: '隐私说明',
+      home: '首页', guide: '田园图鉴', changelog: '游戏更新日志', blog: '博客', privacy: '隐私说明',
       play: '开始种田', playShort: '开始', menuLabel: '打开菜单',
       tagline: '留一点时间，给慢慢生长的生活。',
       playLang: 'zh-CN',
@@ -28,7 +28,7 @@
     en: {
       prefix: '/en', brand: 'SUPUZZ Garden', brandSub: 'CREATE YOUR LITTLE WORLD',
       navLabel: 'Main navigation', footerNavLabel: 'Footer navigation',
-      home: 'Home', guide: 'Field guide', changelog: 'Game changelog', privacy: 'Privacy',
+      home: 'Home', guide: 'Field guide', changelog: 'Game changelog', blog: 'Blog', privacy: 'Privacy',
       play: 'Play now', playShort: 'Play', menuLabel: 'Open menu',
       tagline: 'A little time for a slower, greener life.',
       playLang: 'en',
@@ -40,7 +40,7 @@
     ja: {
       prefix: '/ja', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN',
       navLabel: 'メインナビゲーション', footerNavLabel: 'フッターナビゲーション',
-      home: 'ホーム', guide: 'フィールド図鑑', changelog: 'ゲーム更新履歴', privacy: 'プライバシー',
+      home: 'ホーム', guide: 'フィールド図鑑', changelog: 'ゲーム更新履歴', blog: 'ブログ', privacy: 'プライバシー',
       play: '遊ぶ', playShort: '遊ぶ', menuLabel: 'メニューを開く',
       tagline: 'ゆっくり育つ暮らしに、少しの時間を。',
       playLang: 'en', // 游戏本体只有 zh-CN / en，日语页显式走英文界面
@@ -51,7 +51,7 @@
     }
   };
 
-  const PORTABLE = { 'index.html': 1, 'guide.html': 1, 'changelog.html': 1, 'privacy.html': 1 };
+  const PORTABLE = { 'index.html': 1, 'guide.html': 1, 'changelog.html': 1, 'blog.html': 1, 'blog-coral-reef.html': 1, 'privacy.html': 1 };
 
   function currentFile() {
     const seg = location.pathname.replace(/\/+$/, '').split('/').pop() || 'index';
@@ -81,7 +81,7 @@
         '>' + label + '</a>';
     };
     return item('home', cfg.home) + item('guide', cfg.guide) + item('changelog', cfg.changelog) +
-      (withPrivacy ? item('privacy', cfg.privacy) : '');
+      (withPrivacy ? item('blog', cfg.blog) + item('privacy', cfg.privacy) : '');
   }
 
   function langLinks(cfg, file) {
