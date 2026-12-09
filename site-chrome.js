@@ -69,6 +69,7 @@
   function activeKey(file) {
     if (file === 'guide.html') return 'guide';
     if (file === 'changelog.html') return 'changelog';
+    if (file === 'blog.html' || file === 'blog-coral-reef.html') return 'blog';
     return file === 'index.html' ? 'home' : '';
   }
 
@@ -80,8 +81,8 @@
         linkFor(cfg.prefix, key + '.html') + '"' + (current ? ' aria-current="page"' : '') +
         '>' + label + '</a>';
     };
-    return item('home', cfg.home) + item('guide', cfg.guide) + item('changelog', cfg.changelog) +
-      (withPrivacy ? item('blog', cfg.blog) + item('privacy', cfg.privacy) : '');
+    return item('home', cfg.home) + item('blog', cfg.blog) + item('guide', cfg.guide) +
+      item('changelog', cfg.changelog) + (withPrivacy ? item('privacy', cfg.privacy) : '');
   }
 
   function langLinks(cfg, file) {

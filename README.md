@@ -11,7 +11,7 @@
 
 两边是同一份源码，push 后自动发 Pages；`.cn` 那份只在需要更新 `/analytics.js` 时手动发（见「发布」）。
 
-中文在根目录、英文在 `en/`、日文在 `ja/`；三语页面结构对应。顶栏与底栏由 `site-chrome.js` 统一渲染、共用样式的导航栏包含首页 / 田园图鉴 / 游戏更新日志三个模块，移动端折叠显示；页面里只保留 `data-chrome` 占位。博客专栏（`blog.html`）与文章同样有三语版本，入口放在三个首页的卡片和页脚，不挤占主导航的三个模块。
+中文在根目录、英文在 `en/`、日文在 `ja/`；三语页面结构对应。顶栏与底栏由 `site-chrome.js` 统一渲染、共用样式的导航栏包含首页 / 博客 / 田园图鉴 / 游戏更新日志四个模块，移动端折叠显示；页面里只保留 `data-chrome` 占位。博客专栏（`blog.html`）与文章同样有三语版本，入口放在主导航、三个首页的卡片和页脚。博客页面带完整 SEO（三语 hreflang、Article / FAQPage / ItemList 结构化数据、正文配图、要点速览与常见问题），sitemap 为文章页声明 image 扩展，`blog-feed.xml` 提供 Atom 订阅；三语文案与 feed 由 `scripts/gen_blog_pages.py` 统一生成。
 
 本仓库只负责**页面本身**：介绍页、田园图鉴、玩法长文、隐私政策、样式、图标与埋点脚本。游戏运行包与后台管理仍然由 `feedback-server`（`api.supuzz.cn`）提供，本仓库不包含任何后端代码。
 
@@ -30,6 +30,7 @@
 ├── changelog.html              # 游戏更新日志（按日期归纳客户端改动）
 ├── blog.html                   # 博客专栏页
 ├── blog-coral-reef.html        # 博客文章：搭建珊瑚海底世界
+├── blog-feed.xml               # 博客 Atom feed（三语文章）
 ├── guide.js                    # 图鉴页交互
 ├── farming-game.html           # 玩法长文
 ├── farm-ipo.html               # 玩法长文（资本市场）

@@ -167,3 +167,4 @@ html[lang="en"] .capital-threshold strong{font-size:clamp(28px,3vw,42px);letter-
 .community-ticket-note{font-family:Georgia,serif;font-style:italic;font-size:12px;color:#75846a;margin:16px 0 0;transform:rotate(-2deg)}
 @media(max-width:1100px){.community-preview{gap:28px;padding:34px 30px;margin-top:44px}.community-copy h2{font-size:36px}.community-ticket{padding:22px 20px}.community-number{font-size:50px}}
 @media(max-width:760px){.community-preview{grid-template-columns:1fr;gap:26px;padding:28px 22px;margin-top:34px;margin-bottom:0}.community-copy h2{font-size:31px}.community-intro{font-size:12px;line-height:1.95;margin-bottom:20px}.community-preview .button{width:100%;font-size:12px}.community-ticket{transform:none;box-shadow:6px 6px 0 #dbe4cc}.community-number{font-size:46px}.community-facts li{font-size:10px}.community-note{font-size:9px;line-height:1.6}}
+@media(min-width:761px) and (max-width:1100px){.nav-module{padding:8px 10px}}

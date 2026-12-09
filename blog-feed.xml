@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <title>SUPUZZ 田园 · 博客</title>
+  <subtitle>建造笔记与玩法文章：珊瑚海底世界、农场经营的思路与细节。</subtitle>
+  <id>https://game.supuzz.com/blog-feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://game.supuzz.com/blog-feed.xml"/>
+  <link rel="alternate" type="text/html" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
+  <updated>2026-12-09T00:00:00Z</updated>
+  <author><name>SUPUZZ</name><uri>https://game.supuzz.com/</uri></author>
+  <rights>© 2026 SUPUZZ</rights>
+  <entry xml:lang="zh-CN">
+    <title>如何搭建珊瑚海底世界，还有各种鱼</title>
+    <id>https://game.supuzz.com/blog-coral-reef.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-coral-reef.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-coral-reef.html" hreflang="ja"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary type="text">珊瑚海底世界怎么搭？从珊瑚种植、约 10 分钟长成 4×4 礁盘、四个生长阶段与最多 2 片繁殖，到小丑鱼、河豚、魔鬼鱼、水母的放置规则与环境分金币产出，一篇讲清 SUPUZZ 田园的海底建造顺序。</summary>
+    <category term="建造笔记"/>
+  </entry>
+  <entry xml:lang="en">
+    <title>How to build an undersea coral world — and fill it with fish</title>
+    <id>https://game.supuzz.com/en/blog-coral-reef.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-coral-reef.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-coral-reef.html" hreflang="ja"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary type="text">How to build an undersea coral world in SUPUZZ Garden: plant coral, grow a 4x4 reef in about 10 minutes, understand the four growth stages and the two-cluster spreading limit, then place clownfish, pufferfish, manta rays and jellyfish.</summary>
+    <category term="Build notes"/>
+  </entry>
+  <entry xml:lang="ja">
+    <title>珊瑚の海底世界をつくる：サンゴとさまざまな魚の配置</title>
+    <id>https://game.supuzz.com/ja/blog-coral-reef.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-coral-reef.html" hreflang="ja"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-coral-reef.html" hreflang="en"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary type="text">SUPUZZ ガーデンでサンゴの海底世界をつくる方法。サンゴの植え方、約 10 分で育つ 4×4 の礁、四段階の成長と最大 2 群までの繁殖、クマノミやフグ、マンタ、クラゲの配置ルールと環境スコアを順に解説します。</summary>
+    <category term="建造ノート"/>
+  </entry>
+</feed>

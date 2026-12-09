@@ -25,10 +25,12 @@
 
 ## 页面与语言
 
-- 中文放在根目录，英文放在 `en/`，日文放在 `ja/`，三边**结构对应**：`index.html` ↔ `en/index.html` ↔ `ja/index.html`，`guide.html` / `changelog.html` / `privacy.html` 同理。导航栏三个模块固定为首页 / 田园图鉴 / 游戏更新日志；移动端收进 `.nav-menu`。
+- 中文放在根目录，英文放在 `en/`，日文放在 `ja/`，三边**结构对应**：`index.html` ↔ `en/index.html` ↔ `ja/index.html`，`guide.html` / `changelog.html` / `privacy.html` 同理。导航栏四个模块固定为首页 / 博客 / 田园图鉴 / 游戏更新日志；移动端收进 `.nav-menu`。
 - **顶栏与底栏是同一个组件**：`site-chrome.js` 统一渲染顶部工具栏和底部栏，两者共用 `.site-bar` 样式。页面里只留 `<div data-chrome="toolbar">` / `<div data-chrome="footer">` 占位（内含 `noscript` 静态链接做兜底），**不要在 HTML 里直接写 `<header>` / `<footer>`**。改菜单项、语言切换或游玩按钮只改组件，改样式只改 `.site-bar`。新增页面必须引入 `/site-chrome.js` 并放上两个占位。
 - 改中文页的可见文案时同步改英文页与日文页；链接不要跨语言串。
-- 博客专栏是 `blog.html`（栏目页）+ `blog-coral-reef.html`（文章页），三语各一份；入口放在三个首页的文章卡片和页脚组件，主导航仍保持三个模块。新增博客文章要同步更新栏目页卡片、三语 hreflang、sitemap 和 `site-chrome.js` 的 `PORTABLE`。
+- 博客专栏是 `blog.html`（栏目页）+ `blog-coral-reef.html`（文章页），三语各一份；入口放在主导航第四个模块、三个首页的文章卡片和页脚组件。新增博客文章要同步更新栏目页卡片、三语 hreflang、sitemap 和 `site-chrome.js` 的 `PORTABLE`。
+- 博客 SEO：文章页带 `Article` + `FAQPage` + `BreadcrumbList`，栏目页带 `Blog` + `ItemList` + `BreadcrumbList`；正文必须有封面图（三语 alt）、要点速览与常见问题，title / description / keywords 覆盖长尾搜索意图，`og:type` 与 `x-default` 按页面区分。sitemap 里三条文章 URL 带 image 扩展；`blog-feed.xml` 是 Atom feed。
+- 博客三语文案、页面与 feed 都由 `scripts/gen_blog_pages.py` 生成——这是**内容维护工具，不是构建步骤**，站点仍无构建流程。改文案改脚本再重跑 `python3 scripts/gen_blog_pages.py`；新增文章要同步栏目页卡片、sitemap（含 image）、feed 的 entry，以及 `scripts/stage.sh` 白名单（新增文件时）。
 - **进入游戏的链接必须显式带语言**：中文页 `.../play/?lang=zh-CN`，英文页 `.../play/?lang=en`。游戏本体只有 zh-CN / en 两种界面，日文页也用 `?lang=en` 并在 FAQ 说明；`site.js` 对 `html[lang="ja"]` 同样映射为 `en`。
 - 游戏语言优先级是 `?lang` → localStorage → 浏览器语言 → 默认 zh-CN，不带参数时英文系统的人会直接进英文版。
 - 新增可索引页面时：
