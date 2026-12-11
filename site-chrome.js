@@ -80,8 +80,9 @@
     const active = activeKey(file);
     const item = (key, label) => {
       const current = active === key;
+      const file = key === 'home' ? 'index.html' : key + '.html';
       return '<a class="nav-module' + (current ? ' is-active' : '') + '" href="' +
-        linkFor(cfg.prefix, key + '.html') + '"' + (current ? ' aria-current="page"' : '') +
+        linkFor(cfg.prefix, file) + '"' + (current ? ' aria-current="page"' : '') +
         '>' + label + '</a>';
     };
     return item('home', cfg.home) + item('blog', cfg.blog) + item('guide', cfg.guide) +
