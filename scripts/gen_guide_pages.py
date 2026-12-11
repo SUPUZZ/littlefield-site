@@ -66,6 +66,7 @@ T = {
         'inv_eyebrow': 'START YOUR OWN', 'inv_h': '看懂了，<br>就去种一片自己的田野。',
         'inv_p': '打开网页版，立刻开始种田。', 'inv_btn': '在线开始',
         'inv_foot': 'make room for slow days.', 'skip': '跳到正文',
+        'imgalt': '{}的3D模型缩略图', 'logoalt': 'SUPUZZ 田园网站图标',
         'oglocale': 'zh_CN', 'ogalt': ['ja_JP', 'en_US'], 'jsonld_name': 'SUPUZZ 田园内容图鉴',
     },
     'en': {
@@ -95,6 +96,7 @@ T = {
         'inv_eyebrow': 'START YOUR OWN', 'inv_h': 'Now go plant<br>a field of your own.',
         'inv_p': 'Open the web build and start farming.', 'inv_btn': 'Play now',
         'inv_foot': 'make room for slow days.', 'skip': 'Skip to content',
+        'imgalt': '{} 3D model thumbnail', 'logoalt': 'SUPUZZ Garden site icon',
         'oglocale': 'en_US', 'ogalt': ['zh_CN', 'ja_JP'], 'jsonld_name': 'SUPUZZ Garden Field Guide',
     },
     'ja': {
@@ -124,6 +126,7 @@ T = {
         'inv_eyebrow': 'START YOUR OWN', 'inv_h': '準備ができたら、<br>自分だけの畑を',
         'inv_p': 'Web版を開いて、すぐに農場を始めましょう。', 'inv_btn': '今すぐ遊ぶ',
         'inv_foot': 'make room for slow days.', 'skip': '本文へスキップ',
+        'imgalt': '{}の3Dモデルサムネイル', 'logoalt': 'SUPUZZ ガーデンのサイトアイコン',
         'oglocale': 'ja_JP', 'ogalt': ['zh_CN', 'en_US'], 'jsonld_name': 'SUPUZZ ガーデン図鑑',
     },
 }
@@ -184,7 +187,8 @@ def card(item, L):
             (L['stat']['cost'], str(item['cost']) + L['g']),
             (L['stat']['footprint'], size),
         ]
-        icon = f'<img src="/assets/guide/{key}.png" alt="" width="40" height="40" loading="lazy" decoding="async">'
+        alt = esc(L['imgalt'].format(item['name'][L['tag']]))
+        icon = f'<img src="/assets/guide/{key}.png" alt="{alt}" width="40" height="40" loading="lazy" decoding="async">'
     s = L['stat']
     search = ' '.join([item['name'][L['tag']], item['name']['en'], item['name']['zh'], key, str(item['cost'])])
     html = f'''          <article class="gcard" data-search="{esc(search)}">
@@ -370,7 +374,7 @@ def page(tag):
         </ul>
       </div>
     </div>
-    <section class="invitation wrap" id="start"><div class="invitation-copy"><p class="eyebrow">{L['inv_eyebrow']}</p><h2>{L['inv_h']}</h2><p>{L['inv_p']}</p><div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang={PLAY_LANG[tag]}" data-game-event="web_launch" aria-disabled="true" tabindex="-1">{L['inv_btn']} <span aria-hidden="true">↗</span></a></div></div><div class="invitation-art" aria-hidden="true"><img src="/assets/icon.svg" alt="" width="190" height="190"><span>{L['inv_foot']}</span></div></section>
+    <section class="invitation wrap" id="start"><div class="invitation-copy"><p class="eyebrow">{L['inv_eyebrow']}</p><h2>{L['inv_h']}</h2><p>{L['inv_p']}</p><div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang={PLAY_LANG[tag]}" data-game-event="web_launch" aria-disabled="true" tabindex="-1">{L['inv_btn']} <span aria-hidden="true">↗</span></a></div></div><div class="invitation-art" aria-hidden="true"><img src="/assets/icon.svg" alt="{esc(L['logoalt'])}" width="190" height="190"><span>{L['inv_foot']}</span></div></section>
   </main>
   <script defer src="/guide.js"></script>
 </body>

@@ -15,7 +15,7 @@
   const COPY = {
     'zh-CN': {
       code: 'zh-CN', current: '中文', switchLabel: '切换语言',
-      prefix: '', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN',
+      prefix: '', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN', logoAlt: 'SUPUZZ 田园网站图标',
       navLabel: '主导航', footerNavLabel: '页脚导航',
       home: '首页', guide: '田园图鉴', changelog: '游戏更新日志', blog: '博客', privacy: '隐私说明',
       play: '开始种田', playShort: '开始', menuLabel: '打开菜单',
@@ -28,7 +28,7 @@
     },
     en: {
       code: 'en', current: 'EN', switchLabel: 'Switch language',
-      prefix: '/en', brand: 'SUPUZZ Garden', brandSub: 'CREATE YOUR LITTLE WORLD',
+      prefix: '/en', brand: 'SUPUZZ Garden', brandSub: 'CREATE YOUR LITTLE WORLD', logoAlt: 'SUPUZZ Garden site icon',
       navLabel: 'Main navigation', footerNavLabel: 'Footer navigation',
       home: 'Home', guide: 'Field guide', changelog: 'Game changelog', blog: 'Blog', privacy: 'Privacy',
       play: 'Play now', playShort: 'Play', menuLabel: 'Open menu',
@@ -41,7 +41,7 @@
     },
     ja: {
       code: 'ja', current: '日本語', switchLabel: '言語を切り替える',
-      prefix: '/ja', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN',
+      prefix: '/ja', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN', logoAlt: 'SUPUZZ ガーデンのサイトアイコン',
       navLabel: 'メインナビゲーション', footerNavLabel: 'フッターナビゲーション',
       home: 'ホーム', guide: 'フィールド図鑑', changelog: 'ゲーム更新履歴', blog: 'ブログ', privacy: 'プライバシー',
       play: '遊ぶ', playShort: '遊ぶ', menuLabel: 'メニューを開く',
@@ -116,7 +116,7 @@
 
   function brand(cfg, file) {
     return '<a class="brand" href="' + linkFor(cfg.prefix, 'index.html') +
-      '" aria-label="' + cfg.brand + '"><img src="/assets/icon.svg" alt="" width="32" height="32">' +
+      '" aria-label="' + cfg.brand + '"><img src="/assets/icon.svg" alt="' + cfg.logoAlt + '" width="32" height="32">' +
       '<span>' + cfg.brand + '<small>' + cfg.brandSub + '</small></span></a>';
   }
 
