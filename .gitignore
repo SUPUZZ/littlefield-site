@@ -3,3 +3,5 @@
 *.log
 dist/
 .workbuddy/
+__pycache__/
+*.pyc

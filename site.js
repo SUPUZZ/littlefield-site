@@ -30,10 +30,10 @@
   const CACHE_KEY = 'littlefield_release';
 
   // 进入游戏要带上当前页面语言：release.json 给的是裸路径 /play/，
-  // 直接用它会把落地页的 ?lang= 丢掉，英文系统的人又会掉进英文版。
-  // 游戏本体只有 zh-CN / en；日语页显式用 en，避免日语浏览器落到中文界面。
+  // 直接用它会把落地页的 ?lang= 丢掉，用户会被浏览器语言带进别的界面。
+  // 游戏本体内置 zh-CN / en / ja 三语，落地页语言与游戏语言一一对应。
   const htmlLang = document.documentElement.lang || '';
-  const pageLang = /^ja/i.test(htmlLang) ? 'en' : (/^en/i.test(htmlLang) ? 'en' : 'zh-CN');
+  const pageLang = /^ja/i.test(htmlLang) ? 'ja' : (/^en/i.test(htmlLang) ? 'en' : 'zh-CN');
   const withLang = url => url + (url.includes('?') ? '&' : '?') + 'lang=' + pageLang;
   const communityHref = () => apiOrigin + '/shared/?community=1&lang=' + pageLang;
 

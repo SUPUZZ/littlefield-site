@@ -5,264 +5,612 @@
 改博客文案后运行 `python3 scripts/gen_blog_pages.py`，产物直接写回仓库：
 
   blog.html / en/blog.html / ja/blog.html
-  blog-coral-reef.html / en/blog-coral-reef.html / ja/blog-coral-reef.html
+  每篇文章的 <slug>.html / en/<slug>.html / ja/<slug>.html
   blog-feed.xml
 
-新增文章时记得同步：栏目页卡片、sitemap（含 image 扩展）、feed 的 entry，
-以及 scripts/stage.sh 的白名单（新增上线文件时）。
+新增文章时记得同步：栏目页卡片（由 ARTICLES 顺序自动生成）、sitemap（含 image 扩展）、
+以及 site-chrome.js 的 PORTABLE；新文章若放在根目录或 en/、ja/ 下，stage.sh 的通配复制
+会自动带进 dist。
 """
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATE = '2026-12-09'
-DATE_W3C = DATE + 'T00:00:00Z'
-IMG_PATH = '/assets/coral-reef-cover.jpg'
-IMG = 'https://game.supuzz.com' + IMG_PATH
-FEED_URL = 'https://game.supuzz.com/blog-feed.xml'
+SITE = 'https://game.supuzz.com'
+FEED_URL = SITE + '/blog-feed.xml'
+LATEST_DATE = '2026-12-11'
+LATEST_DATE_W3C = LATEST_DATE + 'T00:00:00Z'
 
+# 语言级配置（站点名、导航文案、hreflang 等）
 L = {
     'zh': {
         'dir': '', 'htmlLang': 'zh-CN', 'locale': 'zh_CN', 'site': 'SUPUZZ 田园',
-        'brandSub': 'SUPUZZ GARDEN', 'home': '首页', 'blog': '博客', 'ogAlt': 'SUPUZZ 田园 · 珊瑚礁与鱼群',
-        'homePath': '/', 'blogPath': '/blog.html', 'articlePath': '/blog-coral-reef.html',
-        'breadcrumb': '面包屑导航', 'published': '2026 年 12 月 9 日',
-        'feedTitle': 'SUPUZZ 田园 · 博客',
-        'feedSubtitle': '建造笔记与玩法文章：珊瑚海底世界、农场经营的思路与细节。',
+        'brandSub': 'SUPUZZ GARDEN', 'home': '首页', 'blog': '博客',
+        'breadcrumb': '面包屑导航', 'feedTitle': 'SUPUZZ 田园 · 博客',
+        'feedSubtitle': '建造笔记与玩法文章：珊瑚海底世界、农场经营、渔场捕鱼的思路与细节。',
         'feedLink': '订阅博客更新（Atom）',
-        'index': {
-            'title': '博客 · 珊瑚海底世界搭建与农场建造笔记 | SUPUZZ 田园',
-            'desc': 'SUPUZZ 田园博客：珊瑚海底世界怎么搭、珊瑚怎么繁殖、各种鱼怎么放，以及农场经营与建造的思路与细节。免费网页版农场游戏，边读边玩。',
-            'keywords': 'SUPUZZ 田园,博客,珊瑚海底世界,珊瑚搭建攻略,农场游戏,建造笔记,免费网页游戏',
-            'h1': '博客',
-            'intro': '这里收集 SUPUZZ 田园的建造笔记与玩法文章。每一篇都从一次实际搭建出发，讲清楚能做什么、怎么做，以及哪些细节值得留意。',
-            'eyebrow': 'BLOG · 建造笔记',
-            'cardTitle': '如何搭建珊瑚海底世界，还有各种鱼',
-            'cardDesc': '从第一片珊瑚群开始，摆好鹿角珊瑚、海扇和管状海绵，再让小丑鱼、魔鬼鱼、水母各就各位。照着这套顺序，在农场里搭出一片会生长的海底世界。',
-            'cardLink': '读这篇建造笔记',
-        },
-        'article': {
-            'title': '珊瑚海底世界搭建攻略：珊瑚繁殖与各种鱼的放置 | SUPUZZ 田园',
-            'desc': '珊瑚海底世界怎么搭？从珊瑚种植、约 10 分钟长成 4×4 礁盘、四个生长阶段与最多 2 片繁殖，到小丑鱼、河豚、魔鬼鱼、水母的放置规则与环境分金币产出，一篇讲清 SUPUZZ 田园的海底建造顺序。',
-            'keywords': '珊瑚海底世界,珊瑚礁搭建,珊瑚繁殖,小丑鱼放置,魔鬼鱼,水母,农场游戏攻略,SUPUZZ 田园,免费网页游戏',
-            'section': '建造笔记',
-            'h1': '如何搭建珊瑚海底世界，还有各种鱼',
-            'eyebrow': 'SUPUZZ GARDEN · 博客 / 建造笔记',
-            'intro': '海底最热闹的时候，往往是珊瑚先长起来，鱼才慢慢有了去处。这篇按实际搭建顺序写：先选水域、种珊瑚，再把各种海洋生物放进它们该待的位置。',
-            'toc': '这篇聊什么',
-            'imgAlt': 'SUPUZZ 田园里长成的白色与淡紫色珊瑚礁，小丑鱼与黄尾鱼在礁石上方游动',
-            'imgCaption': '长成后的珊瑚礁与鱼群：先有礁，鱼才有去处。',
-            'tldrTitle': '要点速览',
-            'tldr': [
-                '珊瑚群水里和岸上都能种，约 10 分钟长成 4×4 的礁盘；想让鱼住进来，先留出一片水面。',
-                '四个生长阶段是微光、涌动、繁茂、璀璨；每片母珊瑚最多繁殖 2 片，树木容量满了会暂停。',
-                '海洋生物只能放在珊瑚礁附近水域，按活动高度分层，留出开阔水面比塞满每个角落更好看。',
-                '附近的树木、水面、装饰和菜田抬高环境分，每几秒结算一次金币收入。',
-            ],
-            'faqTitle': '常见问题',
-            'faq': [
-                ('珊瑚要多久才能长成礁？', '刚种下时只是一小丛，约 10 分钟长成 4×4 的珊瑚礁，中间会依次经过微光、涌动、繁茂、璀璨四个阶段。'),
-                ('珊瑚为什么不再繁殖了？', '每片母珊瑚最多分出 2 片；另外地图上树木容量已满时，繁殖会暂时停下，先清出空间就好。'),
-                ('鱼放不进去怎么办？', '海洋生物只能放在珊瑚礁附近的水域，最常见的原因是附近还没有成熟的珊瑚礁；陆地宠物也不能放进珊瑚影响的浅海。'),
-                ('有哪些海洋生物可以放？', '小丑鱼、苏梅鱼、白鲳鱼、章鱼、河豚、魔鬼鱼和水母，都收在宠物栏的「海洋生物」分组里，按类别挑最快。'),
-                ('珊瑚除了好看还有什么用？', '附近的树木、水面、装饰和菜田越多，环境分越高，每几秒会结算一次金币收入；先在旁边补树和水面收益最明显。'),
-            ],
-            'sections': [
-                ('s1', '先选一片水域，把珊瑚种下去', [
-                    '海底珊瑚群水里和岸上都能种，但如果你想让鱼群也住进来，就要先把一片水面留出来。珊瑚群由鹿角珊瑚、海扇、管状海绵、脑珊瑚和海葵组成；每一群的配色和构成都不太一样，刚种下时只是一小丛，约 10 分钟长成 4×4 的珊瑚礁。',
-                    '先种两三片，观察它们各自长成什么样子，再决定哪里补、哪里留空。比一上来就铺满更容易看出层次。',
-                ]),
-                ('s2', '让珊瑚长成礁：四个阶段与两片繁殖', [
-                    '珊瑚会依次经过微光、涌动、繁茂、璀璨四个阶段。成熟后它会向附近繁殖，每片母珊瑚最多分出 2 片；地图上树木容量已满时，繁殖会暂时停下。',
-                    '别急着把整片海铺满，给新珊瑚留出能长开的距离。过一阵再回来看看，礁石会自己连成一片。',
-                ]),
-                ('s3', '环境越好，金币越多', [
-                    '珊瑚不是纯摆设。附近的树木、水面、装饰和菜田越多，环境分越高，每几秒就会结算一次金币收入。想提高产出，先补树和水面，再添装饰与菜田；右侧面板能看到环境分、生长进度和已繁殖数量。',
-                    '同一片海域的珊瑚使用邻近色、底座是海水蓝，不需要刻意混搭，整体反而更像真实的礁盘。',
-                ]),
-                ('s4', '把鱼请进来：谁住珊瑚礁、谁在浅海', [
-                    '海洋生物只能放在珊瑚礁附近的水域，陆地宠物不能放进珊瑚影响的浅海。小丑鱼在礁石上方来回游，苏梅鱼拖着黄色长背鳍缓慢巡游，白鲳鱼贴着水面成群移动；章鱼沿礁石边缘浮游，河豚带着短刺在浅海里慢慢摆鳍，魔鬼鱼像水下风筝一样扇动胸鳍滑翔，水母则半透明地漂着、轻轻收缩触手。',
-                    '这些海洋生物都收在宠物栏的「海洋生物」分组里，按类别挑比逐个翻找快得多。',
-                ]),
-                ('s5', '按层次布置，留出鱼游动的空间', [
-                    '把长成的大珊瑚群当作骨架，高低错落摆开；海扇和管状海绵填在空隙里，让礁盘看起来密而不乱。鱼按活动高度分层：白鲳鱼贴近水面，魔鬼鱼在中层，小丑鱼和苏梅鱼绕着礁石上方，章鱼贴边缘，水母慢慢浮着。',
-                    '同种海洋生物会成群游动，所以留出一片开阔水域，比把鱼塞满每个角落更好看。',
-                ]),
-                ('s6', '几个容易踩的坑', [
-                    '鱼放不进去，通常是附近还没有成熟的珊瑚礁；珊瑚停止繁殖，可能是树木容量已满，或这片母珊瑚已经分出 2 片；金币产出偏低，就回头补环境分。',
-                    '手机上如果掉帧，画面会自动逐级降低分辨率，流畅后再慢慢提回来。缩放太小会被自动抬高，不用担心视角卡在过近的位置。',
-                ]),
-            ],
-            'relatedTitle': '继续读',
-            'related': [('/guide.html', '田园图鉴'), ('/changelog.html', '游戏更新日志'), ('/', '回到首页')],
-            'start': '从第一片珊瑚群开始，让鱼群自己搬进来。',
-            'play': '打开网页版', 'back': '返回博客',
-        },
+        'homePath': '/', 'blogPath': '/blog.html',
     },
     'en': {
         'dir': 'en', 'htmlLang': 'en', 'locale': 'en_US', 'site': 'SUPUZZ Garden',
-        'brandSub': 'CREATE YOUR LITTLE WORLD', 'home': 'Home', 'blog': 'Blog', 'ogAlt': 'SUPUZZ Garden · a coral reef with fish',
-        'homePath': '/en/', 'blogPath': '/en/blog.html', 'articlePath': '/en/blog-coral-reef.html',
-        'breadcrumb': 'Breadcrumb', 'published': 'December 9, 2026',
-        'feedTitle': 'SUPUZZ Garden · Blog',
-        'feedSubtitle': 'Build notes and gameplay articles about coral reefs, fish and running a small farm.',
+        'brandSub': 'CREATE YOUR LITTLE WORLD', 'home': 'Home', 'blog': 'Blog',
+        'breadcrumb': 'Breadcrumb', 'feedTitle': 'SUPUZZ Garden · Blog',
+        'feedSubtitle': 'Build notes and gameplay articles about coral reefs, starting a farm, fishing and running a small farm.',
         'feedLink': 'Subscribe to the blog (Atom)',
-        'index': {
-            'title': 'Blog · Coral Reef & Farming Build Notes | SUPUZZ Garden',
-            'desc': 'The SUPUZZ Garden blog: how to build an undersea coral world, how coral spreads, where to place each fish, and the small decisions behind a working farm. A free browser farming game you can play while you read.',
-            'keywords': 'SUPUZZ Garden,blog,coral reef guide,undersea world,farming game,build notes,free browser game',
-            'h1': 'Blog',
-            'intro': 'Build notes and gameplay articles from SUPUZZ Garden. Each one starts with something actually built in the game and explains what you can do, how to do it, and which details are worth watching.',
-            'eyebrow': 'BLOG · BUILD NOTES',
-            'cardTitle': 'How to build an undersea coral world — and fill it with fish',
-            'cardDesc': 'Start with one coral cluster, place staghorn coral, sea fans and tube sponges, then give clownfish, manta rays and jellyfish somewhere to swim. Follow this order to grow a reef in your farm.',
-            'cardLink': 'Read the build note',
-        },
-        'article': {
-            'title': 'How to Build a Coral Reef & Place Fish: A Farming Game Guide | SUPUZZ Garden',
-            'desc': 'How to build an undersea coral world in SUPUZZ Garden: plant coral, grow a 4x4 reef in about 10 minutes, understand the four growth stages and the two-cluster spreading limit, then place clownfish, pufferfish, manta rays and jellyfish.',
-            'keywords': 'coral reef guide,how to build a coral reef,undersea world,clownfish,manta ray,jellyfish,farming game,SUPUZZ Garden,free browser game',
-            'section': 'Build notes',
-            'h1': 'How to build an undersea coral world — and fill it with fish',
-            'eyebrow': 'SUPUZZ GARDEN · Blog / Build notes',
-            'intro': 'The liveliest part of the sea is usually the part where the coral grows first and the fish arrive later. This guide follows that same order: pick the water, plant the reef, then place each marine creature where it belongs.',
-            'toc': 'In this article',
-            'imgAlt': 'A grown coral reef in SUPUZZ Garden with white and pale purple coral and fish swimming above it',
-            'imgCaption': 'A grown reef with fish: the coral comes first, then the fish arrive.',
-            'tldrTitle': 'Key takeaways',
-            'tldr': [
-                'Coral clusters can be planted in water or on land, and grow into a 4x4 reef in about 10 minutes. Leave open water first if you want fish to move in.',
-                'Four growth stages — Glimmer, Surge, Lush, Radiant — and each mother cluster spreads to at most two new ones; spreading pauses when tree capacity is full.',
-                'Marine creatures only go in water near a reef. Layer them by depth and keep some open water instead of filling every corner.',
-                'Nearby trees, water, decorations and crops raise the environment score, which pays out coins every few seconds.',
-            ],
-            'faqTitle': 'Frequently asked questions',
-            'faq': [
-                ('How long does coral take to grow into a reef?', 'It starts as a small clump and grows into a 4x4 reef in about 10 minutes, passing through four stages: Glimmer, Surge, Lush and Radiant.'),
-                ('Why did my coral stop spreading?', 'Each mother cluster can produce at most two new ones. Spreading also pauses while the map is at its tree capacity, so clear some space first.'),
-                ('Why can’t I place a fish?', 'Marine creatures can only be placed in water near a coral reef — most often there is no mature reef nearby yet. Land pets cannot go into shallows affected by coral either.'),
-                ('Which marine creatures can I place?', 'Clownfish, sumei fish, pomfret, octopuses, pufferfish, manta rays and jellyfish. All of them live in the “Marine life” group of the pet panel.'),
-                ('Does coral do anything besides look nice?', 'The more trees, water, decorations and crops nearby, the higher the environment score, and coins are paid out every few seconds. Adding trees and water first gives the clearest boost.'),
-            ],
-            'sections': [
-                ('s1', 'Pick a stretch of water, then plant the coral', [
-                    'Undersea coral clusters can be planted both in water and on land, but if you want fish to move in, leave a stretch of water free first. Each cluster is made of staghorn coral, sea fans, tube sponges, brain coral and anemones. Every one has a slightly different palette and mix; it starts as a small clump and grows into a 4×4 reef in about 10 minutes.',
-                    'Plant two or three clusters first and see how each one turns out before deciding where to add more and where to leave open water. It makes the final layout much easier to read.',
-                ]),
-                ('s2', 'From glimmer to radiant: growth and new coral', [
-                    'Coral moves through four stages: Glimmer, Surge, Lush and Radiant. Once mature, it spreads to nearby tiles, with each mother cluster producing up to two new ones. If the map has reached its tree capacity, spreading pauses for a while.',
-                    'There is no rush to cover the whole sea. Leave enough room between clusters for new coral to grow, then come back later — the reef will join up on its own.',
-                ]),
-                ('s3', 'Better surroundings, more coins', [
-                    'Coral is more than decoration. Trees, water, decorations and crops nearby all raise the environment score, and coins are paid out every few seconds. To improve income, add trees and water first, then decorations and fields. The side panel shows the environment score, growth progress and how many clusters have spread.',
-                    'Coral in the same area uses neighbouring colours and a deep sea-blue base. You do not need to mix colours on purpose; the reef looks more natural when it stays in one family.',
-                ]),
-                ('s4', 'Move the fish in: reef dwellers and shallow-water roamers', [
-                    'Marine creatures can only be placed in water near a coral reef, and land pets cannot go into shallows affected by coral. Clownfish swim back and forth above the reef, sumei fish drift slowly with long yellow dorsal fins, and pomfret travel in silver groups near the surface. Octopuses float along the reef edge, pufferfish patrol the shallows with short spines, manta rays glide on wide wings, and jellyfish pulse gently as they drift.',
-                    'All of them live in the “Marine life” group of the pet panel, so pick from that group instead of scrolling through every pet.',
-                ]),
-                ('s5', 'Layer the scene and leave room to swim', [
-                    'Treat the grown coral clusters as a skeleton with uneven heights, and fill the gaps with sea fans and tube sponges so the reef looks dense without turning messy. Layer the fish by depth: pomfret near the surface, manta rays in the middle, clownfish and sumei just above the reef, octopuses along the edge, jellyfish drifting slowly.',
-                    'Fish of the same species swim together, so a patch of open water looks better than crowding every corner with fish.',
-                ]),
-                ('s6', 'A few snags worth knowing', [
-                    'If a fish cannot be placed, there is probably no mature reef nearby. If coral stops spreading, the tree capacity may be full, or that mother cluster may already have produced two new ones. Low coin income usually means the environment score needs another boost.',
-                    'On a phone, the view steps down in resolution when frames drop and climbs back when things settle. If the zoom becomes too small, the game lifts it automatically.',
-                ]),
-            ],
-            'relatedTitle': 'Keep reading',
-            'related': [('/en/guide.html', 'Field guide'), ('/en/changelog.html', 'Game changelog'), ('/en/', 'Back to home')],
-            'start': 'Plant the first coral cluster and let the fish find their way in.',
-            'play': 'Play now', 'back': 'Back to the blog',
-        },
+        'homePath': '/en/', 'blogPath': '/en/blog.html',
     },
     'ja': {
         'dir': 'ja', 'htmlLang': 'ja', 'locale': 'ja_JP', 'site': 'SUPUZZ ガーデン',
-        'brandSub': 'SUPUZZ GARDEN', 'home': 'ホーム', 'blog': 'ブログ', 'ogAlt': 'SUPUZZ ガーデン · サンゴ礁と魚の群れ',
-        'homePath': '/ja/', 'blogPath': '/ja/blog.html', 'articlePath': '/ja/blog-coral-reef.html',
-        'breadcrumb': 'パンくずリスト', 'published': '2026 年 12 月 9 日',
-        'feedTitle': 'SUPUZZ ガーデン · ブログ',
-        'feedSubtitle': 'サンゴ礁の海底世界づくりから農場経営まで、実際に手を動かして見つけた建造ノート。',
+        'brandSub': 'SUPUZZ GARDEN', 'home': 'ホーム', 'blog': 'ブログ',
+        'breadcrumb': 'パンくずリスト', 'feedTitle': 'SUPUZZ ガーデン · ブログ',
+        'feedSubtitle': 'サンゴ礁づくり、農場のはじめ方、漁場での魚釣りなど、実際に手を動かして見つけた建造ノート。',
         'feedLink': 'ブログの更新を購読（Atom）',
-        'index': {
-            'title': 'ブログ · サンゴ礁づくりと農場の建造ノート | SUPUZZ ガーデン',
-            'desc': 'SUPUZZ ガーデンのブログ。サンゴの海底世界のつくり方、サンゴの繁殖、魚の配置ルール、農場経営の工夫を紹介します。無料のブラウザ農場ゲーム、読みながら遊べます。',
-            'keywords': 'SUPUZZ ガーデン,ブログ,サンゴ礁,海底世界,サンゴ 育て方,農場ゲーム,建造ノート,ブラウザゲーム',
-            'h1': 'ブログ',
-            'intro': 'SUPUZZ ガーデンの建造ノートと遊び方の記事を集めました。どんなことができるのか、どう作るのか、どこに気をつけるのかを、実際の景色づくりから書いています。',
-            'eyebrow': 'BLOG · 建造ノート',
-            'cardTitle': '珊瑚の海底世界をつくる：サンゴとさまざまな魚の配置',
-            'cardDesc': '最初のサンゴ群から始めて、鹿角サンゴやウチワサンゴ、管状スポンジを並べ、クマノミやマンタ、クラゲの居場所を決める。その順番で、育つ海底世界を農場につくれます。',
-            'cardLink': 'この建造ノートを読む',
-        },
-        'article': {
-            'title': 'サンゴ礁の海底世界のつくり方：サンゴの繁殖と魚の配置ガイド | SUPUZZ ガーデン',
-            'desc': 'SUPUZZ ガーデンでサンゴの海底世界をつくる方法。サンゴの植え方、約 10 分で育つ 4×4 の礁、四段階の成長と最大 2 群までの繁殖、クマノミやフグ、マンタ、クラゲの配置ルールと環境スコアを順に解説します。',
-            'keywords': 'サンゴ礁,海底世界,サンゴ 育て方,サンゴ 繁殖,クマノミ,マンタ,クラゲ,農場ゲーム,SUPUZZ ガーデン,ブラウザゲーム',
-            'section': '建造ノート',
-            'h1': '珊瑚の海底世界をつくる：サンゴとさまざまな魚の配置',
-            'eyebrow': 'SUPUZZ GARDEN · ブログ / 建造ノート',
-            'intro': '海底がいちばん賑やかになるのは、サンゴが先に育ち、あとから魚が集まってきたときです。この記事も同じ順番で書きます。水面を選び、サンゴを植え、それから海洋生物をそれぞれの場所へ配置します。',
-            'toc': 'この記事の内容',
-            'imgAlt': 'SUPUZZ ガーデンで育った白と淡い紫のサンゴ礁と、その上を泳ぐ魚たち',
-            'imgCaption': '育ったサンゴ礁と魚の群れ。まず礁があり、あとから魚が集まる。',
-            'tldrTitle': 'この記事のポイント',
-            'tldr': [
-                'サンゴ群は水中にも岸にも植えられ、約 10 分で 4×4 の礁に育ちます。魚にも住んでもらうなら、先に水面を空けておきましょう。',
-                '成長は「きらめき」「うねり」「繁茂」「燦然」の四段階。母サンゴ一枚につき最大 2 群まで増え、樹木容量がいっぱいだと繁殖は一時停止します。',
-                '海洋生物はサンゴ礁の近くの水域にだけ置けます。高さで層に分け、隅々まで埋めるより開けた水面を残すときれいです。',
-                '近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。',
-            ],
-            'faqTitle': 'よくある質問',
-            'faq': [
-                ('サンゴが礁に育つまでどのくらい？', '植えたばかりは小さな塊で、約 10 分で 4×4 のサンゴ礁になります。「きらめき」「うねり」「繁茂」「燦然」の四段階を順にたどります。'),
-                ('サンゴが増えなくなったのはなぜ？', '母サンゴ一枚につき最大 2 群までです。また地図の樹木容量がいっぱいになると繁殖が一時停止するので、まず空間を空けましょう。'),
-                ('魚が置けないときは？', '海洋生物はサンゴ礁の近くの水域にだけ置けます。多くは近くに成熟した礁がないためです。陸のペットはサンゴの影響がある浅海には入れません。'),
-                ('どんな海洋生物が置けますか？', 'クマノミ、スメイフィッシュ、白鯧、タコ、フグ、マンタ、クラゲです。いずれもペット欄の「海洋生物」グループに入っています。'),
-                ('サンゴは見た目以外に役に立ちますか？', '近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。まず木と水面を補うと効果がはっきりします。'),
-            ],
-            'sections': [
-                ('s1', '水面を選び、サンゴを植える', [
-                    '海底のサンゴ群は水中にも岸にも植えられますが、魚にも住んでもらうなら、まず水面を少し空けておきましょう。サンゴ群は鹿角サンゴ、ウチワサンゴ、管状スポンジ、脳サンゴ、イソギンチャクで構成され、群れごとに色や組み合わせが違います。植えたばかりの小さな塊が、約 10 分で 4×4 のサンゴ礁に育ちます。',
-                    '最初は二三群だけ植えて、それぞれどう育つか見てから、足す場所と空ける場所を決めると、層がつくりやすくなります。',
-                ]),
-                ('s2', 'きらめきから燦然へ：育ちと繁殖', [
-                    'サンゴは「きらめき」「うねり」「繁茂」「燦然」の四段階をたどります。成熟すると周囲へ繁殖し、母サンゴ一枚につき最大 2 群まで増えます。地図の樹木容量がいっぱいになると、繁殖は一時停止します。',
-                    '海面を一気に埋めず、新しいサンゴが育つ間隔を残しておきましょう。しばらくして戻ると、礁が自然につながっています。',
-                ]),
-                ('s3', '環境がよいほどコインが増える', [
-                    'サンゴは観賞用だけではありません。近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。収入を上げたいなら、まず木と水面を補い、その次に装飾と畑を足します。右側のパネルで環境スコア、成長度、繁殖数を確認できます。',
-                    '同じ海域のサンゴは近い色合いと深い青色の土台でまとまっています。無理に色を混ぜなくても、礁らしい落ち着いた見た目になります。',
-                ]),
-                ('s4', '魚を迎える：礁に住む者、浅海を巡る者', [
-                    '海洋生物はサンゴ礁の近くの水域にだけ置けます。陸のペットはサンゴの影響がある浅海には入れません。クマノミは礁の上を往復し、スメイフィッシュは黄色い長い背びれでゆっくり巡り、白鯧は銀白色の群れで水面近くを移動します。タコは礁の縁を漂い、フグは短い棘をもって浅海を泳ぎ、マンタは広い翼で滑るように泳ぎ、クラゲは半透明の傘を軽く収縮させながら浮かびます。',
-                    'いずれもペット欄の「海洋生物」グループに入っているので、そこから選ぶと探す時間を減らせます。',
-                ]),
-                ('s5', '層にして配置し、泳ぐ余白をつくる', [
-                    '育った大きなサンゴ群を高さの違う骨格として並べ、隙間にウチワサンゴや管状スポンジを入れると、密でもごちゃつかない礁になります。魚は高さで分けましょう。白鯧は水面近く、マンタは中段、クマノミとスメイフィッシュは礁の上、タコは縁、クラゲはゆっくり浮かせます。',
-                    '同じ種類の海洋生物は群れで泳ぐので、隅々まで魚で埋めるより、開けた水域を残したほうが絵になります。',
-                ]),
-                ('s6', 'つまずきやすいポイント', [
-                    '魚が置けないときは、近くに成熟したサンゴ礁がないことが多いです。サンゴが増えないときは樹木容量がいっぱいか、母サンゴがすでに 2 群分けた可能性があります。コインが増えないときは環境スコアを見直しましょう。',
-                    'スマホでフレームが落ちると解像度が段階的に下がり、安定すると徐々に戻ります。ズームが小さくなりすぎても、ゲーム側が自動で引き上げます。',
-                ]),
-            ],
-            'relatedTitle': 'あわせて読む',
-            'related': [('/ja/guide.html', 'フィールド図鑑'), ('/ja/changelog.html', 'ゲーム更新履歴'), ('/ja/', 'ホームに戻る')],
-            'start': '最初のサンゴ群を植えて、魚が集まるのを待ってみましょう。',
-            'play': 'ブラウザ版を開く', 'back': 'ブログに戻る',
-        },
+        'homePath': '/ja/', 'blogPath': '/ja/blog.html',
     },
 }
 
-ALT = {'zh': ['ja', 'en'], 'en': ['zh-CN', 'ja'], 'ja': ['zh-CN', 'en']}
-ALT_LOCALE = {'zh-CN': 'zh_CN', 'en': 'en_US', 'ja': 'ja_JP'}
-PATHS = {
-    'zh': {'index': 'blog.html', 'article': 'blog-coral-reef.html'},
-    'en': {'index': 'en/blog.html', 'article': 'en/blog-coral-reef.html'},
-    'ja': {'index': 'ja/blog.html', 'article': 'ja/blog-coral-reef.html'},
+# 栏目页文案（三语）
+INDEX = {
+    'zh': {
+        'title': '博客 · 种田、珊瑚与渔场建造笔记 | SUPUZZ 田园',
+        'desc': 'SUPUZZ 田园博客：种田新手怎么开局、珊瑚海底世界怎么搭、渔场怎么捕鱼，以及农场经营与建造的思路与细节。免费网页版农场游戏，边读边玩。',
+        'keywords': 'SUPUZZ 田园,博客,种田游戏,农场经营,珊瑚海底世界,渔场捕鱼,免费网页游戏',
+        'h1': '博客',
+        'intro': '这里收集 SUPUZZ 田园的建造笔记与玩法文章。每一篇都从一次实际经营出发，讲清楚能做什么、怎么做，以及哪些细节值得留意。',
+        'eyebrow': 'BLOG · 建造笔记',
+        'cardLink': '读这篇建造笔记',
+        'ogAlt': 'SUPUZZ 田园 · 农场与珊瑚礁与鱼群',
+    },
+    'en': {
+        'title': 'Blog · Farming, Coral & Fishing Build Notes | SUPUZZ Garden',
+        'desc': 'The SUPUZZ Garden blog: how to start a farm, build an undersea coral world, fish in the fishery, and the small decisions behind a working farm. A free browser farming game you can play while you read.',
+        'keywords': 'SUPUZZ Garden,blog,farming game,coral reef guide,fishing game,farm guide,free browser game',
+        'h1': 'Blog',
+        'intro': 'Build notes and gameplay articles from SUPUZZ Garden. Each one starts with something actually built in the game and explains what you can do, how to do it, and which details are worth watching.',
+        'eyebrow': 'BLOG · BUILD NOTES',
+        'cardLink': 'Read the build note',
+        'ogAlt': 'SUPUZZ Garden · a farm, a coral reef and fish',
+    },
+    'ja': {
+        'title': 'ブログ · 農場づくりとサンゴ礁、漁場の建造ノート | SUPUZZ ガーデン',
+        'desc': 'SUPUZZ ガーデンのブログ。農場のはじめ方、サンゴの海底世界のつくり方、漁場での魚釣り、農場経営の工夫を紹介します。無料のブラウザ農場ゲーム、読みながら遊べます。',
+        'keywords': 'SUPUZZ ガーデン,ブログ,農場ゲーム,サンゴ礁,漁場,魚釣り,ブラウザゲーム',
+        'h1': 'ブログ',
+        'intro': 'SUPUZZ ガーデンの建造ノートと遊び方の記事を集めました。どんなことができるのか、どう作るのか、どこに気をつけるのかを、実際の景色づくりから書いています。',
+        'eyebrow': 'BLOG · 建造ノート',
+        'cardLink': 'この建造ノートを読む',
+        'ogAlt': 'SUPUZZ ガーデン · 農場とサンゴ礁と魚の群れ',
+    },
 }
+
+# 文章列表：slug / 路径 / 日期 / 封面 / 各语文案。顺序即栏目页卡片顺序。
+ARTICLES = [
+    {
+        'slug': 'farming-start',
+        'date': '2026-12-11',
+        'image': '/assets/farming-start-cover.jpg',
+        'paths': {'zh': 'blog-farming-start.html', 'en': 'en/blog-farming-start.html', 'ja': 'ja/blog-farming-start.html'},
+        'copy': {
+            'zh': {
+                'title': '种田游戏新手怎么开局：从两块菜田到稳定农场的路线 | SUPUZZ 田园',
+                'desc': '种田游戏新手怎么玩？从领取 300 G 建设补助、安排第一块菜田，到招募伙伴、建仓库水井、解锁五个发展阶段，一篇讲清 SUPUZZ 田园的开局顺序与每种作物的收益。免费网页版，边读边玩。',
+                'keywords': '种田游戏,种菜游戏,农场经营游戏,种田游戏推荐,免费农场游戏,网页种田,新手攻略,SUPUZZ 田园',
+                'section': '玩法入门',
+                'h1': '种田游戏新手怎么开局：从两块菜田到稳定农场',
+                'eyebrow': 'SUPUZZ GARDEN · 博客 / 玩法入门',
+                'intro': '刚进入农场时，画面上只有一座农舍和两块菜田，手里的钱也不多。这篇按实际经营顺序写：先领补助、把田种起来，再一步步招人、扩建、解锁设施。每一步都说明能做什么、花多少钱、什么时候做最划算。',
+                'cardTitle': '种田游戏新手怎么开局：从两块菜田到稳定农场',
+                'cardDesc': '领 300 G 补助、种下第一批胡萝卜、招募伙伴自动照料，再到仓库水井和五个发展阶段。照着这条路线，新手也能稳稳把农场开起来。',
+                'toc': '这篇聊什么',
+                'imgAlt': 'SUPUZZ 田园里整齐排列的菜田，伙伴在田间照料作物',
+                'imgCaption': '从两块菜田开始，农场的每一块地都能安排作物与工作。',
+                'tldrTitle': '要点速览',
+                'tldr': [
+                    '先点主农舍领取一次性 300 G 建设补助，加上初始 90 G，就是开局的全部启动资金。',
+                    '胡萝卜 35 秒成熟、种子 5 G 售价 16 G，是最稳的第一茬；累计收获 3 次解锁南瓜。',
+                    '第一位伙伴 60 G，每多招一位加 30 G，开启自动照料后就不用逐块点水。',
+                    '仓库每座让菜价 +15%（最多 +60%），水井每座 +6 份储水，是中前期性价比最高的两处建筑。',
+                ],
+                'faqTitle': '常见问题',
+                'faq': [
+                    ('种田游戏开局先做什么？', '先点主农舍领取一次性 300 G 建设补助，再用初始的两块 4×4 菜田种胡萝卜。胡萝卜 35 秒成熟，回款快，适合开局。'),
+                    ('哪种作物最赚钱？', '南瓜售价 48 G、种子 16 G，差价最大，但要累计收获 3 次才解锁。开局先用胡萝卜和 wheat，等南瓜解锁后再换种。'),
+                    ('能不能自动种田？', '可以。招募伙伴后点开某位农民，打开「自动照料」，他就会收获、浇水、轮种、打水和卖菜。阿禾初始是手动，需要单独打开。'),
+                    ('水不够了怎么办？', '建一座水井（90 G）能多 6 份共享储水，并安排伙伴就近打水。初始储水约可浇 6 次，浇水一次能维持约 143 秒。'),
+                    ('这游戏要花钱下载吗？', '不用。SUPUZZ 田园是免费网页游戏，浏览器打开就能玩，进度存在本机；离线期间作物最多补算 10 分钟生长。'),
+                ],
+                'sections': [
+                    ('s1', '先领补助，把第一茬种下去', [
+                        '进农场第一件事是点主农舍，领一笔一次性 300 G 建设补助。加上初始的 90 G，这就是你开局的全部启动资金。地图上已经有两块 4×4 菜田，不用先花钱建田。',
+                        '点空田选种子，再点生长中的菜浇水，成熟后收获，点田边菜摊出售。胡萝卜种子 5 G、售价 16 G、35 秒成熟，回款最快，适合做第一茬；小麦 45 秒、白菜 50 秒，可以按时间错开安排。南瓜利润最高（种子 16 G、售价 48 G），但要累计收获 3 次才解锁。',
+                    ]),
+                    ('s2', '招伙伴，让农场自己转起来', [
+                        '在快捷栏选工人小屋（120 G），拖到地图上确认，伙伴会走到现场施工，完工后每间提供 2 个床位。点小屋或主农舍就能招募伙伴：第一位 60 G，之后每多一位加 30 G，最多 16 人。主农舍自带阿禾的 1 个床位。',
+                        '招募后点开农民，打开「自动照料」，他就会收获、浇水、轮种、开垦、打水和卖菜，播种时优先补足田里较少的作物。阿禾初始是手动，想让他自动干活要单独开一次。手点的活会交给空闲且路程近的伙伴，大家都忙时排队，最多 20 项。',
+                    ]),
+                    ('s3', '仓库和水井：中前期最值的两处建筑', [
+                        '仓库（160 G）每座让蔬菜售价 +15%，最多叠加到 +60%；水井（90 G）每座增加 6 份共享储水，并提供就近打水的位置。这两处直接改善收入和浇水效率，比盲目多开田更划算。',
+                        '注意自动设备要建好才会运行，费用先预留、完工才结算。金币和用水同样先预留，伙伴到达现场并完成动作后才真正扣费，不用担心多人花掉同一笔钱。',
+                    ]),
+                    ('s4', '沿着五个阶段往前走', [
+                        '农场有五条发展路线：小农田园 → 家庭农场 → 机械化农庄 → 农业合作社 → 农业集团。满足条件后由伙伴回农舍完成升级，费用预留、完工结算。每升一级都会解锁新设施，比如喷灌站、温室、收割机库、物流中心，直到后期的总部与研究院。',
+                        '不用急着冲级。先把产量和水稳住，再按发展面板里的条件一项项凑，升级带来的自动设备会替你省下大量重复操作。',
+                    ]),
+                    ('s5', '天气、季节和几个容易忽略的细节', [
+                        '游戏里每 120 秒算一天，30 天一个季节，春夏秋冬轮转，每季都有自己的晴雨雪。雨天和融雪会自动补水，冬天会积雪、春天化得最快，顶栏能看到当前季节和天气。',
+                        '拆除有返还：建筑 40%、菜田 35%、自己种下的树木与装饰 40%，但反复拆建始终亏钱，所以布局前先想好位置。页面切到后台时作物、天气和设备仍按规则推进，回来最多补算 10 分钟生长；进度自动保存，主档损坏还有备用档可以恢复。',
+                    ]),
+                ],
+                'relatedTitle': '继续读',
+                'related': [('/guide.html', '田园图鉴'), ('/blog.html', '返回博客'), ('/', '回到首页')],
+                'start': '从两块菜田和一笔补助开始，把农场慢慢开起来。',
+                'play': '打开网页版', 'back': '返回博客',
+            },
+            'en': {
+                'title': 'How to Start a Farming Game: From Two Plots to a Steady Farm | SUPUZZ Garden',
+                'desc': 'How to start a farming game? From the 300 G grant and your first crop, to hiring helpers, building a barn and well, and unlocking five development stages — a clear opening route for SUPUZZ Garden. Free in your browser.',
+                'keywords': 'farming game,how to start a farm,farm game guide,farming game beginner,free browser game,SUPUZZ Garden,start farming',
+                'section': 'Getting started',
+                'h1': 'How to start a farming game: from two plots to a steady farm',
+                'eyebrow': 'SUPUZZ GARDEN · Blog / Getting started',
+                'intro': 'You begin with one farmhouse, two plots and not much coin. This guide follows the real order of play: claim the grant, plant the first crop, then hire helpers, expand and unlock facilities. Every step says what you can do, what it costs and when it pays off.',
+                'cardTitle': 'How to start a farming game: from two plots to a steady farm',
+                'cardDesc': 'Claim the 300 G grant, plant the first carrots, switch on auto-care for helpers, then add a barn and well and work through the five stages.',
+                'toc': 'In this article',
+                'imgAlt': 'Neat rows of crop fields in SUPUZZ Garden with a helper tending the plants',
+                'imgCaption': 'Starting from two plots, every tile can be planted and assigned work.',
+                'tldrTitle': 'Key takeaways',
+                'tldr': [
+                    'Claim the one-time 300 G grant from the farmhouse first; with the starting 90 G, that is your whole opening budget.',
+                    'Carrots mature in 35 seconds, cost 5 G and sell for 16 G — the safest first crop; pumpkins unlock after three harvests.',
+                    'The first helper costs 60 G and each extra one adds 30 G; switch on auto-care and you stop watering every plot by hand.',
+                    'Each barn raises crop prices by 15% (up to 60%) and each well adds 6 units of shared water — the best value in the early game.',
+                ],
+                'faqTitle': 'Frequently asked questions',
+                'faq': [
+                    ('What should I do first in a farming game?', 'Click the farmhouse to claim the one-time 300 G grant, then plant carrots in the two starting 4x4 plots. Carrots mature in 35 seconds and pay back quickly.'),
+                    ('Which crop earns the most?', 'Pumpkins sell for 48 G against a 16 G seed, the biggest margin, but unlock after three harvests. Start with carrots and wheat, then switch once pumpkins unlock.'),
+                    ('Can farming be automated?', 'Yes. Hire a helper, open that farmer and turn on auto-care. They harvest, water, rotate crops, fetch water and sell produce. Ahe starts on manual and needs to be switched on separately.'),
+                    ('What if I run out of water?', 'Build a well (90 G) for 6 more units of shared water and assign a helper to fetch it. Starting water covers about six waterings; one watering lasts roughly 143 seconds.'),
+                    ('Does this game cost anything?', 'No. SUPUZZ Garden is a free browser game — just open it in a browser. Progress is saved locally, and offline growth is caught up for up to 10 minutes.'),
+                ],
+                'sections': [
+                    ('s1', 'Claim the grant and plant the first crop', [
+                        'The first thing to do is click the farmhouse and claim the one-time 300 G building grant. Together with the starting 90 G, that is your entire opening budget. The map already has two 4x4 plots, so you do not need to build fields yet.',
+                        'Click an empty plot to choose a seed, click a growing crop to water it, harvest when ripe, and sell from the stall by the field. Carrot seeds cost 5 G, sell for 16 G and mature in 35 seconds — the quickest return. Wheat takes 45 seconds and cabbage 50, so you can stagger them. Pumpkins have the best margin (16 G seed, 48 G sale) but unlock after three harvests.',
+                    ]),
+                    ('s2', 'Hire helpers and let the farm run itself', [
+                        'Pick the worker cottage (120 G) in the quick bar, drag it onto the map and confirm; a helper walks over and builds it, and each cottage provides two beds. Click a cottage or the farmhouse to recruit: the first helper costs 60 G, each additional one adds 30 G, up to 16 people. The farmhouse includes one bed for Ahe.',
+                        'Open a farmer and switch on auto-care and they will harvest, water, rotate crops, clear fields, fetch water and sell produce, prioritising whichever crop is running low. Ahe starts on manual, so turn it on once if you want him automated. Manual jobs go to an idle, nearby helper; when everyone is busy, jobs queue up to 20.',
+                    ]),
+                    ('s3', 'The barn and well: best value in the mid game', [
+                        'Each barn (160 G) raises crop prices by 15%, stacking up to 60%. Each well (90 G) adds 6 units of shared water and a nearby place to fetch it. Both directly improve income and watering efficiency, and beat blindly adding more fields.',
+                        'Automatic facilities only run once built, and costs are reserved up front and settled on completion. Coin and water are reserved the same way — helpers only actually spend them after arriving and finishing the action, so several people cannot spend the same coin.',
+                    ]),
+                    ('s4', 'Work through the five stages', [
+                        'The farm follows five stages: Smallholding → Family Farm → Mechanised Farm → Agricultural Co-op → Agricultural Group. Once conditions are met, a helper upgrades the farmhouse, with costs reserved and settled on completion. Each stage unlocks new facilities, from sprinklers and greenhouses to harvester sheds, logistics centres and finally the headquarters and research institute.',
+                        'There is no rush. Stabilise output and water first, then tick off the conditions in the development panel one by one. The automatic facilities you unlock remove a lot of repetitive work.',
+                    ]),
+                    ('s5', 'Weather, seasons and easy-to-miss details', [
+                        'Every 120 seconds is a day and every 30 days a season, cycling through spring, summer, autumn and winter, each with its own rain, snow or shine. Rain and melting snow water fields automatically; winter brings snow and spring melts it fastest. The top bar shows the current season and weather.',
+                        'Demolition returns part of the cost: 40% for buildings, 35% for fields, 40% for trees and decorations you planted — but rebuilding always loses coin, so plan layouts first. When the page is in the background, crops, weather and facilities still advance, catching up to 10 minutes on return. Progress saves automatically, with a backup save if the main one is damaged.',
+                    ]),
+                ],
+                'relatedTitle': 'Keep reading',
+                'related': [('/en/guide.html', 'Field guide'), ('/en/blog.html', 'Back to the blog'), ('/en/', 'Back to home')],
+                'start': 'Start with two plots and a grant, and grow the farm little by little.',
+                'play': 'Play now', 'back': 'Back to the blog',
+            },
+            'ja': {
+                'title': '農場ゲームのはじめ方：二枚の畑から安定した農場へ | SUPUZZ ガーデン',
+                'desc': '農場ゲームのはじめ方を解説。300 G の補助金受け取り、最初の畑、仲間採用、納屋と井戸、五段階の発展まで、SUPUZZ ガーデンの開業順番と作物の収益を一記事で。無料ブラウザゲーム、読みながら遊べます。',
+                'keywords': '農場ゲーム,農場のはじめ方,畑づくり,農場経営,ブラウザゲーム,無料農場ゲーム,SUPUZZ ガーデン,初心者',
+                'section': '遊び方入門',
+                'h1': '農場ゲームのはじめ方：二枚の畑から安定した農場へ',
+                'eyebrow': 'SUPUZZ GARDEN · ブログ / 遊び方入門',
+                'intro': '最初にあるのは農家と二枚の畑、そして少しの銅貨だけ。この記事は実際の経営順に沿って書きます。補助金をもらい、最初の作物を育て、仲間を雇い、設備を建てて段階を進める。各手順でできること、費用、いつやると得かを説明します。',
+                'cardTitle': '農場ゲームのはじめ方：二枚の畑から安定した農場へ',
+                'cardDesc': '300 G の補助金、最初のニンジン、仲間の自動世話、納屋と井戸、そして五段階の発展。この順番で初心者でも農場を軌道に乗せられます。',
+                'toc': 'この記事の内容',
+                'imgAlt': 'SUPUZZ ガーデンで整然と並ぶ畑と、作物を世話する仲間',
+                'imgCaption': '二枚の畑から始め、すべてのマスに作物と仕事を割り当てられます。',
+                'tldrTitle': 'この記事のポイント',
+                'tldr': [
+                    'まず農家をクリックして一度だけの 300 G 建設補助金をもらう。初期の 90 G と合わせて開業資金のすべてです。',
+                    'ニンジンは 35 秒で育ち、種 5 G・売値 16 G。最初の作物に最適で、3 回収穫するとカボチャが解放されます。',
+                    '最初の仲間は 60 G、以降は一人ずつ 30 G ずつ増加。自動世話をオン にすれば畑ごとに水やりしなくて済みます。',
+                    '納屋は一座ごとに売値 +15%（最大 +60%）、井戸は一座ごとに共有水 +6。中盤までで最も費用対効果が高い建物です。',
+                ],
+                'faqTitle': 'よくある質問',
+                'faq': [
+                    ('農場ゲームで最初に何をしますか？', 'まず農家をクリックして一度だけの 300 G 建設補助金をもらい、初期の 4×4 の畑二枚にニンジンを植えます。ニンジンは 35 秒で育ち、すぐ回収できます。'),
+                    ('いちばん稼げる作物は？', 'カボチャは種 16 G・売値 48 G で利益が最大ですが、3 回収穫しないと解放されません。最初はニンジンと小麦で始め、解放後に切り替えましょう。'),
+                    ('自動で畑を世話できますか？', 'できます。仲間を雇い、農民をクリックして「自動世話」をオン にすると、収穫・水やり・輪作・水汲み・出荷をしてくれます。アーは最初は手動なので別途オンにしてください。'),
+                    ('水が足りなくなったら？', '井戸（90 G）を建てると共有水が 6 増え、近くで水を汲めます。初期の水は約 6 回分、水やり一回は約 143 秒もちます。'),
+                    ('このゲームは有料ですか？', 'いいえ。SUPUZZ ガーデンは無料のブラウザゲームで、ブラウザを開くだけで遊べます。進行状況は端末に保存され、オフライン中の生育は最大 10 分まで遡って反映されます。'),
+                ],
+                'sections': [
+                    ('s1', '補助金をもらい、最初の作物を植える', [
+                        'まず農家をクリックして、一度だけの 300 G 建設補助金をもらいます。初期の 90 G と合わせて、これが開業資金のすべてです。地図にはすでに 4×4 の畑が二枚あるので、最初に畑を作る必要はありません。',
+                        '空き畑をクリックして種を選び、育っている作物をクリックして水やり、熟したら収穫し、畑端の露台で売ります。ニンジンは種 5 G・売値 16 G・35 秒で育ち、最も早く回収できます。小麦は 45 秒、白菜は 50 秒なので、ずらして配置できます。カボチャは利益が最大（種 16 G・売値 48 G）ですが、3 回収穫すると解放されます。',
+                    ]),
+                    ('s2', '仲間を雇い、農場を自動で回す', [
+                        'クイックバーで労働者の小屋（120 G）を選び、地図にドラッグして確認すると、仲間が歩いて施工し、完成後に一棟につき 2 つのベッドを提供します。小屋や農家をクリックすると仲間を採用できます。最初は 60 G、以降は一人増えるごとに 30 G ずつ増え、最大 16 人。農家にはアーのベッドが一つ最初からあります。',
+                        '農民をクリックして「自動世話」をオン にすると、収穫・水やり・輪作・開墾・水汲み・出荷をしてくれます。少ない作物を優先して種をまきます。アーは最初が手動なので、自動にしたい場合は一度切り替えてください。手動の仕事は近くて空いている仲間に割り当てられ、全員が忙しい場合は最大 20 件まで待ちます。',
+                    ]),
+                    ('s3', '納屋と井戸：中盤いちばんの投資', [
+                        '納屋（160 G）は一座ごとに作物の売値を 15% 上げ、最大 60% まで重なります。井戸（90 G）は一座ごとに共有水を 6 増やし、近くで水を汲める場所を提供します。どちらも収入と水やり効率を直接良くするので、闇雲に畑を増やすより得です。',
+                        '自動設備は建って初めて動き、費用は先に確保して完成時に精算されます。銅貨と水も同じように確保され、仲間が現場に到着して作業を終えてから実際に消費されるので、複数人が同じ銅貨を使う心配はありません。',
+                    ]),
+                    ('s4', '五つの段階を進める', [
+                        '農場は小農園 → 家庭農場 → 機械化農庄 → 農業協同組合 → 農業集団の五段階で進みます。条件を満たすと仲間が農家に戻ってアップグレードし、費用は確保して完工時に精算されます。段階が上がるたびに新しい設備が解放され、散水設備や温室、収穫機庫、物流センター、そして最終的に本部と研究所まで揃います。',
+                        '急いで段階を上げる必要はありません。まず収量と水を安定させ、発展パネルの条件を一つずつ満たしていきましょう。解放される自動設備が繰り返し作業を大幅に減らしてくれます。',
+                    ]),
+                    ('s5', '天気、季節、見落としがちな細節', [
+                        'ゲーム内では 120 秒で一日、30 日で一季節となり、春夏秋冬が巡ります。季節ごとに晴れ雨雪があり、雨と融雪は自動で畑に水をやります。冬は雪が積もり、春に一番早く溶けます。上部バーに現在の季節と天気が表示されます。',
+                        '撤去では費用の一部が返ります（建物 40%、畑 35%、自分で植えた樹木と装飾 40%）が、作り直しは必ず損なので配置は事前に考えましょう。ページがバックグラウンドでも作物・天気・設備は進み、戻ったときに最大 10 分まで遡って反映されます。進行状況は自動保存され、メインセーブが壊れてもバックアップから復元できます。',
+                    ]),
+                ],
+                'relatedTitle': 'あわせて読む',
+                'related': [('/ja/guide.html', 'フィールド図鑑'), ('/ja/blog.html', 'ブログに戻る'), ('/ja/', 'ホームに戻る')],
+                'start': '二枚の畑と補助金から、少しずつ農場を育てていきましょう。',
+                'play': 'ブラウザ版を開く', 'back': 'ブログに戻る',
+            },
+        },
+    },
+    {
+        'slug': 'fishing',
+        'date': '2026-12-11',
+        'image': '/assets/fishing-cover.jpg',
+        'paths': {'zh': 'blog-fishing.html', 'en': 'en/blog-fishing.html', 'ja': 'ja/blog-fishing.html'},
+        'copy': {
+            'zh': {
+                'title': '农场里的捕鱼玩法：渔船码头、鱼肉市场与鱼群恢复 | SUPUZZ 田园',
+                'desc': 'SUPUZZ 田园渔场捕鱼怎么玩？从开拓新区发现渔场、建 180 G 渔船码头、每航次带回 2 份鱼肉，到 140 G 鱼肉市场按 18 G/份出售，讲清鱼群恢复、自动捕鱼与加成规则。免费网页游戏，边读边玩。',
+                'keywords': '捕鱼游戏,钓鱼游戏,农场捕鱼,渔船码头,鱼肉市场,网页捕鱼游戏,农场经营游戏,SUPUZZ 田园',
+                'section': '玩法入门',
+                'h1': '农场里的捕鱼玩法：渔船码头、鱼肉市场与鱼群恢复',
+                'eyebrow': 'SUPUZZ GARDEN · 博客 / 玩法入门',
+                'intro': '农场开拓到新的地方，有时会发现一片碧水渔场。水面不能种菜，但可以放船捕鱼，把鱼肉送到市场卖钱。这篇按真实流程写：怎么找到渔场、怎么建码头和市场、一趟能带回多少鱼、鱼群怎么恢复。',
+                'cardTitle': '农场里的捕鱼玩法：渔船码头、鱼肉市场与鱼群恢复',
+                'cardDesc': '开拓新区发现渔场，建码头派船出航，再把鱼肉送进市场。每航次 2 份、鱼群 20 秒恢复一尾，这套规则一次讲清。',
+                'toc': '这篇聊什么',
+                'imgAlt': 'SUPUZZ 田园渔场的湖面、岸边码头与停靠的渔船',
+                'imgCaption': '渔场的水面不能种菜，但可以建码头、派船出航捕鱼。',
+                'tldrTitle': '要点速览',
+                'tldr': [
+                    '渔场在开拓新区时随机出现，迷雾散开后才看得见，地貌由世界种子固定，不会因读档改变。',
+                    '建渔船码头（180 G）后才能捕鱼，每片渔场一艘船，同一时间只安排一位伙伴出航。',
+                    '每航次捕鱼动作 6 秒，另计往返路程，最多带回 2 份鱼肉；鱼群上限 12 尾，每 20 秒恢复 1 尾。',
+                    '鱼肉市场（140 G）基础售价 18 G/份，仓库、物流与总部的全场加成同样适用于鱼肉。',
+                ],
+                'faqTitle': '常见问题',
+                'faq': [
+                    ('渔场在哪里找？', '新开拓的地区有机会出现碧水渔场，开拓完成、迷雾散开后才会看见。地貌由世界种子固定，刷新和读档都不会重抽。'),
+                    ('怎么开始捕鱼？', '先在渔场岸边建渔船码头（180 G），才能安排伙伴下水捕鱼。每片渔场配一艘船，同一时间只用一位伙伴。'),
+                    ('一趟能捕多少鱼？', '每航次捕鱼动作 6 秒，另计往返路程，最多带回 2 份鱼肉，返航抵达码头后才入库。'),
+                    ('鱼肉怎么卖、多少钱？', '在岸边另建鱼肉市场（140 G），伙伴送到后出售全场鱼肉，基础售价 18 G/份；仓库、物流、总部的加成同样适用。'),
+                    ('鱼会被捕光吗？', '鱼群上限 12 尾，每 20 秒恢复 1 尾；耗尽时等补充即可，离线最多补算 10 分钟。鱼肉库存和菜篮是分开的。'),
+                ],
+                'sections': [
+                    ('s1', '先找到渔场，再把码头建起来', [
+                        '渔场不是一开始就有，而是在开拓新区时有机会出现。开拓完成、迷雾散开后，你才会看见一片碧水渔场；它的地貌由世界种子固定，刷新和读档都不会变。渔场的水面不能开垦种菜，普通伙伴可以沿岸通行。',
+                        '点击湖面、岸上空地或渔船码头，建造渔船码头（180 G）后才能安排下水捕鱼。每片渔场配一艘船，同一时间只用一位伙伴，出航、抄网捕鱼、返航卸货都由伙伴真实执行。',
+                    ]),
+                    ('s2', '一趟带回两份鱼肉', [
+                        '每航次的捕鱼动作需要 6 秒，外加往返路程，最多带回 2 份鱼肉。鱼肉在返航抵达码头后才入库，不会提前结算。鱼群上限 12 尾，每 20 秒恢复 1 尾；耗尽时等它补充，离线最多补算 10 分钟。',
+                        '出航、捕鱼、返航、出售任务和全部渔业库存都写进双存档，刷新后接着执行，每份鱼肉只结算一次。自动照料的伙伴会使用已有的船和市场捕鱼、出售，但不会自己花钱建码头或市场——这两处要你先建好。',
+                    ]),
+                    ('s3', '鱼肉市场：把鱼变成金币', [
+                        '在渔场另一处岸上空地建鱼肉市场（140 G），伙伴送到后出售全场鱼肉，基础售价 18 G/份。仓库、物流与总部的全场销售加成同样适用于鱼肉，收入计入发展阶段的累计销售条件。鱼肉库存独立于菜篮，两边互不占用。',
+                        '邻近渔场的伙伴在自动照料时会优先捕鱼；还没卖出的鱼肉攒到 12 份时，自动捕捞会暂停，避免库存无限堆积。想多赚一笔，记得先把仓库和后续的销售加成建起来。',
+                    ]),
+                    ('s4', '渔场和农场经营怎么配合', [
+                        '捕鱼不替代种菜，而是多一条稳定的收入线。前期靠菜田回款，等开拓出渔场再补上码头和市场，两条线一起供发展升级的条件。鱼肉出售计入累计销售额，对推进五个发展阶段同样有用。',
+                        '别把伙伴全调去捕鱼：菜田、浇水和施工也需要人。让自动照料的伙伴就近捕鱼，自己保留调度空间，农场和渔场才能一起往前走。',
+                    ]),
+                ],
+                'relatedTitle': '继续读',
+                'related': [('/blog-farming-start.html', '种田新手怎么开局'), ('/guide.html', '田园图鉴'), ('/blog.html', '返回博客')],
+                'start': '开拓到一片渔场，建好码头，让伙伴把第一船鱼带回来。',
+                'play': '打开网页版', 'back': '返回博客',
+            },
+            'en': {
+                'title': 'Fishing in a Farm Game: Boat Dock, Fish Market and Stock Recovery | SUPUZZ Garden',
+                'desc': 'How does fishing work in SUPUZZ Garden? Find a fishery, build the 180 G boat dock, bring back 2 fish per trip and sell at 18 G each from a 140 G fish market — including stock recovery and auto-fishing. Free browser game.',
+                'keywords': 'fishing game,farming and fishing,boat dock,fish market,fishery,free browser game,SUPUZZ Garden,how to fish',
+                'section': 'Getting started',
+                'h1': 'Fishing in a farm game: boat dock, fish market and stock recovery',
+                'eyebrow': 'SUPUZZ GARDEN · Blog / Getting started',
+                'intro': 'Expand the farm far enough and you may find a clear-water fishery. You cannot plant on the water, but you can launch a boat and sell the catch. This guide follows the real flow: finding the fishery, building the dock and market, how much a trip brings back and how the stock recovers.',
+                'cardTitle': 'Fishing in a farm game: boat dock, fish market and stock recovery',
+                'cardDesc': 'Find a fishery, build a dock and send the boat out, then sell the catch at the market. Two fish per trip and a new fish every 20 seconds, explained.',
+                'toc': 'In this article',
+                'imgAlt': 'The lake, shoreline dock and moored boat at a SUPUZZ Garden fishery',
+                'imgCaption': 'A fishery cannot be planted, but you can build a dock and send a boat out to fish.',
+                'tldrTitle': 'Key takeaways',
+                'tldr': [
+                    'Fisheries appear while expanding to new land and only show once the fog lifts; terrain is fixed by the world seed and survives reloads.',
+                    'Build a boat dock (180 G) before you can fish; each fishery has one boat and only one helper at a time.',
+                    'Each trip takes 6 seconds of fishing plus travel and brings back at most 2 fish; stock caps at 12 and recovers one every 20 seconds.',
+                    'A fish market (140 G) sells fish at 18 G each, and barn, logistics and headquarters bonuses apply to fish too.',
+                ],
+                'faqTitle': 'Frequently asked questions',
+                'faq': [
+                    ('Where do I find a fishery?', 'Newly expanded areas may contain a clear-water fishery, visible only after the fog lifts. The terrain is fixed by the world seed, so refreshing or reloading will not reroll it.'),
+                    ('How do I start fishing?', 'Build a boat dock (180 G) on the shore first, then assign a helper to fish. Each fishery has one boat and one helper at a time.'),
+                    ('How much does a trip bring back?', 'Each trip takes 6 seconds of fishing plus travel and brings back at most 2 fish, added to storage only after the boat returns to the dock.'),
+                    ('How do I sell fish and for how much?', 'Build a fish market (140 G) elsewhere on the shore; a helper sells the fish at 18 G each. Barn, logistics and headquarters bonuses apply as well.'),
+                    ('Can I run out of fish?', 'Stock caps at 12 and recovers one every 20 seconds; wait when it empties, with up to 10 minutes of offline catch-up. Fish storage is separate from the crop basket.'),
+                ],
+                'sections': [
+                    ('s1', 'Find the fishery and build the dock', [
+                        'A fishery is not there from the start. It can appear when you expand to a new area, and only becomes visible after the fog lifts as a stretch of clear water. Its terrain is fixed by the world seed, so it stays the same across refreshes and reloads. You cannot farm the water, but helpers can walk along the shore.',
+                        'Click the lake, an empty shore tile or the boat dock to build a boat dock (180 G), which unlocks fishing. Each fishery has one boat and one helper at a time. Casting off, netting fish, returning and unloading are all carried out by the helper.',
+                    ]),
+                    ('s2', 'Two fish per trip', [
+                        'Each trip takes 6 seconds of fishing plus travel time and brings back at most 2 fish. Fish enter storage only after the boat reaches the dock, never in advance. Stock caps at 12 and recovers one every 20 seconds; when it runs out, wait for it to replenish, with up to 10 minutes of offline catch-up.',
+                        'Trips, fishing, returns, selling and all fish stock are saved in the double save, so a refresh continues where you left off and each fish is counted once. Auto-care helpers will use an existing boat and market to fish and sell, but they will not spend coin building a dock or market — build those first.',
+                    ]),
+                    ('s3', 'The fish market: turning fish into coin', [
+                        'Build a fish market (140 G) on another shore tile; a helper sells all fish there at a base 18 G each. Barn, logistics and headquarters sales bonuses apply to fish as well, and the income counts toward cumulative sales for development stages. Fish storage is independent of the crop basket.',
+                        'Helpers with auto-care near a fishery prioritise fishing; when unsold fish reaches 12, auto-fishing pauses to avoid endless stockpiling. To earn more, build the barn and later sales bonuses first.',
+                    ]),
+                    ('s4', 'How fishing fits with the farm', [
+                        'Fishing does not replace farming; it adds a steady second income. Early on the fields pay the bills, and once you expand into a fishery you add the dock and market for a second line feeding the same upgrade conditions. Selling fish counts toward cumulative sales, helping push through the five stages.',
+                        'Do not send every helper fishing: fields, watering and construction need people too. Let auto-care helpers fish nearby and keep some room to direct them yourself, so the farm and fishery grow together.',
+                    ]),
+                ],
+                'relatedTitle': 'Keep reading',
+                'related': [('/en/blog-farming-start.html', 'How to start a farm'), ('/en/guide.html', 'Field guide'), ('/en/blog.html', 'Back to the blog')],
+                'start': 'Expand into a fishery, build the dock and bring back the first boatload.',
+                'play': 'Play now', 'back': 'Back to the blog',
+            },
+            'ja': {
+                'title': '農場ゲームの魚釣り：船小屋、魚市場、魚群の回復 | SUPUZZ ガーデン',
+                'desc': 'SUPUZZ ガーデンの漁場での魚釣りを解説。新区画で漁場を見つけ、180 G の船小屋を建て、一回 2 匹を持ち帰り、140 G の魚市場で 18 G/匹で売る。魚群の回復と自動漁労のルールまで。無料ブラウザゲーム。',
+                'keywords': '魚釣りゲーム,農場 魚釣り,船小屋,魚市場,漁場,ブラウザゲーム,SUPUZZ ガーデン,釣り',
+                'section': '遊び方入門',
+                'h1': '農場ゲームの魚釣り：船小屋、魚市場、魚群の回復',
+                'eyebrow': 'SUPUZZ GARDEN · ブログ / 遊び方入門',
+                'intro': '農場を広げていくと、澄んだ水の漁場に出会うことがあります。水面には畑を作れませんが、船を出して魚を売れます。この記事は実際の流れに沿って、漁場の見つけ方、船小屋と魚市場の建て方、一回の漁獲量、魚群の回復を説明します。',
+                'cardTitle': '農場ゲームの魚釣り：船小屋、魚市場、魚群の回復',
+                'cardDesc': '漁場を見つけ、船小屋を建てて出航し、魚市場で売る。一回 2 匹、20 秒ごとに一匹回復するルールをまとめました。',
+                'toc': 'この記事の内容',
+                'imgAlt': 'SUPUZZ ガーデンの漁場、岸の船小屋と停泊した漁船',
+                'imgCaption': '漁場の水面には畑を作れませんが、船小屋を建てて漁に出られます。',
+                'tldrTitle': 'この記事のポイント',
+                'tldr': [
+                    '漁場は新区画の開拓時に現れ、霧が晴れて初めて見えます。地形はワールドシードで固定され、読み込みでも変わりません。',
+                    '船小屋（180 G）を建てて初めて漁ができます。漁場ごとに船は一艘、同時に出る仲間は一人だけです。',
+                    '一回の漁労は 6 秒と往復時間で、最大 2 匹を持ち帰ります。魚群は上限 12 匹、20 秒ごとに一匹回復します。',
+                    '魚市場（140 G）では一匹 18 G で売却。納屋・物流・本部の全場ボーナスも魚に適用されます。',
+                ],
+                'faqTitle': 'よくある質問',
+                'faq': [
+                    ('漁場はどこで見つかりますか？', '新しく開拓した地域に澄んだ水の漁場が現れることがあり、開拓完了と霧が晴れて初めて見えます。地形はワールドシードで固定され、更新や読み込みでも作り直されません。'),
+                    ('漁を始めるには？', 'まず岸に船小屋（180 G）を建て、仲間に漁を割り当てます。漁場ごとに船は一艘、同時に出る仲間は一人だけです。'),
+                    ('一回で何匹とれますか？', '一回の漁労は 6 秒と往復時間で、最大 2 匹を持ち帰ります。船が小屋に戻って初めて在庫に入ります。'),
+                    ('魚はどう売りますか？いくらですか？', '岸の別の場所に魚市場（140 G）を建てると、仲間が魚を一匹 18 G で売ります。納屋・物流・本部のボーナスも適用されます。'),
+                    ('魚がいなくなりますか？', '魚群は上限 12 匹で 20 秒ごとに一匹回復します。空になったら回復を待ち、オフラインは最大 10 分まで遡ります。魚の在庫は菜籠とは別です。'),
+                ],
+                'sections': [
+                    ('s1', '漁場を見つけ、船小屋を建てる', [
+                        '漁場は最初からあるわけではありません。新しい地域を開拓したときに現れることがあり、霧が晴れて初めて澄んだ水面として見えます。地形はワールドシードで固定され、更新や読み込みでも変わりません。水面には畑を作れず、仲間は岸沿いに歩けます。',
+                        '湖面、岸の空き地、船小屋をクリックして船小屋（180 G）を建てると漁ができるようになります。漁場ごとに船は一艘、同時に出る仲間は一人だけ。出航、網での漁、帰航、荷下ろしはすべて仲間が実際に行います。',
+                    ]),
+                    ('s2', '一回に二匹を持ち帰る', [
+                        '一回の漁労は 6 秒と往復時間がかかり、最大 2 匹を持ち帰ります。魚は船が小屋に戻って初めて在庫に入り、それ以前に精算されることはありません。魚群は上限 12 匹、20 秒ごとに一匹回復し、尽きたら回復を待ちます。オフラインは最大 10 分まで遡って反映されます。',
+                        '出航・漁労・帰航・販売と魚の在庫はすべてセーブに書き込まれ、更新後も続きから再開でき、一匹ずつ一度だけ精算されます。自動世話の仲間は既存の船と市場を使って漁と販売をしますが、船小屋や魚市場を自分で建てることはありません。先に建てておきましょう。',
+                    ]),
+                    ('s3', '魚市場：魚を銅貨に変える', [
+                        '岸の別の空き地に魚市場（140 G）を建てると、仲間がそこで魚を一匹 18 G で売ります。納屋・物流・本部の販売ボーナスも魚に適用され、収入は段階解放の累計販売条件に数えられます。魚の在庫は菜籠とは独立しており、互いに影響しません。',
+                        '漁場の近くの仲間は自動世話で漁を優先します。未販売の魚が 12 匹たまると自動漁労は一旦止まり、在庫が際限なく増えるのを防ぎます。もっと稼ぐなら、先に納屋とその後の販売ボーナスを揃えましょう。',
+                    ]),
+                    ('s4', '漁場と農場経営の両立', [
+                        '漁は畑の代わりではなく、もう一つの安定した収入です。序盤は畑で回収し、漁場が見つかったら船小屋と市場を足して、二本の収入で段階解放の条件を満たします。魚の売却も累計販売に数えられるので、五段階を進めるのに役立ちます。',
+                        '仲間を全員漁に回さないでください。畑の世話や水やり、施工にも人手が必要です。自動世話の仲間に近くの漁を任せ、自分は割り当ての余裕を残すと、農場と漁場が一緒に育ちます。',
+                    ]),
+                ],
+                'relatedTitle': 'あわせて読む',
+                'related': [('/ja/blog-farming-start.html', '農場のはじめ方'), ('/ja/guide.html', 'フィールド図鑑'), ('/ja/blog.html', 'ブログに戻る')],
+                'start': '漁場を開拓し、船小屋を建てて、最初の漁を迎えましょう。',
+                'play': 'ブラウザ版を開く', 'back': 'ブログに戻る',
+            },
+        },
+    },
+    {
+        'slug': 'coral-reef',
+        'date': '2026-12-09',
+        'image': '/assets/coral-reef-cover.jpg',
+        'paths': {'zh': 'blog-coral-reef.html', 'en': 'en/blog-coral-reef.html', 'ja': 'ja/blog-coral-reef.html'},
+        'copy': {
+            'zh': {
+                'title': '珊瑚海底世界搭建攻略：珊瑚繁殖与各种鱼的放置 | SUPUZZ 田园',
+                'desc': '珊瑚海底世界怎么搭？从珊瑚种植、约 10 分钟长成 4×4 礁盘、四个生长阶段与最多 2 片繁殖，到小丑鱼、河豚、魔鬼鱼、水母的放置规则与环境分金币产出，一篇讲清 SUPUZZ 田园的海底建造顺序。',
+                'keywords': '珊瑚海底世界,珊瑚礁搭建,珊瑚繁殖,小丑鱼放置,魔鬼鱼,水母,农场游戏攻略,SUPUZZ 田园,免费网页游戏',
+                'section': '建造笔记',
+                'h1': '如何搭建珊瑚海底世界，还有各种鱼',
+                'eyebrow': 'SUPUZZ GARDEN · 博客 / 建造笔记',
+                'intro': '海底最热闹的时候，往往是珊瑚先长起来，鱼才慢慢有了去处。这篇按实际搭建顺序写：先选水域、种珊瑚，再把各种海洋生物放进它们该待的位置。',
+                'cardTitle': '如何搭建珊瑚海底世界，还有各种鱼',
+                'cardDesc': '从第一片珊瑚群开始，摆好鹿角珊瑚、海扇和管状海绵，再让小丑鱼、魔鬼鱼、水母各就各位。照着这套顺序，在农场里搭出一片会生长的海底世界。',
+                'toc': '这篇聊什么',
+                'imgAlt': 'SUPUZZ 田园里长成的白色与淡紫色珊瑚礁，小丑鱼与黄尾鱼在礁石上方游动',
+                'imgCaption': '长成后的珊瑚礁与鱼群：先有礁，鱼才有去处。',
+                'tldrTitle': '要点速览',
+                'tldr': [
+                    '珊瑚群水里和岸上都能种，约 10 分钟长成 4×4 的礁盘；想让鱼住进来，先留出一片水面。',
+                    '四个生长阶段是微光、涌动、繁茂、璀璨；每片母珊瑚最多繁殖 2 片，树木容量满了会暂停。',
+                    '海洋生物只能放在珊瑚礁附近水域，按活动高度分层，留出开阔水面比塞满每个角落更好看。',
+                    '附近的树木、水面、装饰和菜田抬高环境分，每几秒结算一次金币收入。',
+                ],
+                'faqTitle': '常见问题',
+                'faq': [
+                    ('珊瑚要多久才能长成礁？', '刚种下时只是一小丛，约 10 分钟长成 4×4 的珊瑚礁，中间会依次经过微光、涌动、繁茂、璀璨四个阶段。'),
+                    ('珊瑚为什么不再繁殖了？', '每片母珊瑚最多分出 2 片；另外地图上树木容量已满时，繁殖会暂时停下，先清出空间就好。'),
+                    ('鱼放不进去怎么办？', '海洋生物只能放在珊瑚礁附近的水域，最常见的原因是附近还没有成熟的珊瑚礁；陆地宠物也不能放进珊瑚影响的浅海。'),
+                    ('有哪些海洋生物可以放？', '小丑鱼、苏梅鱼、白鲳鱼、章鱼、河豚、魔鬼鱼和水母，都收在宠物栏的「海洋生物」分组里，按类别挑最快。'),
+                    ('珊瑚除了好看还有什么用？', '附近的树木、水面、装饰和菜田越多，环境分越高，每几秒会结算一次金币收入；先在旁边补树和水面收益最明显。'),
+                ],
+                'sections': [
+                    ('s1', '先选一片水域，把珊瑚种下去', [
+                        '海底珊瑚群水里和岸上都能种，但如果你想让鱼群也住进来，就要先把一片水面留出来。珊瑚群由鹿角珊瑚、海扇、管状海绵、脑珊瑚和海葵组成；每一群的配色和构成都不太一样，刚种下时只是一小丛，约 10 分钟长成 4×4 的珊瑚礁。',
+                        '先种两三片，观察它们各自长成什么样子，再决定哪里补、哪里留空。比一上来就铺满更容易看出层次。',
+                    ]),
+                    ('s2', '让珊瑚长成礁：四个阶段与两片繁殖', [
+                        '珊瑚会依次经过微光、涌动、繁茂、璀璨四个阶段。成熟后它会向附近繁殖，每片母珊瑚最多分出 2 片；地图上树木容量已满时，繁殖会暂时停下。',
+                        '别急着把整片海铺满，给新珊瑚留出能长开的距离。过一阵再回来看看，礁石会自己连成一片。',
+                    ]),
+                    ('s3', '环境越好，金币越多', [
+                        '珊瑚不是纯摆设。附近的树木、水面、装饰和菜田越多，环境分越高，每几秒就会结算一次金币收入。想提高产出，先补树和水面，再添装饰与菜田；右侧面板能看到环境分、生长进度和已繁殖数量。',
+                        '同一片海域的珊瑚使用邻近色、底座是海水蓝，不需要刻意混搭，整体反而更像真实的礁盘。',
+                    ]),
+                    ('s4', '把鱼请进来：谁住珊瑚礁、谁在浅海', [
+                        '海洋生物只能放在珊瑚礁附近的水域，陆地宠物不能放进珊瑚影响的浅海。小丑鱼在礁石上方来回游，苏梅鱼拖着黄色长背鳍缓慢巡游，白鲳鱼贴着水面成群移动；章鱼沿礁石边缘浮游，河豚带着短刺在浅海里慢慢摆鳍，魔鬼鱼像水下风筝一样扇动胸鳍滑翔，水母则半透明地漂着、轻轻收缩触手。',
+                        '这些海洋生物都收在宠物栏的「海洋生物」分组里，按类别挑比逐个翻找快得多。',
+                    ]),
+                    ('s5', '按层次布置，留出鱼游动的空间', [
+                        '把长成的大珊瑚群当作骨架，高低错落摆开；海扇和管状海绵填在空隙里，让礁盘看起来密而不乱。鱼按活动高度分层：白鲳鱼贴近水面，魔鬼鱼在中层，小丑鱼和苏梅鱼绕着礁石上方，章鱼贴边缘，水母慢慢浮着。',
+                        '同种海洋生物会成群游动，所以留出一片开阔水域，比把鱼塞满每个角落更好看。',
+                    ]),
+                    ('s6', '几个容易踩的坑', [
+                        '鱼放不进去，通常是附近还没有成熟的珊瑚礁；珊瑚停止繁殖，可能是树木容量已满，或这片母珊瑚已经分出 2 片；金币产出偏低，就回头补环境分。',
+                        '手机上如果掉帧，画面会自动逐级降低分辨率，流畅后再慢慢提回来。缩放太小会被自动抬高，不用担心视角卡在过近的位置。',
+                    ]),
+                ],
+                'relatedTitle': '继续读',
+                'related': [('/guide.html', '田园图鉴'), ('/blog.html', '返回博客'), ('/', '回到首页')],
+                'start': '从第一片珊瑚群开始，让鱼群自己搬进来。',
+                'play': '打开网页版', 'back': '返回博客',
+            },
+            'en': {
+                'title': 'How to Build a Coral Reef & Place Fish: A Farming Game Guide | SUPUZZ Garden',
+                'desc': 'How to build an undersea coral world in SUPUZZ Garden: plant coral, grow a 4x4 reef in about 10 minutes, understand the four growth stages and the two-cluster spreading limit, then place clownfish, pufferfish, manta rays and jellyfish.',
+                'keywords': 'coral reef guide,how to build a coral reef,undersea world,clownfish,manta ray,jellyfish,farming game,SUPUZZ Garden,free browser game',
+                'section': 'Build notes',
+                'h1': 'How to build an undersea coral world — and fill it with fish',
+                'eyebrow': 'SUPUZZ GARDEN · Blog / Build notes',
+                'intro': 'The liveliest part of the sea is usually the part where the coral grows first and the fish arrive later. This guide follows that same order: pick the water, plant the reef, then place each marine creature where it belongs.',
+                'cardTitle': 'How to build an undersea coral world — and fill it with fish',
+                'cardDesc': 'Start with one coral cluster, place staghorn coral, sea fans and tube sponges, then give clownfish, manta rays and jellyfish somewhere to swim. Follow this order to grow a reef in your farm.',
+                'toc': 'In this article',
+                'imgAlt': 'A grown coral reef in SUPUZZ Garden with white and pale purple coral and fish swimming above it',
+                'imgCaption': 'A grown reef with fish: the coral comes first, then the fish arrive.',
+                'tldrTitle': 'Key takeaways',
+                'tldr': [
+                    'Coral clusters can be planted in water or on land, and grow into a 4x4 reef in about 10 minutes. Leave open water first if you want fish to move in.',
+                    'Four growth stages — Glimmer, Surge, Lush, Radiant — and each mother cluster spreads to at most two new ones; spreading pauses when tree capacity is full.',
+                    'Marine creatures only go in water near a reef. Layer them by depth and keep some open water instead of filling every corner.',
+                    'Nearby trees, water, decorations and crops raise the environment score, which pays out coins every few seconds.',
+                ],
+                'faqTitle': 'Frequently asked questions',
+                'faq': [
+                    ('How long does coral take to grow into a reef?', 'It starts as a small clump and grows into a 4x4 reef in about 10 minutes, passing through four stages: Glimmer, Surge, Lush and Radiant.'),
+                    ('Why did my coral stop spreading?', 'Each mother cluster can produce at most two new ones. Spreading also pauses while the map is at its tree capacity, so clear some space first.'),
+                    ('Why can’t I place a fish?', 'Marine creatures can only be placed in water near a coral reef — most often there is no mature reef nearby yet. Land pets cannot go into shallows affected by coral either.'),
+                    ('Which marine creatures can I place?', 'Clownfish, sumei fish, pomfret, octopuses, pufferfish, manta rays and jellyfish. All of them live in the “Marine life” group of the pet panel.'),
+                    ('Does coral do anything besides look nice?', 'The more trees, water, decorations and crops nearby, the higher the environment score, and coins are paid out every few seconds. Adding trees and water first gives the clearest boost.'),
+                ],
+                'sections': [
+                    ('s1', 'Pick a stretch of water, then plant the coral', [
+                        'Undersea coral clusters can be planted both in water and on land, but if you want fish to move in, leave a stretch of water free first. Each cluster is made of staghorn coral, sea fans, tube sponges, brain coral and anemones. Every one has a slightly different palette and mix; it starts as a small clump and grows into a 4×4 reef in about 10 minutes.',
+                        'Plant two or three clusters first and see how each one turns out before deciding where to add more and where to leave open water. It makes the final layout much easier to read.',
+                    ]),
+                    ('s2', 'From glimmer to radiant: growth and new coral', [
+                        'Coral moves through four stages: Glimmer, Surge, Lush and Radiant. Once mature, it spreads to nearby tiles, with each mother cluster producing up to two new ones. If the map has reached its tree capacity, spreading pauses for a while.',
+                        'There is no rush to cover the whole sea. Leave enough room between clusters for new coral to grow, then come back later — the reef will join up on its own.',
+                    ]),
+                    ('s3', 'Better surroundings, more coins', [
+                        'Coral is more than decoration. Trees, water, decorations and crops nearby all raise the environment score, and coins are paid out every few seconds. To improve income, add trees and water first, then decorations and fields. The side panel shows the environment score, growth progress and how many clusters have spread.',
+                        'Coral in the same area uses neighbouring colours and a deep sea-blue base. You do not need to mix colours on purpose; the reef looks more natural when it stays in one family.',
+                    ]),
+                    ('s4', 'Move the fish in: reef dwellers and shallow-water roamers', [
+                        'Marine creatures can only be placed in water near a coral reef, and land pets cannot go into shallows affected by coral. Clownfish swim back and forth above the reef, sumei fish drift slowly with long yellow dorsal fins, and pomfret travel in silver groups near the surface. Octopuses float along the reef edge, pufferfish patrol the shallows with short spines, manta rays glide on wide wings, and jellyfish pulse gently as they drift.',
+                        'All of them live in the “Marine life” group of the pet panel, so pick from that group instead of scrolling through every pet.',
+                    ]),
+                    ('s5', 'Layer the scene and leave room to swim', [
+                        'Treat the grown coral clusters as a skeleton with uneven heights, and fill the gaps with sea fans and tube sponges so the reef looks dense without turning messy. Layer the fish by depth: pomfret near the surface, manta rays in the middle, clownfish and sumei just above the reef, octopuses along the edge, jellyfish drifting slowly.',
+                        'Fish of the same species swim together, so a patch of open water looks better than crowding every corner with fish.',
+                    ]),
+                    ('s6', 'A few snags worth knowing', [
+                        'If a fish cannot be placed, there is probably no mature reef nearby. If coral stops spreading, the tree capacity may be full, or that mother cluster may already have produced two new ones. Low coin income usually means the environment score needs another boost.',
+                        'On a phone, the view steps down in resolution when frames drop and climbs back when things settle. If the zoom becomes too small, the game lifts it automatically.',
+                    ]),
+                ],
+                'relatedTitle': 'Keep reading',
+                'related': [('/en/guide.html', 'Field guide'), ('/en/blog.html', 'Back to the blog'), ('/en/', 'Back to home')],
+                'start': 'Plant the first coral cluster and let the fish find their way in.',
+                'play': 'Play now', 'back': 'Back to the blog',
+            },
+            'ja': {
+                'title': 'サンゴ礁の海底世界のつくり方：サンゴの繁殖と魚の配置ガイド | SUPUZZ ガーデン',
+                'desc': 'SUPUZZ ガーデンでサンゴの海底世界をつくる方法。サンゴの植え方、約 10 分で育つ 4×4 の礁、四段階の成長と最大 2 群までの繁殖、クマノミやフグ、マンタ、クラゲの配置ルールと環境スコアを順に解説します。',
+                'keywords': 'サンゴ礁,海底世界,サンゴ 育て方,サンゴ 繁殖,クマノミ,マンタ,クラゲ,農場ゲーム,SUPUZZ ガーデン,ブラウザゲーム',
+                'section': '建造ノート',
+                'h1': 'サンゴの海底世界をつくる：サンゴとさまざまな魚の配置',
+                'eyebrow': 'SUPUZZ GARDEN · ブログ / 建造ノート',
+                'intro': '海底がいちばん賑やかになるのは、サンゴが先に育ち、あとから魚が集まってきたときです。この記事も同じ順番で書きます。水面を選び、サンゴを植え、それから海洋生物をそれぞれの場所へ配置します。',
+                'cardTitle': 'サンゴの海底世界をつくる：サンゴとさまざまな魚の配置',
+                'cardDesc': '最初のサンゴ群から始めて、鹿角サンゴやウチワサンゴ、管状スポンジを並べ、クマノミやマンタ、クラゲの居場所を決める。その順番で、育つ海底世界を農場につくれます。',
+                'toc': 'この記事の内容',
+                'imgAlt': 'SUPUZZ ガーデンで育った白と淡い紫のサンゴ礁と、その上を泳ぐ魚たち',
+                'imgCaption': '育ったサンゴ礁と魚の群れ。まず礁があり、あとから魚が集まる。',
+                'tldrTitle': 'この記事のポイント',
+                'tldr': [
+                    'サンゴ群は水中にも岸にも植えられ、約 10 分で 4×4 の礁に育ちます。魚にも住んでもらうなら、先に水面を空けておきましょう。',
+                    '成長は「きらめき」「うねり」「繁茂」「燦然」の四段階。母サンゴ一枚につき最大 2 群まで増え、樹木容量がいっぱいだと繁殖は一時停止します。',
+                    '海洋生物はサンゴ礁の近くの水域にだけ置けます。高さで層に分け、隅々まで埋めるより開けた水面を残すときれいです。',
+                    '近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。',
+                ],
+                'faqTitle': 'よくある質問',
+                'faq': [
+                    ('サンゴが礁に育つまでどのくらい？', '植えたばかりは小さな塊で、約 10 分で 4×4 のサンゴ礁になります。「きらめき」「うねり」「繁茂」「燦然」の四段階を順にたどります。'),
+                    ('サンゴが増えなくなったのはなぜ？', '母サンゴ一枚につき最大 2 群までです。また地図の樹木容量がいっぱいになると繁殖が一時停止するので、まず空間を空けましょう。'),
+                    ('魚が置けないときは？', '海洋生物はサンゴ礁の近くの水域にだけ置けます。多くは近くに成熟した礁がないためです。陸のペットはサンゴの影響がある浅海には入れません。'),
+                    ('どんな海洋生物が置けますか？', 'クマノミ、スメイフィッシュ、白鯧、タコ、フグ、マンタ、クラゲです。いずれもペット欄の「海洋生物」グループに入っています。'),
+                    ('サンゴは見た目以外に役に立ちますか？', '近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。まず木と水面を補うと効果がはっきりします。'),
+                ],
+                'sections': [
+                    ('s1', '水面を選び、サンゴを植える', [
+                        '海底のサンゴ群は水中にも岸にも植えられますが、魚にも住んでもらうなら、まず水面を少し空けておきましょう。サンゴ群は鹿角サンゴ、ウチワサンゴ、管状スポンジ、脳サンゴ、イソギンチャクで構成され、群れごとに色や組み合わせが違います。植えたばかりの小さな塊が、約 10 分で 4×4 のサンゴ礁に育ちます。',
+                        '最初は二三群だけ植えて、それぞれどう育つか見てから、足す場所と空ける場所を決めると、層がつくりやすくなります。',
+                    ]),
+                    ('s2', 'きらめきから燦然へ：育ちと繁殖', [
+                        'サンゴは「きらめき」「うねり」「繁茂」「燦然」の四段階をたどります。成熟すると周囲へ繁殖し、母サンゴ一枚につき最大 2 群まで増えます。地図の樹木容量がいっぱいになると、繁殖は一時停止します。',
+                        '海面を一気に埋めず、新しいサンゴが育つ間隔を残しておきましょう。しばらくして戻ると、礁が自然につながっています。',
+                    ]),
+                    ('s3', '環境がよいほどコインが増える', [
+                        'サンゴは観賞用だけではありません。近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。収入を上げたいなら、まず木と水面を補い、その次に装飾と畑を足します。右側のパネルで環境スコア、成長度、繁殖数を確認できます。',
+                        '同じ海域のサンゴは近い色合いと深い青色の土台でまとまっています。無理に色を混ぜなくても、礁らしい落ち着いた見た目になります。',
+                    ]),
+                    ('s4', '魚を迎える：礁に住む者、浅海を巡る者', [
+                        '海洋生物はサンゴ礁の近くの水域にだけ置けます。陸のペットはサンゴの影響がある浅海には入れません。クマノミは礁の上を往復し、スメイフィッシュは黄色い長い背びれでゆっくり巡り、白鯧は銀白色の群れで水面近くを移動します。タコは礁の縁を漂い、フグは短い棘をもって浅海を泳ぎ、マンタは広い翼で滑るように泳ぎ、クラゲは半透明の傘を軽く収縮させながら浮かびます。',
+                        'いずれもペット欄の「海洋生物」グループに入っているので、そこから選ぶと探す時間を減らせます。',
+                    ]),
+                    ('s5', '層にして配置し、泳ぐ余白をつくる', [
+                        '育った大きなサンゴ群を高さの違う骨格として並べ、隙間にウチワサンゴや管状スポンジを入れると、密でもごちゃつかない礁になります。魚は高さで分けましょう。白鯧は水面近く、マンタは中段、クマノミとスメイフィッシュは礁の上、タコは縁、クラゲはゆっくり浮かせます。',
+                        '同じ種類の海洋生物は群れで泳ぐので、隅々まで魚で埋めるより、開けた水域を残したほうが絵になります。',
+                    ]),
+                    ('s6', 'つまずきやすいポイント', [
+                        '魚が置けないときは、近くに成熟したサンゴ礁がないことが多いです。サンゴが増えないときは樹木容量がいっぱいか、母サンゴがすでに 2 群分けた可能性があります。コインが増えないときは環境スコアを見直しましょう。',
+                        'スマホでフレームが落ちると解像度が段階的に下がり、安定すると徐々に戻ります。ズームが小さくなりすぎても、ゲーム側が自動で引き上げます。',
+                    ]),
+                ],
+                'relatedTitle': 'あわせて読む',
+                'related': [('/ja/guide.html', 'フィールド図鑑'), ('/ja/blog.html', 'ブログに戻る'), ('/ja/', 'ホームに戻る')],
+                'start': '最初のサンゴ群を植えて、魚が集まるのを待ってみましょう。',
+                'play': 'ブラウザ版を開く', 'back': 'ブログに戻る',
+            },
+        },
+    },
+]
+
+ALT = {'zh-CN': ['ja', 'en'], 'en': ['zh-CN', 'ja'], 'ja': ['zh-CN', 'en']}
+ALT_LOCALE = {'zh-CN': 'zh_CN', 'en': 'en_US', 'ja': 'ja_JP'}
+PLAY_LANG = {'zh': 'zh-CN', 'en': 'en', 'ja': 'ja'}
+LANG_CODE = {'zh': 'zh-CN', 'en': 'en', 'ja': 'ja'}
 
 
 def esc(s):
@@ -270,33 +618,44 @@ def esc(s):
              .replace('>', '&gt;').replace('"', '&quot;'))
 
 
-def word_count(cfg, key):
-    a = cfg['article']
+def word_count(a):
     text = a['intro'] + ''.join(p for _, _, ps in a['sections'] for p in ps)
     text += ''.join(a['tldr']) + ''.join(q + ans for q, ans in a['faq'])
-    if key == 'en':
+    if re.search(r'[A-Za-z]', text[:200]):
         return len(re.findall(r"[A-Za-z0-9']+", text))
     return len(re.sub(r'\s+', '', text))
 
 
-def head(cfg, key, page, url, title, desc):
+def article_url(art, key):
+    return SITE + '/' + art['paths'][key]
+
+
+def head(cfg, key, page, url, title, desc, art=None):
     lang = cfg['htmlLang']
-    d = cfg[page]
+    d = INDEX[key] if page == 'index' else art['copy'][key]
     keywords = d['keywords']
+    img = (SITE + art['image']) if art else (SITE + INDEX.get('image', '/assets/farming-start-cover.jpg'))
+    img_alt = (art['copy'][key]['imgAlt'] if art else INDEX[key]['ogAlt'])
+    image_path = art['image'] if art else INDEX.get('image', '/assets/farming-start-cover.jpg')
+    date = art['date'] if art else LATEST_DATE
+
     alternates = ''.join(
-        f'  <link rel="alternate" hreflang="{code}" href="https://game.supuzz.com/{PATHS[c][page]}">\n'
-        for c, code in [('zh', 'zh-CN'), ('en', 'en'), ('ja', 'ja')]
+        f'  <link rel="alternate" hreflang="{LANG_CODE[c]}" href="{SITE}/{art["paths"][c]}">\n'
+        for c in ('zh', 'en', 'ja')
+    ) if art else ''.join(
+        f'  <link rel="alternate" hreflang="{LANG_CODE[c]}" href="{SITE}/{L[c]["blogPath"].lstrip("/")}">\n'
+        for c in ('zh', 'en', 'ja')
     )
     og_alts = ''.join(f'  <meta property="og:locale:alternate" content="{ALT_LOCALE[c]}">\n'
-                      for c in ALT[lang if lang in ALT else 'zh'])
-    xdefault = PATHS['zh'][page]
+                      for c in ALT[lang])
+    xdefault = (art['paths']['zh'] if art else 'blog.html')
     og_type = 'article' if page == 'article' else 'website'
     tags = ''.join(f'  <meta property="article:tag" content="{esc(t.strip())}">\n'
                    for t in keywords.split(','))
     article_meta = (
-        f'  <meta property="article:published_time" content="{DATE_W3C}">\n'
-        f'  <meta property="article:modified_time" content="{DATE_W3C}">\n'
-        f'  <meta property="article:section" content="{esc(cfg["article"]["section"])}">\n' + tags
+        f'  <meta property="article:published_time" content="{date}T00:00:00Z">\n'
+        f'  <meta property="article:modified_time" content="{date}T00:00:00Z">\n'
+        f'  <meta property="article:section" content="{esc(d["section"])}">\n' + tags
     ) if page == 'article' else ''
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -310,7 +669,7 @@ def head(cfg, key, page, url, title, desc):
   <meta name="author" content="SUPUZZ">
   <meta name="keywords" content="{esc(keywords)}">
   <link rel="canonical" href="{url}">
-{alternates}  <link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/{xdefault}">
+{alternates}  <link rel="alternate" hreflang="x-default" href="{SITE}/{xdefault}">
   <link rel="alternate" type="application/atom+xml" href="{FEED_URL}" title="{esc(cfg['feedTitle'])}">
   <meta property="og:locale" content="{cfg['locale']}">
 {og_alts}  <meta property="og:type" content="{og_type}">
@@ -318,15 +677,15 @@ def head(cfg, key, page, url, title, desc):
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{IMG}">
+  <meta property="og:image" content="{img}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{esc(cfg['ogAlt'])}">
+  <meta property="og:image:alt" content="{esc(img_alt)}">
 {article_meta}  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
-  <meta name="twitter:image" content="{IMG}">
-  <meta name="twitter:image:alt" content="{esc(cfg['ogAlt'])}">
+  <meta name="twitter:image" content="{img}">
+  <meta name="twitter:image:alt" content="{esc(img_alt)}">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" sizes="any">
   <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -339,7 +698,7 @@ def head(cfg, key, page, url, title, desc):
   <script defer src="/analytics.js"></script>
   <script defer src="/site-chrome.js"></script>
   <script defer src="/site.js"></script>
-  <script type="application/ld+json">{json.dumps(ld_graph(cfg, key, page, url, title, desc), ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(ld_graph(cfg, key, page, url, title, desc, art, image_path), ensure_ascii=False)}</script>
   <link rel="stylesheet" href="/comic.css">
 </head>
 <body>
@@ -348,7 +707,6 @@ def head(cfg, key, page, url, title, desc):
 
 
 def chrome_cfg(cfg):
-    # 与全站 noscript 兜底一致：首页 / 博客 / 田园图鉴 / 游戏更新日志 / 隐私说明
     return {
         '首页': '<a href="/">首页</a><a href="/blog.html">博客</a><a href="/guide.html">田园图鉴</a><a href="/changelog.html">游戏更新日志</a><a href="/privacy.html">隐私说明</a>',
         'Home': '<a href="/en/">Home</a><a href="/en/blog.html">Blog</a><a href="/en/guide.html">Field guide</a><a href="/en/changelog.html">Game changelog</a><a href="/en/privacy.html">Privacy</a>',
@@ -356,34 +714,33 @@ def chrome_cfg(cfg):
     }[cfg['home']]
 
 
-def ld_graph(cfg, key, page, url, title, desc):
+def ld_graph(cfg, key, page, url, title, desc, art, image_path):
     lang = cfg['htmlLang']
     publisher = {
         '@type': 'Organization', 'name': 'SUPUZZ',
-        'logo': {'@type': 'ImageObject', 'url': 'https://game.supuzz.com/assets/favicon-512.png',
+        'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/favicon-512.png',
                  'width': 512, 'height': 512},
     }
-    image = {'@type': 'ImageObject', 'url': IMG, 'width': 1200, 'height': 630,
-             'caption': cfg['article']['imgCaption'] if page == 'article' else cfg['ogAlt']}
-    website = {'@type': 'WebSite', '@id': 'https://game.supuzz.com' + cfg['homePath'] + '#website',
+    a = art['copy'][key] if art else None
+    image = {'@type': 'ImageObject', 'url': SITE + image_path, 'width': 1200, 'height': 630,
+             'caption': a['imgCaption'] if art else INDEX[key]['ogAlt']}
+    website = {'@type': 'WebSite', '@id': SITE + cfg['homePath'] + '#website',
                'name': cfg['site'], 'inLanguage': lang}
-    blog_id = 'https://game.supuzz.com' + cfg['blogPath'] + '#blog'
-    article_url = 'https://game.supuzz.com' + cfg['articlePath']
+    blog_id = SITE + cfg['blogPath'] + '#blog'
 
     if page == 'article':
-        a = cfg['article']
         node = {
             '@type': 'Article', '@id': url + '#article',
             'headline': a['h1'], 'alternativeHeadline': title,
             'description': desc, 'inLanguage': lang,
             'isPartOf': {'@type': 'Blog', '@id': blog_id, 'name': cfg['blog']},
             'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
-            'image': image, 'datePublished': DATE, 'dateModified': DATE,
+            'image': image, 'datePublished': art['date'], 'dateModified': art['date'],
             'author': {'@type': 'Organization', 'name': 'SUPUZZ'}, 'publisher': publisher,
             'articleSection': a['section'], 'keywords': a['keywords'],
-            'wordCount': word_count(cfg, key),
+            'wordCount': word_count(a),
             'about': {'@type': 'VideoGame', 'name': cfg['site'],
-                      'url': 'https://game.supuzz.com/' + cfg['dir']},
+                      'url': SITE + '/' + cfg['dir']},
         }
         graph_extra = [
             {'@type': 'FAQPage', '@id': url + '#faq', 'mainEntity': [
@@ -393,30 +750,35 @@ def ld_graph(cfg, key, page, url, title, desc):
         ]
         crumbs = [
             {'@type': 'ListItem', 'position': 1, 'name': cfg['site'],
-             'item': 'https://game.supuzz.com' + cfg['homePath']},
+             'item': SITE + cfg['homePath']},
             {'@type': 'ListItem', 'position': 2, 'name': cfg['blog'],
-             'item': 'https://game.supuzz.com' + cfg['blogPath']},
+             'item': SITE + cfg['blogPath']},
             {'@type': 'ListItem', 'position': 3, 'name': a['h1'], 'item': url},
         ]
     else:
-        i = cfg['index']
+        posts = [
+            {'@type': 'BlogPosting', 'headline': art['copy'][key]['h1'],
+             'url': article_url(art, key), 'datePublished': art['date'],
+             'image': SITE + art['image'], 'description': art['copy'][key]['cardDesc']}
+            for art in ARTICLES
+        ]
         node = {
-            '@type': 'Blog', '@id': blog_id, 'name': i['h1'],
-            'description': desc, 'inLanguage': lang, 'url': url, 'image': image,
-            'publisher': publisher, 'isPartOf': website,
-            'blogPost': [{'@type': 'BlogPosting', 'headline': cfg['article']['h1'],
-                          'url': article_url, 'datePublished': DATE, 'image': IMG,
-                          'description': i['cardDesc']}],
+            '@type': 'Blog', '@id': blog_id, 'name': INDEX[key]['h1'],
+            'description': desc, 'inLanguage': lang, 'url': url,
+            'image': image, 'publisher': publisher, 'isPartOf': website,
+            'blogPost': posts,
         }
         graph_extra = [
-            {'@type': 'ItemList', 'name': i['h1'], 'itemListElement': [
-                {'@type': 'ListItem', 'position': 1, 'name': i['cardTitle'],
-                 'url': article_url, 'image': IMG, 'datePublished': DATE}
+            {'@type': 'ItemList', 'name': INDEX[key]['h1'], 'itemListElement': [
+                {'@type': 'ListItem', 'position': i + 1, 'name': art['copy'][key]['h1'],
+                 'url': article_url(art, key), 'image': SITE + art['image'],
+                 'datePublished': art['date']}
+                for i, art in enumerate(ARTICLES)
             ]},
         ]
         crumbs = [
             {'@type': 'ListItem', 'position': 1, 'name': cfg['site'],
-             'item': 'https://game.supuzz.com' + cfg['homePath']},
+             'item': SITE + cfg['homePath']},
             {'@type': 'ListItem', 'position': 2, 'name': cfg['blog'], 'item': url},
         ]
 
@@ -427,16 +789,21 @@ def ld_graph(cfg, key, page, url, title, desc):
 
 
 def render_index(cfg, key):
-    page, d = 'index', cfg['index']
-    url = 'https://game.supuzz.com' + cfg['blogPath']
+    page, d = 'index', INDEX[key]
+    url = SITE + cfg['blogPath']
     ns = chrome_cfg(cfg)
     crumb = (f'<a href="{cfg["homePath"]}">{cfg["home"]}</a><span aria-hidden="true"> / </span>'
              f'<span aria-current="page">{cfg["blog"]}</span>')
+    cards = '\n'.join(
+        f'        <article><p class="eyebrow">{esc(d["eyebrow"])}</p><h3><a href="/{art["paths"][key]}">{esc(art["copy"][key]["cardTitle"])}</a></h3><p>{esc(art["copy"][key]["cardDesc"])}</p><a class="story-card-link" href="/{art["paths"][key]}">{esc(d["cardLink"])} <span aria-hidden="true">→</span></a></article>'
+        for art in ARTICLES
+    )
     body = f'''  <div data-chrome="toolbar"><noscript>{ns}</noscript></div>
   <main id="main" class="stories wrap">
     <nav class="breadcrumbs" aria-label="{cfg['breadcrumb']}">{crumb}</nav>
     <div class="section-heading"><div><p class="eyebrow">{esc(d['eyebrow'])}</p><h1>{esc(d['h1'])}</h1></div><p>{esc(d['intro'])}</p></div>
-    <div class="story-cards"><article><p class="eyebrow">{esc(d['eyebrow'])}</p><h3><a href="{cfg['articlePath']}">{esc(d['cardTitle'])}</a></h3><p>{esc(d['cardDesc'])}</p><a class="story-card-link" href="{cfg['articlePath']}">{esc(d['cardLink'])} <span aria-hidden="true">→</span></a></article></div>
+    <div class="story-cards">
+{cards}</div>
     <p class="story-feed"><a href="/blog-feed.xml" type="application/atom+xml">{esc(cfg['feedLink'])}</a></p>
   </main>
   <div data-chrome="footer"><noscript>{ns}</noscript></div>
@@ -446,9 +813,9 @@ def render_index(cfg, key):
     return head(cfg, key, page, url, d['title'], d['desc']) + body
 
 
-def render_article(cfg, key):
-    page, d = 'article', cfg['article']
-    url = 'https://game.supuzz.com' + cfg['articlePath']
+def render_article(cfg, key, art):
+    page, d = 'article', art['copy'][key]
+    url = article_url(art, key)
     ns = chrome_cfg(cfg)
     crumb = (f'<a href="{cfg["homePath"]}">{cfg["home"]}</a><span aria-hidden="true"> / </span>'
              f'<a href="{cfg["blogPath"]}">{cfg["blog"]}</a><span aria-hidden="true"> / </span>'
@@ -461,13 +828,16 @@ def render_article(cfg, key):
     tldr = ''.join(f'<li>{esc(t)}</li>' for t in d['tldr'])
     faq = ''.join(f'<div class="story-faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in d['faq'])
     related = ''.join(f'<li><a href="{u}">{esc(t)} →</a></li>' for u, t in d['related'])
-    play_lang = {'zh': 'zh-CN', 'en': 'en', 'ja': 'en'}[key]
+    play_lang = PLAY_LANG[key]
+    published = {'zh': f'{art["date"][:4]} 年 {int(art["date"][5:7])} 月 {int(art["date"][8:10])} 日',
+                 'en': f'{art["date"][8:10]} / {art["date"][5:7]} / {art["date"][:4]}',
+                 'ja': f'{art["date"][:4]} 年 {int(art["date"][5:7])} 月 {int(art["date"][8:10])} 日'}[key]
     body = f'''  <div data-chrome="toolbar"><noscript>{ns}</noscript></div>
   <main id="main" class="story wrap">
     <nav class="breadcrumbs" aria-label="{cfg['breadcrumb']}">{crumb}</nav>
     <article>
-      <header class="story-heading"><p class="eyebrow">{esc(d['eyebrow'])}</p><h1>{esc(d['h1'])}</h1><p class="story-intro">{esc(d['intro'])}</p><p class="story-dates">{cfg['published']}</p></header>
-      <figure class="story-cover"><img src="{IMG_PATH}" alt="{esc(d['imgAlt'])}" width="1200" height="630" decoding="async"><figcaption>{esc(d['imgCaption'])}</figcaption></figure>
+      <header class="story-heading"><p class="eyebrow">{esc(d['eyebrow'])}</p><h1>{esc(d['h1'])}</h1><p class="story-intro">{esc(d['intro'])}</p><p class="story-dates">{published}</p></header>
+      <figure class="story-cover"><img src="{art['image']}" alt="{esc(d['imgAlt'])}" width="1200" height="630" decoding="async"><figcaption>{esc(d['imgCaption'])}</figcaption></figure>
       <nav class="story-toc" aria-label="{esc(d['toc'])}"><strong>{esc(d['toc'])}</strong><ol>{toc}</ol></nav>
       <section class="story-takeaways" aria-label="{esc(d['tldrTitle'])}"><h2>{esc(d['tldrTitle'])}</h2><ul>{tldr}</ul></section>
 {sections}
@@ -480,7 +850,7 @@ def render_article(cfg, key):
 </body>
 </html>
 '''
-    return head(cfg, key, page, url, d['title'], d['desc']) + body
+    return head(cfg, key, page, url, d['title'], d['desc'], art) + body
 
 
 def write_feed():
@@ -493,40 +863,49 @@ def write_feed():
         f'  <id>{FEED_URL}</id>',
         f'  <link rel="self" type="application/atom+xml" href="{FEED_URL}"/>',
         '  <link rel="alternate" type="text/html" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>',
-        f'  <updated>{DATE_W3C}</updated>',
+        f'  <updated>{LATEST_DATE_W3C}</updated>',
         '  <author><name>SUPUZZ</name><uri>https://game.supuzz.com/</uri></author>',
         '  <rights>© 2026 SUPUZZ</rights>',
     ]
-    for key, cfg in L.items():
-        a = cfg['article']
-        url = 'https://game.supuzz.com' + cfg['articlePath']
-        parts += [
-            f'  <entry xml:lang="{cfg["htmlLang"]}">',
-            f'    <title>{esc(a["h1"])}</title>',
-            f'    <id>{url}</id>',
-            f'    <link rel="alternate" type="text/html" href="{url}" hreflang="{cfg["htmlLang"]}"/>',
-        ]
-        for other, code in [('zh', 'zh-CN'), ('en', 'en'), ('ja', 'ja')]:
-            if other == key:
-                continue
-            alt_url = 'https://game.supuzz.com' + L[other]['articlePath']
-            parts.append(f'    <link rel="alternate" type="text/html" href="{alt_url}" hreflang="{code}"/>')
-        parts += [
-            f'    <published>{DATE_W3C}</published>',
-            f'    <updated>{DATE_W3C}</updated>',
-            f'    <summary type="text">{esc(a["desc"])}</summary>',
-            f'    <category term="{esc(a["section"])}"/>',
-            '  </entry>',
-        ]
+    for art in ARTICLES:
+        for key, cfg in L.items():
+            a = art['copy'][key]
+            url = article_url(art, key)
+            parts += [
+                f'  <entry xml:lang="{cfg["htmlLang"]}">',
+                f'    <title>{esc(a["h1"])}</title>',
+                f'    <id>{url}</id>',
+                f'    <link rel="alternate" type="text/html" href="{url}" hreflang="{cfg["htmlLang"]}"/>',
+            ]
+            for other in ('zh', 'en', 'ja'):
+                if other == key:
+                    continue
+                alt_url = article_url(art, other)
+                parts.append(f'    <link rel="alternate" type="text/html" href="{alt_url}" hreflang="{LANG_CODE[other]}"/>')
+            parts += [
+                f'    <published>{art["date"]}T00:00:00Z</published>',
+                f'    <updated>{art["date"]}T00:00:00Z</updated>',
+                f'    <summary type="text">{esc(a["desc"])}</summary>',
+                f'    <category term="{esc(a["section"])}"/>',
+                '  </entry>',
+            ]
     parts.append('</feed>')
     out = ROOT / 'blog-feed.xml'
     out.write_text('\n'.join(parts) + '\n', encoding='utf-8')
     print('已生成', out.relative_to(ROOT))
 
 
+# 栏目页（三语）
 for key, cfg in L.items():
-    for page, render in [('index', render_index), ('article', render_article)]:
-        path = ROOT / PATHS[key][page]
-        path.write_text(render(cfg, key), encoding='utf-8')
+    path = ROOT / cfg['blogPath'].lstrip('/')
+    path.write_text(render_index(cfg, key), encoding='utf-8')
+    print('已生成', path.relative_to(ROOT))
+
+# 文章页（每篇 × 三语）
+for art in ARTICLES:
+    for key, cfg in L.items():
+        path = ROOT / art['paths'][key]
+        path.write_text(render_article(cfg, key, art), encoding='utf-8')
         print('已生成', path.relative_to(ROOT))
+
 write_feed()

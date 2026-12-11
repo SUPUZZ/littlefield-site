@@ -46,7 +46,7 @@
       home: 'ホーム', guide: 'フィールド図鑑', changelog: 'ゲーム更新履歴', blog: 'ブログ', privacy: 'プライバシー',
       play: '遊ぶ', playShort: '遊ぶ', menuLabel: 'メニューを開く',
       tagline: 'ゆっくり育つ暮らしに、少しの時間を。',
-      playLang: 'en', // 游戏本体只有 zh-CN / en，日语页显式走英文界面
+      playLang: 'ja', // 游戏本体内置日语界面，日语页直接用 ja 进入
       others: [
         { code: 'zh-CN', label: '中文', title: '切换到中文' },
         { code: 'en', label: 'EN', title: 'Switch to English' }
@@ -54,7 +54,7 @@
     }
   };
 
-  const PORTABLE = { 'index.html': 1, 'guide.html': 1, 'changelog.html': 1, 'blog.html': 1, 'blog-coral-reef.html': 1, 'privacy.html': 1 };
+  const PORTABLE = { 'index.html': 1, 'guide.html': 1, 'changelog.html': 1, 'blog.html': 1, 'blog-coral-reef.html': 1, 'blog-farming-start.html': 1, 'blog-fishing.html': 1, 'privacy.html': 1 };
 
   function currentFile() {
     const seg = location.pathname.replace(/\/+$/, '').split('/').pop() || 'index';
@@ -72,7 +72,7 @@
   function activeKey(file) {
     if (file === 'guide.html') return 'guide';
     if (file === 'changelog.html') return 'changelog';
-    if (file === 'blog.html' || file === 'blog-coral-reef.html') return 'blog';
+    if (file === 'blog.html' || /^blog-/.test(file)) return 'blog';
     return file === 'index.html' ? 'home' : '';
   }
 

@@ -1,13 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:xml="http://www.w3.org/XML/1998/namespace">
   <title>SUPUZZ 田园 · 博客</title>
-  <subtitle>建造笔记与玩法文章：珊瑚海底世界、农场经营的思路与细节。</subtitle>
+  <subtitle>建造笔记与玩法文章：珊瑚海底世界、农场经营、渔场捕鱼的思路与细节。</subtitle>
   <id>https://game.supuzz.com/blog-feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://game.supuzz.com/blog-feed.xml"/>
   <link rel="alternate" type="text/html" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <author><name>SUPUZZ</name><uri>https://game.supuzz.com/</uri></author>
   <rights>© 2026 SUPUZZ</rights>
+  <entry xml:lang="zh-CN">
+    <title>种田游戏新手怎么开局：从两块菜田到稳定农场</title>
+    <id>https://game.supuzz.com/blog-farming-start.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-farming-start.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-farming-start.html" hreflang="ja"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary type="text">种田游戏新手怎么玩？从领取 300 G 建设补助、安排第一块菜田，到招募伙伴、建仓库水井、解锁五个发展阶段，一篇讲清 SUPUZZ 田园的开局顺序与每种作物的收益。免费网页版，边读边玩。</summary>
+    <category term="玩法入门"/>
+  </entry>
+  <entry xml:lang="en">
+    <title>How to start a farming game: from two plots to a steady farm</title>
+    <id>https://game.supuzz.com/en/blog-farming-start.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-farming-start.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-farming-start.html" hreflang="ja"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary type="text">How to start a farming game? From the 300 G grant and your first crop, to hiring helpers, building a barn and well, and unlocking five development stages — a clear opening route for SUPUZZ Garden. Free in your browser.</summary>
+    <category term="Getting started"/>
+  </entry>
+  <entry xml:lang="ja">
+    <title>農場ゲームのはじめ方：二枚の畑から安定した農場へ</title>
+    <id>https://game.supuzz.com/ja/blog-farming-start.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-farming-start.html" hreflang="ja"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-farming-start.html" hreflang="en"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary type="text">農場ゲームのはじめ方を解説。300 G の補助金受け取り、最初の畑、仲間採用、納屋と井戸、五段階の発展まで、SUPUZZ ガーデンの開業順番と作物の収益を一記事で。無料ブラウザゲーム、読みながら遊べます。</summary>
+    <category term="遊び方入門"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <title>农场里的捕鱼玩法：渔船码头、鱼肉市场与鱼群恢复</title>
+    <id>https://game.supuzz.com/blog-fishing.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-fishing.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-fishing.html" hreflang="ja"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary type="text">SUPUZZ 田园渔场捕鱼怎么玩？从开拓新区发现渔场、建 180 G 渔船码头、每航次带回 2 份鱼肉，到 140 G 鱼肉市场按 18 G/份出售，讲清鱼群恢复、自动捕鱼与加成规则。免费网页游戏，边读边玩。</summary>
+    <category term="玩法入门"/>
+  </entry>
+  <entry xml:lang="en">
+    <title>Fishing in a farm game: boat dock, fish market and stock recovery</title>
+    <id>https://game.supuzz.com/en/blog-fishing.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-fishing.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-fishing.html" hreflang="ja"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary type="text">How does fishing work in SUPUZZ Garden? Find a fishery, build the 180 G boat dock, bring back 2 fish per trip and sell at 18 G each from a 140 G fish market — including stock recovery and auto-fishing. Free browser game.</summary>
+    <category term="Getting started"/>
+  </entry>
+  <entry xml:lang="ja">
+    <title>農場ゲームの魚釣り：船小屋、魚市場、魚群の回復</title>
+    <id>https://game.supuzz.com/ja/blog-fishing.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-fishing.html" hreflang="ja"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-fishing.html" hreflang="en"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary type="text">SUPUZZ ガーデンの漁場での魚釣りを解説。新区画で漁場を見つけ、180 G の船小屋を建て、一回 2 匹を持ち帰り、140 G の魚市場で 18 G/匹で売る。魚群の回復と自動漁労のルールまで。無料ブラウザゲーム。</summary>
+    <category term="遊び方入門"/>
+  </entry>
   <entry xml:lang="zh-CN">
     <title>如何搭建珊瑚海底世界，还有各种鱼</title>
     <id>https://game.supuzz.com/blog-coral-reef.html</id>
@@ -31,7 +97,7 @@
     <category term="Build notes"/>
   </entry>
   <entry xml:lang="ja">
-    <title>珊瑚の海底世界をつくる：サンゴとさまざまな魚の配置</title>
+    <title>サンゴの海底世界をつくる：サンゴとさまざまな魚の配置</title>
     <id>https://game.supuzz.com/ja/blog-coral-reef.html</id>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-coral-reef.html" hreflang="ja"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="zh-CN"/>
