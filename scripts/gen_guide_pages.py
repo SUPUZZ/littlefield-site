@@ -184,7 +184,7 @@ def card(item, L):
             (L['stat']['cost'], str(item['cost']) + L['g']),
             (L['stat']['footprint'], size),
         ]
-        icon = f'<img src="/assets/guide/{key}.png" alt="" width="96" height="96" loading="lazy" decoding="async">'
+        icon = f'<img src="/assets/guide/{key}.png" alt="" width="40" height="40" loading="lazy" decoding="async">'
     s = L['stat']
     search = ' '.join([item['name'][L['tag']], item['name']['en'], item['name']['zh'], key, str(item['cost'])])
     html = f'''          <article class="gcard" data-search="{esc(search)}">

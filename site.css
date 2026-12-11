@@ -81,7 +81,7 @@ html[lang="ja"] .gcount:after{content:" 件"}
 .gcard:hover{border-color:#c3cbba}
 .gcard-top{display:flex;align-items:center;gap:13px}
 .gicon{flex:none;width:48px;height:48px;border-radius:11px;background:#eef1e6;display:grid;place-items:center}
-.gicon svg{width:32px;height:32px;display:block}
+.gicon svg{width:32px;height:32px;display:block}.gicon img{width:40px;height:40px;object-fit:contain;display:block}
 .gname{font-size:15px;font-weight:700;letter-spacing:.5px;margin:0}
 .gtag{display:block;font-size:10px;letter-spacing:.5px;color:var(--muted);margin-top:5px}
 .gdesc{font-size:12px;line-height:1.95;color:var(--muted);margin:0}
