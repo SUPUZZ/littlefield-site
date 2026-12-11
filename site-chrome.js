@@ -54,7 +54,7 @@
     }
   };
 
-  const PORTABLE = { 'index.html': 1, 'guide.html': 1, 'changelog.html': 1, 'blog.html': 1, 'blog-coral-reef.html': 1, 'blog-farming-start.html': 1, 'blog-fishing.html': 1, 'privacy.html': 1 };
+  const PORTABLE = { 'index.html': 1, 'guide.html': 1, 'changelog.html': 1, 'blog.html': 1, 'blog-coral-reef.html': 1, 'blog-farming-start.html': 1, 'blog-fishing.html': 1, 'blog-crab-secret.html': 1, 'privacy.html': 1 };
 
   function currentFile() {
     const seg = location.pathname.replace(/\/+$/, '').split('/').pop() || 'index';

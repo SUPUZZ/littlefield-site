@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://game.supuzz.com'
 FEED_URL = SITE + '/blog-feed.xml'
-LATEST_DATE = '2026-12-11'
+LATEST_DATE = '2026-12-12'
 LATEST_DATE_W3C = LATEST_DATE + 'T00:00:00Z'
 
 # 语言级配置（站点名、导航文案、hreflang 等）
@@ -86,6 +86,182 @@ INDEX = {
 
 # 文章列表：slug / 路径 / 日期 / 封面 / 各语文案。顺序即栏目页卡片顺序。
 ARTICLES = [
+    {
+        'slug': 'crab-secret',
+        'date': '2026-12-12',
+        'image': '/assets/crab-secret-cover.jpg',
+        'paths': {'zh': 'blog-crab-secret.html', 'en': 'en/blog-crab-secret.html', 'ja': 'ja/blog-crab-secret.html'},
+        'copy': {
+            'zh': {
+                'title': '红蟹的秘密：它说「我有一个秘密」，海底世界的入口藏在哪里？| SUPUZZ 田园',
+                'desc': '红蟹为什么总说「我有一个秘密」？它和传送门、海底世界有什么关系？这篇拆解 SUPUZZ 田园里红蟹的隐藏彩蛋：从已上线的海底珊瑚群与海洋宠物，到后续版本预告的「红蟹+传送门进入海底世界」。哪些现在能玩、哪些还在开发，一次说清。',
+                'keywords': '红蟹的秘密,红蟹,隐藏彩蛋,传送门,海底世界怎么进,珊瑚海底世界,农场游戏彩蛋,SUPUZZ 田园,网页种田游戏',
+                'section': '彩蛋解析',
+                'h1': '红蟹的秘密：「我有一个秘密」，海底世界要从哪里进？',
+                'eyebrow': 'SUPUZZ GARDEN · 博客 / 彩蛋解析',
+                'intro': '在农场里放一只红蟹，过一会儿它会冒出一个气泡：「我有一个秘密！」这句话不是随便写的——它指向一片还没完全展开的海底世界。这篇把红蟹身上已经上线的彩蛋、现在就能搭的海底珊瑚群，以及后续版本要开发的「红蟹 + 传送门」玩法放在一起讲清楚，哪些能玩、哪些还在路上，不混淆。',
+                'cardTitle': '红蟹的秘密：它说「我有一个秘密」，海底世界要从哪里进？',
+                'cardDesc': '红蟹冒出的那句「我有一个秘密」到底指什么？从现在就能种的珊瑚海底世界，到后续版本的红蟹＋传送门入口，把已上线和开发中分开讲。',
+                'toc': '这篇聊什么',
+                'imgAlt': 'SUPUZZ 田园里的红色螃蟹在池塘水面散步，水陆之间来回走动',
+                'imgCaption': '红蟹在水面和陆地之间自由走动——它的那句「秘密」，正是从这片水引向海底。',
+                'tldrTitle': '要点速览',
+                'tldr': [
+                    '红蟹会在农场里冒出「我有一个秘密！」的气泡，这是 v1.77 就已经上线的隐藏彩蛋，第一只红蟹就会说。',
+                    '海底世界现在就能搭：v1.14 加入的海底珊瑚群约 10 分钟长成 4×4 礁盘，海洋宠物可以住进珊瑚礁附近的水域。',
+                    '「红蟹 + 传送门进入海底世界」是后续版本要开发的玩法，目前尚未上线——这篇是前瞻，不是已实现攻略。',
+                    '现在先把珊瑚和海洋宠物布置好，等传送门玩法上线，你的海底世界就是现成的落点。',
+                ],
+                'faqTitle': '常见问题',
+                'faq': [
+                    ('红蟹的「我有一个秘密」是什么意思？', '这是 v1.77 上线的彩蛋：放下的第一只红蟹会时不时冒出气泡说「我有一个秘密！」。它是在给后续的海底玩法埋线索，目前是一个彩蛋提示，不是可点击的功能。'),
+                    ('现在能进入海底世界吗？', '目前不能通过红蟹传送进入海底。你现在能做的是用「海底珊瑚群」在水域里种出一片会生长、会繁殖的珊瑚礁，再把小丑鱼、魔鬼鱼、水母等海洋宠物放进去，搭出海底世界。'),
+                    ('传送门玩法什么时候上线？', '官方已把它列为后续版本要开发的内容，具体时间还没有确定。本页会在玩法上线后更新为完整攻略。'),
+                    ('海底珊瑚群怎么获得？', '在建造面板的「树木」分类里选择「海底珊瑚群」，造价 1288 G，水里和岸上都能种。种下后约 10 分钟长成 4×4 的礁盘。'),
+                    ('哪些宠物算海洋宠物？', '小丑鱼、苏梅鱼、白鲳鱼、章鱼、河豚、魔鬼鱼和水母，都收在宠物栏的「海洋生物」分组里。红蟹比较特别，水面和陆地都能放。'),
+                    ('红蟹和外部其他螃蟹有关联吗？', '游戏里的红蟹是宠物分类中的一只散步伙伴，会自己在水陆之间走动。它的秘密气泡专门指向海底方向，和其他生物没有数值上的关联。'),
+                ],
+                'sections': [
+                    ('s1', '先说清楚：哪部分是已经上线的', [
+                        '红蟹的彩蛋是真的。从 v1.77 开始，你放在农场里的第一只红蟹会时不时冒出一个气泡，说「我有一个秘密！」；v1.78 又把它改成跟随当前视野里的第一只可见红蟹。也就是说，只要你的画面里有一只红蟹，就有机会看到这句话。',
+                        '这句话不是随机生成的装饰文字，它是在给海底方向埋线索。但要强调：此刻它只是一个彩蛋气泡，点它不会触发传送，也不能直接进海底。把它当成一句预告就好。',
+                    ]),
+                    ('s2', '海底世界现在就能搭，只是不用传送门', [
+                        '虽然传送门还没做，海底世界本身已经是能玩的内容。v1.14 加入的「海底珊瑚群」是树木分类里的一件特殊设施：它不是一棵树，而是一小片会生长的珊瑚礁，由鹿角珊瑚、海扇、管状海绵、脑珊瑚和海葵组成。',
+                        '在水域里种下一片，约 10 分钟就会长成 4×4 的礁盘，颜色与珊瑚构成每一群都不一样。附近树木、水面、装饰和菜田越多，环境分越高，它还会持续结出金币——所以哪怕等传送门上线前，珊瑚海底也值得先搭起来。',
+                    ]),
+                    ('s3', '把海洋宠物请进珊瑚礁', [
+                        '有了成熟的珊瑚礁，海洋宠物才有去处。小丑鱼、苏梅鱼、白鲳鱼、章鱼、河豚、魔鬼鱼和水母都收在宠物栏的「海洋生物」分组里，只能放在珊瑚礁附近的水域；红蟹不一样，水面和陆地都能放，也正因如此，它成了连接岸上与海底的那只「信使」。',
+                        '布置时按活动高度分层：白鲳鱼贴水面，魔鬼鱼在中层，小丑鱼和苏梅鱼绕着礁石上方，章鱼贴边缘，水母慢慢浮着。留出一片开阔水域，比把鱼塞满每个角落更好看。',
+                    ]),
+                    ('s4', '「红蟹 + 传送门」到底是什么', [
+                        '这就是红蟹那句秘密指向的下一步：后续版本计划让红蟹和一种传送门设施联动，把玩家从岸上的农场送进一片真正的海底世界。按照目前的设想，红蟹会是触发入口的关键——它本就穿梭在水陆之间，天然适合当这个引路的角色。',
+                        '需要说清楚：这部分还在开发中，尚未上线，具体操作和解锁条件以正式版本为准。这篇不是已经能照着做的攻略，而是一次提前解读——先把能确定的彩蛋和已上线的海底内容讲明白，等玩法落地再补全步骤。',
+                    ]),
+                    ('s5', '现在可以先做的准备', [
+                        '想让那一天到来时立刻有地方可去，今天就先划出一片水面，种下两三片珊瑚群，把海洋宠物按层次放好。等传送门玩法上线，这片已经长成的礁盘就是现成的落点，不用从头再来。',
+                        '顺带留意红蟹气泡：它出现的位置和时机在 v1.78 之后会跟随当前视野，多留意画面里的第一只红蟹，也许后续版本还会在这句台词上继续加东西。',
+                    ]),
+                ],
+                'relatedTitle': '继续读',
+                'related': [('/blog-coral-reef.html', '珊瑚海底世界搭建攻略'), ('/guide.html', '田园图鉴'), ('/blog.html', '返回博客')],
+                'start': '先种一片珊瑚，等红蟹把那句秘密兑现成入口。',
+                'play': '打开网页版', 'back': '返回博客',
+            },
+            'en': {
+                'title': 'The Red Crab’s Secret: What Is It Hinting At? | SUPUZZ Garden',
+                'desc': 'Why does the red crab keep saying “I have a secret!”? What does it have to do with a portal and the undersea world? This article unpacks the red crab easter egg in SUPUZZ Garden — from the coral reef and marine pets already in the game to the “red crab + portal” undersea entry planned for a future release.',
+                'keywords': 'red crab secret,red crab,easter egg,portal,how to enter undersea world,coral reef,farming game secret,SUPUZZ Garden,browser farming game',
+                'section': 'Secrets & easter eggs',
+                'h1': 'The red crab’s secret: where does the undersea world begin?',
+                'eyebrow': 'SUPUZZ GARDEN · Blog / Secrets',
+                'intro': 'Place a red crab on your farm and, after a while, a speech bubble appears: “I have a secret!” That line is not random — it points toward an undersea world that has not fully unfolded yet. This article puts together the crab easter egg that is already live, the coral world you can build today, and the “red crab + portal” idea planned for a future update — keeping what is playable separate from what is still coming.',
+                'cardTitle': 'The red crab’s secret: where does the undersea world begin?',
+                'cardDesc': 'What does the red crab’s “I have a secret!” actually mean? From the coral world you can build today to the planned crab-and-portal entrance, here is what is live and what is still in development.',
+                'toc': 'In this article',
+                'imgAlt': 'A red crab in SUPUZZ Garden walking across a pond surface, moving between water and land',
+                'imgCaption': 'The red crab walks between water and land — its little secret starts from this shoreline.',
+                'tldrTitle': 'Key takeaways',
+                'tldr': [
+                    'The red crab says “I have a secret!” — an easter egg live since v1.77, spoken by the first crab on screen.',
+                    'You can already build an undersea world: the v1.14 undersea coral cluster grows into a 4x4 reef in about 10 minutes, and marine pets live around the reef.',
+                    '“Red crab + portal to the undersea world” is planned for a future release and is not in the game yet — this is a preview, not a walkthrough of a live feature.',
+                    'Set up coral and marine pets now, so your reef is ready as the landing point when the portal arrives.',
+                ],
+                'faqTitle': 'Frequently asked questions',
+                'faq': [
+                    ('What does the red crab’s “I have a secret!” mean?', 'It is an easter egg added in v1.77: the first red crab you place occasionally pops up a bubble saying “I have a secret!” It hints at the undersea gameplay to come; right now it is just a fun line, not a clickable action.'),
+                    ('Can I enter the undersea world now?', 'Not through the crab yet. What you can do today is plant an undersea coral cluster in water and grow a living reef, then place clownfish, manta rays, jellyfish and other marine pets around it.'),
+                    ('When does the portal arrive?', 'It is on the roadmap for a future update, with no confirmed date yet. This page will be updated into a full guide once the feature ships.'),
+                    ('How do I get an undersea coral cluster?', 'Open the Trees category in the build panel and pick Undersea Coral Cluster. It costs 1,288 G and can be planted in water or on land, growing into a 4x4 reef in about 10 minutes.'),
+                    ('Which pets count as marine pets?', 'Clownfish, sumei fish, pomfret, octopuses, pufferfish, manta rays and jellyfish — all in the “Marine life” group. The red crab is special: it can be placed both in water and on land.'),
+                    ('Is the crab secret linked to anything else?', 'The red crab is a wandering pet in the Pets category. Its secret bubble is specifically a hint toward the sea, with no stat link to other creatures.'),
+                ],
+                'sections': [
+                    ('s1', 'First, what is actually live', [
+                        'The crab easter egg is real. Since v1.77, the first red crab you place occasionally shows a speech bubble saying “I have a secret!”; v1.78 changed it to follow the first visible crab in your current view. So as long as a red crab is on screen, you may catch the line.',
+                        'It is not random filler text — it is a clue pointing toward the sea. But to be clear: right now it is only a bubble. Clicking it does not teleport you anywhere and does not open the undersea world. Treat it as a teaser.',
+                    ]),
+                    ('s2', 'The undersea world is already buildable — just not via a portal', [
+                        'The portal may not exist yet, but the undersea world is very much playable. Added in v1.14, the Undersea Coral Cluster is a special item in the Trees category: not a single tree, but a small living reef made of staghorn coral, sea fans, tube sponges, brain coral and anemones.',
+                        'Plant one in water and in about 10 minutes it grows into a 4x4 reef, with a different palette and coral mix each time. More nearby trees, water, decorations and crops raise the environment score, and the reef keeps paying out coins — so the coral world is worth building even before any portal arrives.',
+                    ]),
+                    ('s3', 'Move the marine pets in', [
+                        'Once you have a mature reef, the marine pets have somewhere to live. Clownfish, sumei fish, pomfret, octopuses, pufferfish, manta rays and jellyfish all sit in the “Marine life” group and can only be placed in water near a reef. The red crab is different: it can go on land or in water, which is exactly why it fits the role of a messenger between shore and sea.',
+                        'Layer them by depth: pomfret near the surface, rays in the middle, clownfish and sumei just above the reef, octopuses along the edge, jellyfish drifting slowly. A patch of open water reads better than crowding every corner.',
+                    ]),
+                    ('s4', 'What “red crab + portal” really means', [
+                        'This is the next step the secret points to: a future update plans to link the red crab with a portal structure that carries you from the farm on shore into a real undersea world. The current idea puts the crab at the centre of the trigger — it already moves between water and land, making it a natural guide for the crossing.',
+                        'To be clear, this part is still in development and is not in the game yet. Exact actions and unlock conditions will follow the official release. This is a preview rather than a step-by-step guide for a live feature: the confirmed easter egg and the undersea content you can build today are the parts worth knowing now.',
+                    ]),
+                    ('s5', 'What you can prepare right now', [
+                        'If you want somewhere to go the moment the portal lands, set aside a stretch of water today, plant two or three coral clusters, and arrange the marine pets by depth. By then your grown reef will already be a ready-made landing point.',
+                        'Keep an eye on the crab bubble, too. Since v1.78 it follows the first visible crab in view, and future updates may add more to that little line.',
+                    ]),
+                ],
+                'relatedTitle': 'Keep reading',
+                'related': [('/en/blog-coral-reef.html', 'Building a coral reef'), ('/en/guide.html', 'Field guide'), ('/en/blog.html', 'Back to the blog')],
+                'start': 'Plant some coral first — let the crab turn that secret into a doorway.',
+                'play': 'Play now', 'back': 'Back to the blog',
+            },
+            'ja': {
+                'title': '赤いカニの秘密：あの一言は何を指している？ | SUPUZZ ガーデン',
+                'desc': '赤いカニが「私には秘密があるんだ！」と言うのはなぜ？ポータルや海底世界とどう関係するのか。SUPUZZ ガーデンの赤いカニの隠しネタを、すでに実装されたサンゴ礁と海洋ペットから、今後実装予定の「赤いカニ＋ポータル」まで整理して解説します。',
+                'keywords': '赤いカニの秘密,赤いカニ,隠しネタ,ポータル,海底世界,サンゴ礁,農場ゲーム 秘密,SUPUZZ ガーデン,ブラウザゲーム',
+                'section': '秘密とイースターエッグ',
+                'h1': '赤いカニの秘密：海底世界はどこから始まる？',
+                'eyebrow': 'SUPUZZ GARDEN · ブログ / 秘密',
+                'intro': '農場に赤いカニを置くと、しばらくして吹き出しが出ます。「私には秘密があるんだ！」この一言は適当な台詞ではありません。まだ完全には広がっていない海底への手がかりです。この記事では、すでに実装されたカニのイースターエッグ、今すぐ作れるサンゴの海底、そして今後のバージョンで予定されている「赤いカニ＋ポータル」を分けて説明します。',
+                'cardTitle': '赤いカニの秘密：海底世界はどこから始まる？',
+                'cardDesc': '「私には秘密があるんだ！」は何を指すのか。今つくれるサンゴの海底から、今後実装予定のカニとポータルの入口まで、実装済みと開発中を分けて紹介。',
+                'toc': 'この記事の内容',
+                'imgAlt': 'SUPUZZ ガーデンの赤いカニが池の水面を歩き、水と陸の間を行き来している様子',
+                'imgCaption': '水と陸を行き来する赤いカニ。その秘密は、この水辺から海へと続いています。',
+                'tldrTitle': 'この記事のポイント',
+                'tldr': [
+                    '赤いカニは「私には秘密があるんだ！」と言います。これは v1.77 からあるイースターエッグで、最初のカニが話します。',
+                    '海底世界は今すぐ作れます。v1.14 の海底サンゴ群は約 10 分で 4×4 の礁に育ち、海洋ペットが礁の近くに住めます。',
+                    '「赤いカニ＋ポータルで海底へ」は今後のバージョンで開発予定の内容で、まだ実装されていません。ここでは予告として紹介します。',
+                    '今のうちにサンゴと海洋ペットを整えておけば、ポータルが来たときにその礁がそのまま入口になります。',
+                ],
+                'faqTitle': 'よくある質問',
+                'faq': [
+                    ('カニの「私には秘密があるんだ！」はどういう意味？', 'v1.77 で追加されたイースターエッグです。置いた最初の赤いカニが時々吹き出しでこの台詞を言います。今後の海底への伏線で、現時点ではクリックできる機能ではありません。'),
+                    ('今すぐ海底世界に入れますか？', 'カニ経由ではまだ入れません。今できるのは、水中に海底サンゴ群を植えて育て、クマノミやマンタ、クラゲなどの海洋ペットを配置して海底を組み立てることです。'),
+                    ('ポータルはいつ実装されますか？', '今後のアップデートで開発予定ですが、時期はまだ決まっていません。実装されたらこのページを完全な攻略に更新します。'),
+                    ('海底サンゴ群はどう手に入れる？', '建造パネルの「樹木」から「海底のサンゴ群」を選びます。費用は 1288 G で、水中でも岸でも植えられ、約 10 分で 4×4 の礁に育ちます。'),
+                    ('どのペットが海洋ペット？', 'クマノミ、スメイフィッシュ、白鯧、タコ、フグ、マンタ、クラゲで、ペット欄の「海洋生物」グループにあります。赤いカニは特別で、水中と陸の両方に置けます。'),
+                    ('カニの秘密はほかの生き物と関係ありますか？', '赤いカニはペット分類の散歩仲間です。秘密の吹き出しは海へ向けた伏線で、他の生物と数値上のつながりはありません。'),
+                ],
+                'sections': [
+                    ('s1', 'まず、すでに実装されている部分', [
+                        'カニのイースターエッグは本物です。v1.77 から、置いた最初の赤いカニが時々「私には秘密があるんだ！」と吹き出しを出します。v1.78 では、現在の視界にいる最初のカニに追随するように変わりました。画面に赤いカニがいれば、この台詞を見られる可能性があります。',
+                        'これはランダムな飾り文字ではなく、海へ向けた手がかりです。ただしはっきり言うと、今は吹き出しだけです。クリックしても転送されず、海底にも入れません。予告として受け取ってください。',
+                    ]),
+                    ('s2', '海底はもう作れる。ポータルを使わずに', [
+                        'ポータルはまだありませんが、海底そのものは遊べるコンテンツです。v1.14 で追加された「海底のサンゴ群」は樹木分類の特別な物体で、一本の木ではなく、ミドリイシ、ウミウチワ、管状スポンジ、脳サンゴ、イソギンチャクからなる小さな生きた礁です。',
+                        '水中に植えると約 10 分で 4×4 の礁に育ち、群れごとに色や構成が違います。近くの木、水面、装飾、畑が多いほど環境スコアが上がり、コインも入り続けます。ポータルを待つ間も、サンゴの海底は作る価値があります。',
+                    ]),
+                    ('s3', '海洋ペットを礁へ迎える', [
+                        '成熟した礁があれば、海洋ペットにも居場所ができます。クマノミ、スメイフィッシュ、白鯧、タコ、フグ、マンタ、クラゲはペット欄の「海洋生物」グループにあり、礁の近くの水域にだけ置けます。赤いカニは違い、水にも陸にも置けるからこそ、岸と海をつなぐ「使い」として似合います。',
+                        '高さで層に分けましょう。白鯧は水面近く、マンタは中段、クマノミとスメイフィッシュは礁の上、タコは縁、クラゲはゆっくり浮かせます。隅々まで埋めるより、開けた水面を残すときれいです。',
+                    ]),
+                    ('s4', '「赤いカニ＋ポータル」とは何か', [
+                        '秘密が指す次の step は、今後のバージョンで赤いカニとポータル施設を連動させ、岸の農場から本格的な海底世界へ運ぶという構想です。カニが中心的な役割に想定されているのは、もともと水と陸を行き来するからこそ、渡りの案内役にぴったりだからです。',
+                        'ただし、この部分はまだ開発中で実装されていません。具体的な操作や解放条件は正式版に従います。ここは実装済みの攻略ではなく予告です。今わかっているカニのネタと、今すぐ作れる海底だけを先に整理しました。',
+                    ]),
+                    ('s5', '今からできる準備', [
+                        'ポータルが来た瞬間にすぐ行ける場所を用意したいなら、今日水面を少し空け、サンゴを二三群植え、海洋ペットを層に分けて配置しておきましょう。そのころには育った礁が、そのまま入口になっています。',
+                        'カニの吹き出しにも注目してください。v1.78 以降は視界の最初のカニに追随するので、画面の最初の赤いカニを見逃さないで。今後の更新でこの台詞に何かが加わるかもしれません。',
+                    ]),
+                ],
+                'relatedTitle': 'あわせて読む',
+                'related': [('/ja/blog-coral-reef.html', 'サンゴ礁のつくり方'), ('/ja/guide.html', 'フィールド図鑑'), ('/ja/blog.html', 'ブログに戻る')],
+                'start': 'まずサンゴを植えて、カニが秘密を入口に変えるのを待ちましょう。',
+                'play': 'ブラウザ版を開く', 'back': 'ブログに戻る',
+            },
+        },
+    },
     {
         'slug': 'farming-start',
         'date': '2026-12-11',

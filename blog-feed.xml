@@ -5,9 +5,42 @@
   <id>https://game.supuzz.com/blog-feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://game.supuzz.com/blog-feed.xml"/>
   <link rel="alternate" type="text/html" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
-  <updated>2026-12-11T00:00:00Z</updated>
+  <updated>2026-12-12T00:00:00Z</updated>
   <author><name>SUPUZZ</name><uri>https://game.supuzz.com/</uri></author>
   <rights>© 2026 SUPUZZ</rights>
+  <entry xml:lang="zh-CN">
+    <title>红蟹的秘密：「我有一个秘密」，海底世界要从哪里进？</title>
+    <id>https://game.supuzz.com/blog-crab-secret.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-crab-secret.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-crab-secret.html" hreflang="ja"/>
+    <published>2026-12-12T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary type="text">红蟹为什么总说「我有一个秘密」？它和传送门、海底世界有什么关系？这篇拆解 SUPUZZ 田园里红蟹的隐藏彩蛋：从已上线的海底珊瑚群与海洋宠物，到后续版本预告的「红蟹+传送门进入海底世界」。哪些现在能玩、哪些还在开发，一次说清。</summary>
+    <category term="彩蛋解析"/>
+  </entry>
+  <entry xml:lang="en">
+    <title>The red crab’s secret: where does the undersea world begin?</title>
+    <id>https://game.supuzz.com/en/blog-crab-secret.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-crab-secret.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-crab-secret.html" hreflang="ja"/>
+    <published>2026-12-12T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary type="text">Why does the red crab keep saying “I have a secret!”? What does it have to do with a portal and the undersea world? This article unpacks the red crab easter egg in SUPUZZ Garden — from the coral reef and marine pets already in the game to the “red crab + portal” undersea entry planned for a future release.</summary>
+    <category term="Secrets &amp; easter eggs"/>
+  </entry>
+  <entry xml:lang="ja">
+    <title>赤いカニの秘密：海底世界はどこから始まる？</title>
+    <id>https://game.supuzz.com/ja/blog-crab-secret.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-crab-secret.html" hreflang="ja"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-crab-secret.html" hreflang="en"/>
+    <published>2026-12-12T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary type="text">赤いカニが「私には秘密があるんだ！」と言うのはなぜ？ポータルや海底世界とどう関係するのか。SUPUZZ ガーデンの赤いカニの隠しネタを、すでに実装されたサンゴ礁と海洋ペットから、今後実装予定の「赤いカニ＋ポータル」まで整理して解説します。</summary>
+    <category term="秘密とイースターエッグ"/>
+  </entry>
   <entry xml:lang="zh-CN">
     <title>种田游戏新手怎么开局：从两块菜田到稳定农场</title>
     <id>https://game.supuzz.com/blog-farming-start.html</id>

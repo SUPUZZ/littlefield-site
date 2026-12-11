@@ -230,4 +230,44 @@
       <image:caption>漁場に船小屋を建て、漁に出る。</image:caption>
     </image:image>
   </url>
+
+  <url>
+    <loc>https://game.supuzz.com/blog-crab-secret.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-crab-secret.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/crab-secret-cover.jpg</image:loc>
+      <image:title>红蟹的秘密：它说「我有一个秘密」，海底世界要从哪里进？</image:title>
+      <image:caption>红色螃蟹在池塘水面散步，水陆之间来回走动</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/en/blog-crab-secret.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-crab-secret.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/crab-secret-cover.jpg</image:loc>
+      <image:title>The Red Crab’s Secret: What Is It Hinting At?</image:title>
+      <image:caption>A red crab walking across a pond, between water and land</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/ja/blog-crab-secret.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-crab-secret.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/crab-secret-cover.jpg</image:loc>
+      <image:title>赤いカニの秘密：あの一言は何を指している？</image:title>
+      <image:caption>池の水面を歩く赤いカニ、水と陸の間を行き来</image:caption>
+    </image:image>
+  </url>
 </urlset>
