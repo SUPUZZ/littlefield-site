@@ -4,7 +4,7 @@
  * 页面里只保留 <div data-chrome="toolbar|footer"> 占位，内容和样式都在这里定义。
  * 改一次就全站生效，顶部与底部用完全相同的 .site-bar 样式与导航模块。
  *
- * 语言跟着 <html lang> 走；语言切换链接按当前页面同页对应，
+ * 语言跟着 <html lang> 走；语言切换收成「显示当前语言」的下拉，链接按当前页面同页对应，
  * 长文页面在其他语言没有译版，切到对应语言首页。
  */
 (() => {
@@ -14,6 +14,7 @@
 
   const COPY = {
     'zh-CN': {
+      code: 'zh-CN', current: '中文', switchLabel: '切换语言',
       prefix: '', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN',
       navLabel: '主导航', footerNavLabel: '页脚导航',
       home: '首页', guide: '田园图鉴', changelog: '游戏更新日志', blog: '博客', privacy: '隐私说明',
@@ -26,6 +27,7 @@
       ]
     },
     en: {
+      code: 'en', current: 'EN', switchLabel: 'Switch language',
       prefix: '/en', brand: 'SUPUZZ Garden', brandSub: 'CREATE YOUR LITTLE WORLD',
       navLabel: 'Main navigation', footerNavLabel: 'Footer navigation',
       home: 'Home', guide: 'Field guide', changelog: 'Game changelog', blog: 'Blog', privacy: 'Privacy',
@@ -38,6 +40,7 @@
       ]
     },
     ja: {
+      code: 'ja', current: '日本語', switchLabel: '言語を切り替える',
       prefix: '/ja', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN',
       navLabel: 'メインナビゲーション', footerNavLabel: 'フッターナビゲーション',
       home: 'ホーム', guide: 'フィールド図鑑', changelog: 'ゲーム更新履歴', blog: 'ブログ', privacy: 'プライバシー',
@@ -85,11 +88,16 @@
       item('changelog', cfg.changelog) + (withPrivacy ? item('privacy', cfg.privacy) : '');
   }
 
-  function langLinks(cfg, file) {
-    return cfg.others.map(o =>
-      '<a class="nav-lang" href="' + langLink(o.code, file) + '" hreflang="' + o.code +
+  /* 语言切换只显示当前语言，点开才列出另外两种；顶栏在手机上才不会换行。 */
+  function langSwitch(cfg, file) {
+    const items = cfg.others.map(o =>
+      '<a href="' + langLink(o.code, file) + '" hreflang="' + o.code +
       '" lang="' + o.code + '" title="' + o.title + '">' + o.label + '</a>'
     ).join('');
+    return '<details class="nav-lang-switch"><summary class="nav-lang-current" aria-label="' +
+      cfg.switchLabel + '"><span lang="' + cfg.code + '">' + cfg.current +
+      '</span><span class="nav-lang-caret" aria-hidden="true">▾</span></summary>' +
+      '<div class="nav-lang-items">' + items + '</div></details>';
   }
 
   function playLink(cfg) {
@@ -112,7 +120,7 @@
   }
 
   function render(kind, cfg, file) {
-    const nav = modules(cfg, file, kind === 'footer') + langLinks(cfg, file) + playLink(cfg) +
+    const nav = modules(cfg, file, kind === 'footer') + langSwitch(cfg, file) + playLink(cfg) +
       (kind === 'toolbar' ? menu(cfg, file) : '');
     const tagline = kind === 'footer' ? '<p class="site-bar-tagline">' + cfg.tagline + '</p>' : '';
     const copyright = kind === 'footer' ? '<span class="site-bar-copy">© 2026 SUPUZZ</span>' : '';
@@ -132,6 +140,20 @@
     });
   }
 
+  // 同一时刻只展开一个下拉，避免手机上语言列表与汉堡菜单叠在一起。
+  // toggle 事件不冒泡，所以用捕获阶段在 document 上监听。
+  function enableExclusiveDetails() {
+    document.addEventListener('toggle', e => {
+      const el = e.target;
+      if (!el || el.tagName !== 'DETAILS' || !el.open) return;
+      if (!el.matches('.nav-lang-switch, .nav-menu')) return;
+      document.querySelectorAll('.nav-lang-switch[open], .nav-menu[open]').forEach(other => {
+        if (other !== el) other.open = false;
+      });
+    }, true);
+  }
+
   // defer 脚本执行时 DOM 已解析完，直接挂载，保证 site.js 的异步回调能找到所有 [data-game-event]。
   mount();
+  enableExclusiveDetails();
 })();

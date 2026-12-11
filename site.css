@@ -30,10 +30,17 @@ html[lang="ja"] h1,html[lang="ja"] h2{font-family:"Hiragino Mincho ProN","Yu Min
 .gcount{font-size:11px;color:var(--muted);margin:0;white-space:nowrap}
 .gcount:before{content:"找到 ";}.gcount:after{content:" 项"}
 .gempty{font-size:13px;color:var(--muted);padding-block:56px;text-align:center;margin:0}
-/* 语言切换：导航里的一枚小标签，手机上和「开始种田」一起保留。 */
-.nav-lang{font-size:11px;font-weight:600;letter-spacing:1.2px;color:#7b896d;border:1px solid #d3dac6;border-radius:20px;padding:6px 11px;line-height:1;transition:color .18s,border-color .18s}
-.nav-lang:hover{color:var(--green);border-color:var(--green)}
-@media(max-width:760px){.nav-lang{padding:6px 9px;font-size:10px}}
+/* 语言切换：只显示当前语言的一枚胶囊，点开才列出其他语言，避免手机端顶栏换行。 */
+.nav-lang-switch{position:relative;display:block}
+.nav-lang-current{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:1.2px;color:#7b896d;border:1px solid #d3dac6;border-radius:20px;padding:6px 11px;line-height:1;transition:color .18s,border-color .18s}
+.nav-lang-current::-webkit-details-marker{display:none}
+.nav-lang-current:hover{color:var(--green);border-color:var(--green)}
+.nav-lang-caret{font-size:9px;line-height:1;transition:transform .18s}
+.nav-lang-switch[open] .nav-lang-caret{transform:rotate(180deg)}
+.nav-lang-items{position:absolute;right:0;top:calc(100% + 10px);z-index:21;display:grid;gap:2px;min-width:132px;padding:8px;background:#fffef6;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #24362b14}
+.nav-lang-items a{padding:10px 12px;border-radius:6px;font-size:13px;white-space:nowrap}
+.nav-lang-items a:hover{background:#eef1e4}
+@media(max-width:760px){.nav-lang-current{padding:6px 9px;font-size:10px}}
 /* 三大模块：桌面直出，手机收进可折叠菜单。 */
 .nav-menu{display:none;position:relative}
 .nav-menu summary{list-style:none;cursor:pointer;font-size:17px;line-height:1;padding:7px 10px;border:1px solid #d3dac6;border-radius:7px;color:var(--green)}
@@ -168,3 +175,22 @@ html[lang="en"] .capital-threshold strong{font-size:clamp(28px,3vw,42px);letter-
 @media(max-width:1100px){.community-preview{gap:28px;padding:34px 30px;margin-top:44px}.community-copy h2{font-size:36px}.community-ticket{padding:22px 20px}.community-number{font-size:50px}}
 @media(max-width:760px){.community-preview{grid-template-columns:1fr;gap:26px;padding:28px 22px;margin-top:34px;margin-bottom:0}.community-copy h2{font-size:31px}.community-intro{font-size:12px;line-height:1.95;margin-bottom:20px}.community-preview .button{width:100%;font-size:12px}.community-ticket{transform:none;box-shadow:6px 6px 0 #dbe4cc}.community-number{font-size:46px}.community-facts li{font-size:10px}.community-note{font-size:9px;line-height:1.6}}
 @media(min-width:761px) and (max-width:1100px){.nav-module{padding:8px 10px}}
+/* 手机端顶栏保持单行：语言收成一枚按钮后仍要收紧留白，避免 ☰ 掉到第二行。
+   只作用于 toolbar；底栏内容更多，仍按原有 flex-wrap 换行。 */
+@media(max-width:760px){
+  .site-bar--toolbar .site-bar-inner{gap:10px;flex-wrap:nowrap;min-height:64px;padding-block:12px}
+  .site-bar--toolbar .brand{font-size:16px;gap:8px;min-width:0}
+  .site-bar--toolbar .brand img{width:28px;height:28px}
+  .site-bar--toolbar .brand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .site-bar--toolbar .site-nav{gap:8px;flex-wrap:nowrap;flex:none}
+  .site-bar--toolbar .nav-play{padding:9px 11px;font-size:11px}
+  .site-bar--toolbar .nav-play .nav-play-full{display:none}
+  .site-bar--toolbar .nav-play .nav-play-short{display:inline;margin-left:0}
+  .site-bar--toolbar .nav-play span{margin-left:6px}
+}
+@media(max-width:360px){
+  .site-bar--toolbar .site-bar-inner{gap:6px}
+  .site-bar--toolbar .brand{font-size:15px}
+  .site-bar--toolbar .brand img{width:24px;height:24px}
+  .site-bar--toolbar .site-nav{gap:6px}
+}
