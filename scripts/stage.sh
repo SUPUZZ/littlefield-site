@@ -11,7 +11,7 @@ mkdir -p "$DIST"
 
 cd "$ROOT"
 cp ./*.html "$DIST"/
-cp robots.txt sitemap.xml blog-feed.xml favicon.ico manifest.json \
+cp robots.txt sitemap.xml blog-feed.xml BingSiteAuth.xml favicon.ico manifest.json \
    site.css comic.css stories.css \
    site.js site-chrome.js guide.js analytics.js "$DIST"/
 cp -R assets en ja "$DIST"/
