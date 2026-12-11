@@ -1,0 +1,1137 @@
+{
+  "source": "SUPUZZ-Garden/little-field core.js + planning.js",
+  "extractedAt": "2026-12-11",
+  "categories": [
+    "crops",
+    "fields",
+    "buildings",
+    "trees",
+    "decor",
+    "pets",
+    "rails"
+  ],
+  "items": [
+    {
+      "key": "cabbage",
+      "category": "crops",
+      "name": {
+        "zh": "白菜",
+        "en": "Cabbage",
+        "ja": "キャベツ"
+      },
+      "desc": {
+        "zh": "",
+        "en": "",
+        "ja": ""
+      },
+      "cost": 8,
+      "price": 25,
+      "duration": 50
+    },
+    {
+      "key": "pumpkin",
+      "category": "crops",
+      "name": {
+        "zh": "南瓜",
+        "en": "Pumpkin",
+        "ja": "カボチャ"
+      },
+      "desc": {
+        "zh": "",
+        "en": "",
+        "ja": ""
+      },
+      "cost": 16,
+      "price": 48,
+      "duration": 75
+    },
+    {
+      "key": "carrot",
+      "category": "crops",
+      "name": {
+        "zh": "胡萝卜",
+        "en": "Carrot",
+        "ja": "ニンジン"
+      },
+      "desc": {
+        "zh": "",
+        "en": "",
+        "ja": ""
+      },
+      "cost": 5,
+      "price": 16,
+      "duration": 35
+    },
+    {
+      "key": "wheat",
+      "category": "crops",
+      "name": {
+        "zh": "小麦",
+        "en": "Wheat",
+        "ja": "コムギ"
+      },
+      "desc": {
+        "zh": "",
+        "en": "",
+        "ja": ""
+      },
+      "cost": 6,
+      "price": 20,
+      "duration": 45
+    },
+    {
+      "key": "fieldSmall",
+      "category": "fields",
+      "name": {
+        "zh": "小型菜田 2×2",
+        "en": "Small Plot 2×2",
+        "ja": "小さな畑 2×2"
+      },
+      "desc": {
+        "zh": "小巧的方形耕作区，正好占满 2×2 方格，适合填补边角。",
+        "en": "A small square growing area, exactly 2×2 tiles, great for filling corners.",
+        "ja": "ちょうど 2×2 マスの小さな耕作区で、角の埋め合わせに最適です。"
+      },
+      "cost": 8,
+      "tier": 0,
+      "w": 1,
+      "d": 1,
+      "nameKey": "planning.054",
+      "descKey": "planning.053"
+    },
+    {
+      "key": "field",
+      "category": "fields",
+      "name": {
+        "zh": "方形菜田 4×4",
+        "en": "Square Plot 4×4",
+        "ja": "四角い畑 4×4"
+      },
+      "desc": {
+        "zh": "可以开垦、播种和收获，伙伴会按新位置照料。",
+        "en": "Can be tilled, sown and harvested — helpers tend it in its new spot.",
+        "ja": "耕して種をまき、収穫できます。仲間は新しい場所でも世話をします。"
+      },
+      "cost": 15,
+      "tier": 0,
+      "w": 0.72,
+      "d": 0.72,
+      "nameKey": "planning.052",
+      "descKey": "planning.051"
+    },
+    {
+      "key": "fieldLong",
+      "category": "fields",
+      "name": {
+        "zh": "长形菜田 4×8",
+        "en": "Long Plot 4×8",
+        "ja": "長い畑 4×8"
+      },
+      "desc": {
+        "zh": "长条形耕作区，完整占据 4 列 8 行方格。",
+        "en": "A long growing area that fills 4 columns and 8 rows of tiles.",
+        "ja": "4 列 8 行のマスをすべて使う細長い耕作区です。"
+      },
+      "cost": 30,
+      "tier": 0,
+      "w": 2,
+      "d": 4,
+      "nameKey": "planning.050",
+      "descKey": "planning.049"
+    },
+    {
+      "key": "oak",
+      "category": "trees",
+      "name": {
+        "zh": "橡树",
+        "en": "Oak",
+        "ja": "カシ"
+      },
+      "desc": {
+        "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
+        "en": "Helpers plant these on tiles to shade and brighten your farm.",
+        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+      },
+      "cost": 12,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.048",
+      "descKey": "planning.040"
+    },
+    {
+      "key": "birch",
+      "category": "trees",
+      "name": {
+        "zh": "白桦",
+        "en": "Birch",
+        "ja": "シラカバ"
+      },
+      "desc": {
+        "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
+        "en": "Helpers plant these on tiles to shade and brighten your farm.",
+        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+      },
+      "cost": 15,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.047",
+      "descKey": "planning.040"
+    },
+    {
+      "key": "pine",
+      "category": "trees",
+      "name": {
+        "zh": "松树",
+        "en": "Pine",
+        "ja": "マツ"
+      },
+      "desc": {
+        "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
+        "en": "Helpers plant these on tiles to shade and brighten your farm.",
+        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+      },
+      "cost": 18,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.046",
+      "descKey": "planning.040"
+    },
+    {
+      "key": "willow",
+      "category": "trees",
+      "name": {
+        "zh": "垂柳",
+        "en": "Willow",
+        "ja": "シダレヤナギ"
+      },
+      "desc": {
+        "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
+        "en": "Helpers plant these on tiles to shade and brighten your farm.",
+        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+      },
+      "cost": 21,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.045",
+      "descKey": "planning.040"
+    },
+    {
+      "key": "cherry",
+      "category": "trees",
+      "name": {
+        "zh": "樱花树",
+        "en": "Cherry Blossom",
+        "ja": "桜の木"
+      },
+      "desc": {
+        "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
+        "en": "Helpers plant these on tiles to shade and brighten your farm.",
+        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+      },
+      "cost": 24,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.044",
+      "descKey": "planning.040"
+    },
+    {
+      "key": "fruit",
+      "category": "trees",
+      "name": {
+        "zh": "果树",
+        "en": "Fruit Tree",
+        "ja": "果樹"
+      },
+      "desc": {
+        "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
+        "en": "Helpers plant these on tiles to shade and brighten your farm.",
+        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+      },
+      "cost": 27,
+      "tier": 1,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.043",
+      "descKey": "planning.040"
+    },
+    {
+      "key": "bamboo",
+      "category": "trees",
+      "name": {
+        "zh": "竹丛",
+        "en": "Bamboo",
+        "ja": "竹藪"
+      },
+      "desc": {
+        "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
+        "en": "Helpers plant these on tiles to shade and brighten your farm.",
+        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+      },
+      "cost": 30,
+      "tier": 1,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.042",
+      "descKey": "planning.040"
+    },
+    {
+      "key": "acacia",
+      "category": "trees",
+      "name": {
+        "zh": "金合欢",
+        "en": "Acacia",
+        "ja": "アカシア"
+      },
+      "desc": {
+        "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
+        "en": "Helpers plant these on tiles to shade and brighten your farm.",
+        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+      },
+      "cost": 33,
+      "tier": 1,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.041",
+      "descKey": "planning.040"
+    },
+    {
+      "key": "coconut",
+      "category": "trees",
+      "name": {
+        "zh": "椰子树",
+        "en": "Coconut palm",
+        "ja": "ココナッツの木"
+      },
+      "desc": {
+        "zh": "弯弯的树干托起一把绿伞，椰子藏在叶子下面。",
+        "en": "A curved trunk, a green parasol and coconuts tucked beneath the fronds.",
+        "ja": "曲がった幹が緑の傘を支え、葉の陰にココナッツが隠れています。"
+      },
+      "cost": 36,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.coconut",
+      "descKey": "planning.coconutDescription"
+    },
+    {
+      "key": "crab",
+      "category": "pets",
+      "name": {
+        "zh": "红色螃蟹",
+        "en": "Red crab",
+        "ja": "赤いカニ"
+      },
+      "desc": {
+        "zh": "一位举着小钳子的散步伙伴。安置后会自己四处溜达。",
+        "en": "A little companion with waving claws. Once settled in, it wanders around on its own.",
+        "ja": "小さなハサミを振る散歩仲間です。置くと、自分で歩き回ります。"
+      },
+      "cost": 45,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.crab",
+      "descKey": "planning.crabDescription"
+    },
+    {
+      "key": "clownfish",
+      "category": "pets",
+      "name": {
+        "zh": "小丑鱼",
+        "en": "Clownfish",
+        "ja": "クマノミ"
+      },
+      "desc": {
+        "zh": "只在珊瑚礁周围的水域活动，会在珊瑚礁上方来回游动；橙白条纹很醒目。",
+        "en": "Lives in the water around a coral reef and swims back and forth above the reef, with bold orange-and-white stripes.",
+        "ja": "サンゴ礁の周りの水域に住み、礁の上を行ったり来たりします。オレンジと白の縞が目立ちます。"
+      },
+      "cost": 60,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.clownfish",
+      "descKey": "planning.clownfishDescription"
+    },
+    {
+      "key": "sumei",
+      "category": "pets",
+      "name": {
+        "zh": "苏梅鱼",
+        "en": "Sumei fish",
+        "ja": "スメイ魚"
+      },
+      "desc": {
+        "zh": "拖着黄色长背鳍的暖水鱼，会在水域里缓慢巡游，为海底添一抹亮色。",
+        "en": "A warm-water fish with a long yellow dorsal fin; it cruises slowly through the water.",
+        "ja": "黄色い長い背びれをなびかせる暖かい海の魚で、水中をゆっくり巡ります。"
+      },
+      "cost": 70,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.sumei",
+      "descKey": "planning.sumeiDescription"
+    },
+    {
+      "key": "pomfret",
+      "category": "pets",
+      "name": {
+        "zh": "白鲳鱼",
+        "en": "White pomfret",
+        "ja": "シロマナガツオ"
+      },
+      "desc": {
+        "zh": "银白色的扁平鲳鱼，喜欢贴着水面成群游动。",
+        "en": "A flat silver pomfret that likes to glide just below the surface.",
+        "ja": "銀白色の平たいマナガツオで、水面すれすれを群れで泳ぐのが好きです。"
+      },
+      "cost": 75,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.pomfret",
+      "descKey": "planning.pomfretDescription"
+    },
+    {
+      "key": "octopus",
+      "category": "pets",
+      "name": {
+        "zh": "章鱼",
+        "en": "Octopus",
+        "ja": "タコ"
+      },
+      "desc": {
+        "zh": "会在水底摆动触手缓慢移动，体型和配色各不相同。",
+        "en": "An octopus that drifts along the seabed, slowly waving its tentacles; individuals vary in size and colour.",
+        "ja": "海底で触手をゆらしながらゆっくり移動します。大きさや色は個体によって違います。"
+      },
+      "cost": 110,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.octopus",
+      "descKey": "planning.octopusDescription"
+    },
+    {
+      "key": "pufferfish",
+      "category": "pets",
+      "name": {
+        "zh": "河豚",
+        "en": "Pufferfish",
+        "ja": "フグ"
+      },
+      "desc": {
+        "zh": "圆滚滚的河豚，身上带着短刺，会慢慢摆着鳍在珊瑚浅海里巡游。",
+        "en": "A round little pufferfish covered in short spines, cruising through the coral shallows with slow fin beats.",
+        "ja": "短いトゲに覆われた丸いフグで、サンゴの浅瀬をゆっくりヒレを動かして泳ぎます。"
+      },
+      "cost": 65,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.pufferfish",
+      "descKey": "planning.pufferfishDescription"
+    },
+    {
+      "key": "manta",
+      "category": "pets",
+      "name": {
+        "zh": "魔鬼鱼",
+        "en": "Manta ray",
+        "ja": "マンタ"
+      },
+      "desc": {
+        "zh": "宽大的翼展像水下风筝，会缓慢扇动胸鳍滑翔，正面有两只好奇的大眼睛。",
+        "en": "A wide underwater kite that glides on slow wingbeats, with two curious big eyes at the front.",
+        "ja": "水中の凧のような大きな翼で、ゆっくり胸びれをはばたいて滑空します。正面には好奇心旺盛な大きな目が二つあります。"
+      },
+      "cost": 180,
+      "tier": 0,
+      "w": 0.55,
+      "d": 0.55,
+      "nameKey": "planning.manta",
+      "descKey": "planning.mantaDescription"
+    },
+    {
+      "key": "jellyfish",
+      "category": "pets",
+      "name": {
+        "zh": "水母",
+        "en": "Jellyfish",
+        "ja": "クラゲ"
+      },
+      "desc": {
+        "zh": "半透明的伞状身体和细长触手，会在珊瑚浅海里缓慢漂浮、轻轻收缩。",
+        "en": "A translucent bell with long trailing tentacles, drifting and gently pulsing through the coral shallows.",
+        "ja": "半透明の傘のような体と長い触手を持ち、サンゴの浅瀬をゆっくり漂いながら脈動します。"
+      },
+      "cost": 120,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.jellyfish",
+      "descKey": "planning.jellyfishDescription"
+    },
+    {
+      "key": "cat",
+      "category": "pets",
+      "name": {
+        "zh": "猫",
+        "en": "Cat",
+        "ja": "猫"
+      },
+      "desc": {
+        "zh": "会在农场里散步、找地方打盹的猫。",
+        "en": "A cat that pads around the farm and finds sunny spots to nap.",
+        "ja": "農場を歩き回り、昼寝する場所を探す猫です。"
+      },
+      "cost": 80,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.cat",
+      "descKey": "planning.catDescription"
+    },
+    {
+      "key": "dog",
+      "category": "pets",
+      "name": {
+        "zh": "狗",
+        "en": "Dog",
+        "ja": "犬"
+      },
+      "desc": {
+        "zh": "喜欢在院子附近转悠的狗。",
+        "en": "A dog that likes to potter around the yard.",
+        "ja": "庭の周りをうろうろするのが好きな犬です。"
+      },
+      "cost": 80,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dog",
+      "descKey": "planning.dogDescription"
+    },
+    {
+      "key": "sheep",
+      "category": "pets",
+      "name": {
+        "zh": "绵羊",
+        "en": "Sheep",
+        "ja": "羊"
+      },
+      "desc": {
+        "zh": "在草地上慢慢吃草的绵羊。",
+        "en": "A sheep that grazes slowly across the grass.",
+        "ja": "草の上をゆっくり食べ歩く羊です。"
+      },
+      "cost": 90,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.sheep",
+      "descKey": "planning.sheepDescription"
+    },
+    {
+      "key": "chicken",
+      "category": "pets",
+      "name": {
+        "zh": "母鸡",
+        "en": "Hen",
+        "ja": "めんどり"
+      },
+      "desc": {
+        "zh": "在篱笆附近啄食的母鸡。",
+        "en": "A hen that pecks about near the fence.",
+        "ja": "柵の近くでついばんでいるめんどりです。"
+      },
+      "cost": 50,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.chicken",
+      "descKey": "planning.chickenDescription"
+    },
+    {
+      "key": "chick",
+      "category": "pets",
+      "name": {
+        "zh": "小鸡",
+        "en": "Chick",
+        "ja": "ひよこ"
+      },
+      "desc": {
+        "zh": "跟着母鸡跑的小鸡。",
+        "en": "A chick that follows the hen around.",
+        "ja": "めんどりの後を追いかけるひよこです。"
+      },
+      "cost": 30,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.chick",
+      "descKey": "planning.chickDescription"
+    },
+    {
+      "key": "bird",
+      "category": "pets",
+      "name": {
+        "zh": "小鸟",
+        "en": "Bird",
+        "ja": "小鳥"
+      },
+      "desc": {
+        "zh": "会在树梢和天空之间飞行的小鸟。",
+        "en": "A little bird that flits between the treetops and the sky.",
+        "ja": "木のてっぺんと空を行き来する小鳥です。"
+      },
+      "cost": 60,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.bird",
+      "descKey": "planning.birdDescription"
+    },
+    {
+      "key": "polarBear",
+      "category": "pets",
+      "name": {
+        "zh": "北极熊",
+        "en": "Polar bear",
+        "ja": "ホッキョクグマ"
+      },
+      "desc": {
+        "zh": "在农场角落慢慢踱步的北极熊。",
+        "en": "A polar bear that pads slowly around a quiet corner of the farm.",
+        "ja": "農場の隅をゆっくり歩き回るホッキョクグマです。"
+      },
+      "cost": 150,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.polarBear",
+      "descKey": "planning.polarBearDescription"
+    },
+    {
+      "key": "penguin",
+      "category": "pets",
+      "name": {
+        "zh": "企鹅",
+        "en": "Penguin",
+        "ja": "ペンギン"
+      },
+      "desc": {
+        "zh": "摇摇摆摆走路、偶尔停下来的企鹅。",
+        "en": "A penguin that waddles about and stops to look around.",
+        "ja": "よちよち歩き、時々立ち止まるペンギンです。"
+      },
+      "cost": 120,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.penguin",
+      "descKey": "planning.penguinDescription"
+    },
+    {
+      "key": "bee",
+      "category": "pets",
+      "name": {
+        "zh": "蜜蜂",
+        "en": "Bee",
+        "ja": "ミツバチ"
+      },
+      "desc": {
+        "zh": "围着花丛和蜂箱转的蜜蜂。",
+        "en": "A bee that hums around flowers and the hive.",
+        "ja": "花畑と巣箱の周りを飛び回るミツバチです。"
+      },
+      "cost": 40,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.bee",
+      "descKey": "planning.beeDescription"
+    },
+    {
+      "key": "dragonfly",
+      "category": "pets",
+      "name": {
+        "zh": "蜻蜓",
+        "en": "Dragonfly",
+        "ja": "トンボ"
+      },
+      "desc": {
+        "zh": "在池塘附近低空盘旋的蜻蜓。",
+        "en": "A dragonfly that skims low over the pond.",
+        "ja": "池の近くを低く飛び回るトンボです。"
+      },
+      "cost": 40,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dragonfly",
+      "descKey": "planning.dragonflyDescription"
+    },
+    {
+      "key": "flowerbed",
+      "category": "decor",
+      "name": {
+        "zh": "花圃",
+        "en": "Flower Bed",
+        "ja": "花壇"
+      },
+      "desc": {
+        "zh": "一簇四季小花，装点田间空地。",
+        "en": "A cluster of flowers all year round to brighten up open field space.",
+        "ja": "四季を通じて咲く小花の束で、空き畑を彩ります。"
+      },
+      "cost": 10,
+      "tier": 0,
+      "w": 0.6,
+      "d": 0.6,
+      "nameKey": "planning.039",
+      "descKey": "planning.038"
+    },
+    {
+      "key": "fence",
+      "category": "decor",
+      "name": {
+        "zh": "木篱笆",
+        "en": "Wooden Fence",
+        "ja": "木の柵"
+      },
+      "desc": {
+        "zh": "划分庭院与菜田，记得留下通行缺口。",
+        "en": "Divides the yard from the plots — remember to leave a gap to walk through.",
+        "ja": "庭と畑を区切ります。通り抜けられる隙間を残しましょう。"
+      },
+      "cost": 8,
+      "tier": 0,
+      "w": 1,
+      "d": 0.2,
+      "nameKey": "planning.037",
+      "descKey": "planning.036"
+    },
+    {
+      "key": "bench",
+      "category": "decor",
+      "name": {
+        "zh": "长椅",
+        "en": "Bench",
+        "ja": "ベンチ"
+      },
+      "desc": {
+        "zh": "在树荫下留一个休憩的角落。",
+        "en": "A shady spot to rest under the trees.",
+        "ja": "木陰に休める角を作りましょう。"
+      },
+      "cost": 35,
+      "tier": 1,
+      "w": 0.85,
+      "d": 0.4,
+      "nameKey": "planning.035",
+      "descKey": "planning.034"
+    },
+    {
+      "key": "lantern",
+      "category": "decor",
+      "name": {
+        "zh": "庭院灯",
+        "en": "Garden Lamp",
+        "ja": "庭灯"
+      },
+      "desc": {
+        "zh": "温暖的田园路灯。",
+        "en": "A warm country lamp.",
+        "ja": "温かみのある田舎の街灯です。"
+      },
+      "cost": 25,
+      "tier": 1,
+      "w": 0.3,
+      "d": 0.3,
+      "nameKey": "planning.033",
+      "descKey": "planning.032"
+    },
+    {
+      "key": "pebble",
+      "category": "decor",
+      "name": {
+        "zh": "鹅卵石",
+        "en": "Cobblestone",
+        "ja": "丸石"
+      },
+      "desc": {
+        "zh": "圆润的河滩石，占地 1 格，相邻摆放会自动连成一片。",
+        "en": "Smooth river stones. Takes 1 tile, and neighbours join into one patch.",
+        "ja": "丸い川原石で、1 マス占有します。隣り合うと一続きになります。"
+      },
+      "cost": 6,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.031",
+      "descKey": "planning.030"
+    },
+    {
+      "key": "fountain",
+      "category": "decor",
+      "name": {
+        "zh": "花园喷泉",
+        "en": "Garden Fountain",
+        "ja": "庭の噴水"
+      },
+      "desc": {
+        "zh": "机械化农庄解锁的花园中心景观。",
+        "en": "A garden centrepiece unlocked at Mechanised Farm.",
+        "ja": "機械化農場で解放される庭の中心の景観です。"
+      },
+      "cost": 120,
+      "tier": 2,
+      "w": 1,
+      "d": 1,
+      "nameKey": "planning.029",
+      "descKey": "planning.028"
+    },
+    {
+      "key": "christmasTree",
+      "category": "decor",
+      "name": {
+        "zh": "圣诞树",
+        "en": "Christmas Tree",
+        "ja": "クリスマスツリー"
+      },
+      "desc": {
+        "zh": "一棵 8×8、全场最高的圣诞树，层层树冠上挂着会闪的彩灯，树下围着礼物。点击它，可以在树上留下永久保留的留言。",
+        "en": "The tallest object on the farm: an 8×8 Christmas tree with twinkling lights across its layered branches and gifts around the base. Tap it to leave a message that stays forever.",
+        "ja": "農場で最も高い 8×8 のクリスマスツリーです。何層にも重なった枝にきらめく電灯が飾られ、足元には贈り物が並びます。タップすると、残り続けるメッセージをツリーに掛けられます。"
+      },
+      "cost": 888,
+      "tier": 0,
+      "w": 4,
+      "d": 4,
+      "nameKey": "christmas.001",
+      "descKey": "christmas.002"
+    },
+    {
+      "key": "coralTree",
+      "category": "trees",
+      "name": {
+        "zh": "海底珊瑚群",
+        "en": "Undersea Coral Cluster",
+        "ja": "海底のサンゴ群"
+      },
+      "desc": {
+        "zh": "由鹿角珊瑚、海扇、管状海绵、脑珊瑚和海葵组成的一片珊瑚群，刚种下时只是一小丛，会慢慢长成 4×4 的珊瑚礁；每一群的颜色和珊瑚构成都不太一样，水里和岸上都能种。附近树木、水面、装饰和菜田越多，环境越好，金币产出越高；成熟后还会向附近繁殖出新的珊瑚群。",
+        "en": "A living reef cluster of staghorn coral, sea fans, tube sponges, brain coral and anemones. It starts as a small patch and grows into a 4×4 coral grove; each cluster gets its own colours and mix of corals. It can grow in water or on land. More nearby trees, water, decor and crops raise the environment and its coin yield; once mature it also spreads new coral clusters nearby.",
+        "ja": "ミドリイシ、ウミウチワ、管状スポンジ、脳サンゴ、イソギンチャクからなるサンゴ群です。植えたばかりは小さな塊ですが、やがて 4×4 のサンゴ礁に育ちます。群れごとに色やサンゴの構成が少しずつ違い、水中でも岸上でも植えられます。近くの木、水面、飾り、畑が多いほど環境が良くなり、ゴールドの生産量が上がります。成熟すると周囲に新しいサンゴ群が広がります。"
+      },
+      "cost": 1288,
+      "tier": 0,
+      "w": 2,
+      "d": 2,
+      "nameKey": "planning.coral",
+      "descKey": "planning.coralDescription"
+    },
+    {
+      "key": "bridge",
+      "category": "decor",
+      "name": {
+        "zh": "木桥",
+        "en": "Wooden Bridge",
+        "ja": "木橋"
+      },
+      "desc": {
+        "zh": "架在水面上的通行木桥，让伙伴跨越河流与池塘。",
+        "en": "A wooden bridge over water so helpers can cross rivers and ponds.",
+        "ja": "水面上にかける木橋で、仲間が川や池を渡れます。"
+      },
+      "cost": 25,
+      "tier": 0,
+      "w": 2,
+      "d": 1,
+      "nameKey": "planning.027",
+      "descKey": "planning.026"
+    },
+    {
+      "key": "rail",
+      "category": "rails",
+      "name": {
+        "zh": "铁轨",
+        "en": "Rails",
+        "ja": "線路"
+      },
+      "desc": {
+        "zh": "一格铺一条；相邻的轨道自动接成直轨、弯道、三通或十字。想拐弯就把下一格铺到拐过去的位置，弯道只占一格，拆掉这一格就拆掉了这个弯。",
+        "en": "One rail per square; neighbouring rails join straight or bend automatically. To turn, lay the next rail on the square you want to turn into. A bend takes one square, and removing that square removes the bend.",
+        "ja": "1 マスに 1 本のレール。隣り合うレールは自動で直線、曲がり、分岐、十字に接続します。曲げたい時は次を曲がりたいマスに敷きます。曲がりも 1 マスだけで、そのマスを壊せば曲がりも消えます。"
+      },
+      "cost": 8,
+      "tier": 0,
+      "w": 0.5,
+      "d": 0.5,
+      "nameKey": "planning.059",
+      "descKey": "planning.063"
+    },
+    {
+      "key": "railTrain",
+      "category": "rails",
+      "name": {
+        "zh": "小火车",
+        "en": "Little Train",
+        "ja": "小さな列車"
+      },
+      "desc": {
+        "zh": "小火车是交通设施：轨道接成闭环才会出发。每列车载客 6 人，每 8 秒结算一次交通收成；闭环每多跨一个已开拓区域，收成再 +50%。同一条闭环上的多列火车会自动合并成更长的编队，载客和收成叠加；没成环的火车停在原地，不产生收入。",
+        "en": "Trains are a transport business: they only depart on a closed loop. Each train seats 6 passengers and settles transport income every 8 seconds; each extra owned region on the loop adds +50% income. Trains on the same loop merge into a longer consist, stacking seats and earnings. A train that is not on a closed loop stays parked and earns nothing.",
+        "ja": "列車は交通事業です。閉じた環状線でだけ出発します。1 編成は乗客 6 人で、8 秒ごとに交通収入を決済します。環が跨ぐ開拓済み地域が 1 つ増えるごとに収入が 50% 増えます。同じ環の列車は自動で長い編成に統合され、乗客数と収入が合算されます。環になっていない列車は停まったままで収入はありません。"
+      },
+      "cost": 220,
+      "tier": 1,
+      "w": 0.5,
+      "d": 0.5,
+      "nameKey": "planning.062",
+      "descKey": "planning.065"
+    },
+    {
+      "key": "sprinkler",
+      "category": "buildings",
+      "name": {
+        "zh": "自动喷灌站",
+        "en": "Auto Irrigation Station",
+        "ja": "自動散水ステーション"
+      },
+      "desc": {
+        "zh": "覆盖本区农田，持续自动补水，不消耗手持水壶储水。",
+        "en": "Covers this zone's fields and keeps them watered, without drawing on the watering can's stored water.",
+        "ja": "この地区の畑を覆い、じょうろの貯水を使わずに自動で水を補給し続けます。"
+      },
+      "cost": 180,
+      "tier": 1,
+      "nameKey": "evolution.045",
+      "descKey": "evolution.044"
+    },
+    {
+      "key": "greenhouse",
+      "category": "buildings",
+      "name": {
+        "zh": "生态温室",
+        "en": "Eco Greenhouse",
+        "ja": "エコ温室"
+      },
+      "desc": {
+        "zh": "本区所有作物生长速度再提高 35%。",
+        "en": "All crops in this zone grow another 35% faster.",
+        "ja": "この地区の全作物の生育がさらに 35% 速くなります。"
+      },
+      "cost": 240,
+      "tier": 1,
+      "nameKey": "evolution.043",
+      "descKey": "evolution.042"
+    },
+    {
+      "key": "harvester",
+      "category": "buildings",
+      "name": {
+        "zh": "收割机库",
+        "en": "Harvester Depot",
+        "ja": "収穫機庫"
+      },
+      "desc": {
+        "zh": "部署一辆自动收割机，每 8 秒收获本区一块成熟作物，存入菜篮。",
+        "en": "Deploys an auto harvester that reaps one ripe crop in this zone every 8 s and stores it in the basket.",
+        "ja": "自動収穫機を 1 台配置します。8 秒ごとにこの地区の熟した作物を 1 つ収穫し、籠に収めます。"
+      },
+      "cost": 480,
+      "tier": 2,
+      "nameKey": "evolution.041",
+      "descKey": "evolution.040"
+    },
+    {
+      "key": "workshop",
+      "category": "buildings",
+      "name": {
+        "zh": "农机工坊",
+        "en": "Machinery Workshop",
+        "ja": "農機工房"
+      },
+      "desc": {
+        "zh": "全场收割机每 4 秒作业；配备收割机的区域每 8 秒自动开垦或补种一块田，按作物分布轮换已解锁的种子，费用按作物计算。",
+        "en": "All harvesters work every 4 s; zones with a harvester automatically till or replant one plot every 8 s, rotating unlocked crops to balance the fields. Seed costs depend on the crop.",
+        "ja": "全ての収穫機が 4 秒ごとに作業します。収穫機のある地区では 8 秒ごとに畑を 1 枚耕すか種をまき、解放済みの作物を交互に選んで畑を均等に保ちます。種代は作物ごとに異なります。"
+      },
+      "cost": 320,
+      "tier": 2,
+      "nameKey": "evolution.039",
+      "descKey": "evolution.038"
+    },
+    {
+      "key": "logistics",
+      "category": "buildings",
+      "name": {
+        "zh": "合作社物流中心",
+        "en": "Co-op Logistics Hub",
+        "ja": "組合物流センター"
+      },
+      "desc": {
+        "zh": "每 8 秒自动出售全场菜篮；蔬菜售价额外 +20%，同类加成不叠加。",
+        "en": "Sells every basket on the farm automatically every 8 s; vegetables sell for an extra +20%. Bonuses of the same type do not stack.",
+        "ja": "8 秒ごとに農場全ての籠を自動販売。野菜の売値がさらに 20% 上昇。同種のボーナスは重複しません。"
+      },
+      "cost": 650,
+      "tier": 3,
+      "nameKey": "evolution.037",
+      "descKey": "evolution.036"
+    },
+    {
+      "key": "dorm",
+      "category": "buildings",
+      "name": {
+        "zh": "工人公寓",
+        "en": "Workers' Dormitory",
+        "ja": "労働者寮"
+      },
+      "desc": {
+        "zh": "提供 6 个床位，支持最多 16 位伙伴分区协作。",
+        "en": "Provides 6 beds and supports up to 16 helpers working across zones.",
+        "ja": "ベッドが 6 床あり、最大 16 人の仲間が地区を分担して働けます。"
+      },
+      "cost": 360,
+      "tier": 3,
+      "nameKey": "evolution.035",
+      "descKey": "evolution.034"
+    },
+    {
+      "key": "research",
+      "category": "buildings",
+      "name": {
+        "zh": "农业研究院",
+        "en": "Agricultural Research Institute",
+        "ja": "農業研究所"
+      },
+      "desc": {
+        "zh": "全场作物生长速度再提高 25%，同类加成不叠加。",
+        "en": "All crops farm-wide grow another 25% faster. Bonuses of the same type do not stack.",
+        "ja": "農場全体の作物の生育がさらに 25% 速くなります。同種のボーナスは重複しません。"
+      },
+      "cost": 1000,
+      "tier": 4,
+      "nameKey": "evolution.033",
+      "descKey": "evolution.032"
+    },
+    {
+      "key": "headquarters",
+      "category": "buildings",
+      "name": {
+        "zh": "农业集团总部",
+        "en": "Agribusiness Headquarters",
+        "ja": "農業グループ本部"
+      },
+      "desc": {
+        "zh": "全场售价再提高 30%；解锁集团地标与完整的自动化生产链，同类加成不叠加。",
+        "en": "Sale prices farm-wide +30%; unlocks the group landmark and a fully automated production chain. Bonuses of the same type do not stack.",
+        "ja": "農場全体の売値がさらに 30% 上昇。グループのランドマークと完全な自動生産ラインが解放されます。同種のボーナスは重複しません。"
+      },
+      "cost": 1400,
+      "tier": 4,
+      "nameKey": "evolution.031",
+      "descKey": "evolution.030"
+    },
+    {
+      "key": "boathouse",
+      "category": "buildings",
+      "name": {
+        "zh": "渔船码头",
+        "en": "Boat Dock",
+        "ja": "漁船の桟橋"
+      },
+      "desc": {
+        "zh": "固定建在本区北岸，配备一艘渔船。伙伴可乘船下水捕鱼，每航次最多带回 2 份鱼肉，返航后入库。",
+        "en": "Built on the north shore of this zone and comes with one fishing boat. Helpers can sail out to fish, bringing back up to 2 servings of fish per trip, stored on return.",
+        "ja": "この地区の北岸に固定で建ち、漁船が 1 艘付属します。仲間は船で漁に出られ、1 航海につき最大 2 品の魚肉を持ち帰り、帰港後に倉庫へ入ります。"
+      },
+      "cost": 180,
+      "tier": "fishery",
+      "nameKey": "fishing.011",
+      "descKey": "fishing.010"
+    },
+    {
+      "key": "fishmarket",
+      "category": "buildings",
+      "name": {
+        "zh": "鱼肉市场",
+        "en": "Fish Market",
+        "ja": "魚市場"
+      },
+      "desc": {
+        "zh": "出售全场鱼肉，基础售价每份 18 G，享受仓库与全场销售加成。",
+        "en": "Sells all fish on the farm at a base price of 18 G per serving, plus Warehouse and farm-wide sales bonuses.",
+        "ja": "農場の魚肉をすべて売ります。基本価格は 1 品 18 G で、倉庫と農場全体の販売ボーナスが適用されます。"
+      },
+      "cost": 140,
+      "tier": "fishery",
+      "nameKey": "fishing.009",
+      "descKey": "fishing.008"
+    },
+    {
+      "key": "cottage",
+      "category": "buildings",
+      "name": {
+        "zh": "工人小屋",
+        "en": "Worker's Cottage",
+        "ja": "労働者の小屋"
+      },
+      "desc": {
+        "zh": "提供 2 个工人床位",
+        "en": "Provides 2 worker beds",
+        "ja": "労働者用のベッドが 2 床増えます"
+      },
+      "cost": 120,
+      "tier": 0,
+      "nameKey": "core.087",
+      "descKey": "core.086"
+    },
+    {
+      "key": "barn",
+      "category": "buildings",
+      "name": {
+        "zh": "仓库",
+        "en": "Warehouse",
+        "ja": "倉庫"
+      },
+      "desc": {
+        "zh": "农产品与鱼肉售价提高 15%，最多提高 60%",
+        "en": "Produce and fish sell for +15%, up to +60%",
+        "ja": "農産物と魚の売値が 15% 上昇、最大 60% まで"
+      },
+      "cost": 160,
+      "tier": 0,
+      "nameKey": "core.085",
+      "descKey": "core.084"
+    },
+    {
+      "key": "well",
+      "category": "buildings",
+      "name": {
+        "zh": "水井",
+        "en": "Well",
+        "ja": "井戸"
+      },
+      "desc": {
+        "zh": "储水量增加 6 份，可就近打水",
+        "en": "Stored water +6, refill water nearby",
+        "ja": "貯水量が 6 増え、近くで水を汲めます"
+      },
+      "cost": 90,
+      "tier": 0,
+      "nameKey": "planning.024",
+      "descKey": "core.083"
+    }
+  ]
+}

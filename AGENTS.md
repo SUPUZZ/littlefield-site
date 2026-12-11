@@ -31,6 +31,7 @@
 - 博客专栏是 `blog.html`（栏目页）+ `blog-coral-reef.html`（文章页），三语各一份；入口放在主导航第四个模块、三个首页的文章卡片和页脚组件。新增博客文章要同步更新栏目页卡片、三语 hreflang、sitemap 和 `site-chrome.js` 的 `PORTABLE`。
 - 博客 SEO：文章页带 `Article` + `FAQPage` + `BreadcrumbList`，栏目页带 `Blog` + `ItemList` + `BreadcrumbList`；正文必须有封面图（三语 alt）、要点速览与常见问题，title / description / keywords 覆盖长尾搜索意图，`og:type` 与 `x-default` 按页面区分。sitemap 里三条文章 URL 带 image 扩展；`blog-feed.xml` 是 Atom feed。
 - 博客三语文案、页面与 feed 都由 `scripts/gen_blog_pages.py` 生成——这是**内容维护工具，不是构建步骤**，站点仍无构建流程。改文案改脚本再重跑 `python3 scripts/gen_blog_pages.py`；新增文章要同步栏目页卡片、sitemap（含 image）、feed 的 entry，以及 `scripts/stage.sh` 白名单（新增文件时）。
+- **田园图鉴也是生成的，不要手改 `guide.html`**：权威数值来自游戏源码 `SUPUZZ-Garden/little-field`（`core.js` / `planning.js` / `evolution.js`）。流程：改游戏后跑 `node scripts/extract_guide_data.js <游戏源码目录>` 导出 `scripts/guide_data.json`，再跑 `python3 scripts/gen_guide_pages.py` 重建三语 `guide.html`。图鉴卡片图 `assets/guide/<key>.png` 是从游戏 3D 模型渲染的真实缩略图（128×128，无静态源图）；作物（carrot/wheat/cabbage/pumpkin）没有独立模型，用 `gen_guide_pages.py` 里的手绘 SVG。游戏加新物品时要重新导出对应缩略图，否则卡片缺图。建筑按 `tier` 分六组，分组标题在 `BUILDING_GROUPS`。
 - **进入游戏的链接必须显式带语言，与落地页语言一一对应**：中文页 `.../play/?lang=zh-CN`，英文页 `.../play/?lang=en`，日文页 `.../play/?lang=ja`。游戏本体内置 zh-CN / en / ja 三语界面（2026-12-11 起落地页已对齐）；`site.js` 的 `pageLang`、`site-chrome.js` 的 `playLang`、博客生成器的 `play_lang` 都按此映射，改语言映射时三处要一起改。
 - 游戏语言优先级是 `?lang` → localStorage → 浏览器语言 → 默认 zh-CN，不带参数时英文系统的人会直接进英文版。
 - 新增可索引页面时：
