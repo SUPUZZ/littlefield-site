@@ -1,6 +1,6 @@
 {
   "source": "SUPUZZ-Garden/little-field core.js + planning.js",
-  "extractedAt": "2026-12-11",
+  "extractedAt": "2026-12-13",
   "categories": [
     "crops",
     "fields",
@@ -828,9 +828,9 @@
         "ja": "海底のサンゴ群"
       },
       "desc": {
-        "zh": "由鹿角珊瑚、海扇、管状海绵、脑珊瑚和海葵组成的一片珊瑚群，刚种下时只是一小丛，会慢慢长成 4×4 的珊瑚礁；每一群的颜色和珊瑚构成都不太一样，水里和岸上都能种。附近树木、水面、装饰和菜田越多，环境越好，金币产出越高；成熟后还会向附近繁殖出新的珊瑚群。",
-        "en": "A living reef cluster of staghorn coral, sea fans, tube sponges, brain coral and anemones. It starts as a small patch and grows into a 4×4 coral grove; each cluster gets its own colours and mix of corals. It can grow in water or on land. More nearby trees, water, decor and crops raise the environment and its coin yield; once mature it also spreads new coral clusters nearby.",
-        "ja": "ミドリイシ、ウミウチワ、管状スポンジ、脳サンゴ、イソギンチャクからなるサンゴ群です。植えたばかりは小さな塊ですが、やがて 4×4 のサンゴ礁に育ちます。群れごとに色やサンゴの構成が少しずつ違い、水中でも岸上でも植えられます。近くの木、水面、飾り、畑が多いほど環境が良くなり、ゴールドの生産量が上がります。成熟すると周囲に新しいサンゴ群が広がります。"
+        "zh": "由鹿角珊瑚、海扇、管状海绵、脑珊瑚和海葵组成的一片珊瑚群，刚种下时只是一小丛，会慢慢长成 4×4 的珊瑚礁；每一群的颜色和珊瑚构成都不太一样，水里和岸上都能种。附近树木、水面、装饰和菜田越多，环境越好，金币产出越高。",
+        "en": "A living reef cluster of staghorn coral, sea fans, tube sponges, brain coral and anemones. It starts as a small patch and grows into a 4×4 coral grove; each cluster gets its own colours and mix of corals. It can grow in water or on land. More nearby trees, water, decor and crops raise the environment and its coin yield.",
+        "ja": "ミドリイシ、ウミウチワ、管状スポンジ、脳サンゴ、イソギンチャクからなるサンゴ群です。植えたばかりは小さな塊ですが、やがて 4×4 のサンゴ礁に育ちます。群れごとに色やサンゴの構成が少しずつ違い、水中でも岸上でも植えられます。近くの木、水面、飾り、畑が多いほど環境が良くなり、ゴールドの生産量が上がります。"
       },
       "cost": 1288,
       "tier": 0,

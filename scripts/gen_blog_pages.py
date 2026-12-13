@@ -115,7 +115,7 @@ ARTICLES = [
                 'faqTitle': '常见问题',
                 'faq': [
                     ('红蟹的「我有一个秘密」是什么意思？', '这是 v1.77 上线的彩蛋：放下的第一只红蟹会时不时冒出气泡说「我有一个秘密！」。它是在给后续的海底玩法埋线索，目前是一个彩蛋提示，不是可点击的功能。'),
-                    ('现在能进入海底世界吗？', '目前不能通过红蟹传送进入海底。你现在能做的是用「海底珊瑚群」在水域里种出一片会生长、会繁殖的珊瑚礁，再把小丑鱼、魔鬼鱼、水母等海洋宠物放进去，搭出海底世界。'),
+                    ('现在能进入海底世界吗？', '目前不能通过红蟹传送进入海底。你现在能做的是用「海底珊瑚群」在水域里种出一片会生长的珊瑚礁，再把小丑鱼、魔鬼鱼、水母等海洋宠物放进去，搭出海底世界。'),
                     ('传送门玩法什么时候上线？', '官方已把它列为后续版本要开发的内容，具体时间还没有确定。本页会在玩法上线后更新为完整攻略。'),
                     ('海底珊瑚群怎么获得？', '在建造面板的「树木」分类里选择「海底珊瑚群」，造价 1288 G，水里和岸上都能种。种下后约 10 分钟长成 4×4 的礁盘。'),
                     ('哪些宠物算海洋宠物？', '小丑鱼、苏梅鱼、白鲳鱼、章鱼、河豚、魔鬼鱼和水母，都收在宠物栏的「海洋生物」分组里。红蟹比较特别，水面和陆地都能放。'),
@@ -603,9 +603,9 @@ ARTICLES = [
         'paths': {'zh': 'blog-coral-reef.html', 'en': 'en/blog-coral-reef.html', 'ja': 'ja/blog-coral-reef.html'},
         'copy': {
             'zh': {
-                'title': '珊瑚海底世界搭建攻略：珊瑚繁殖与各种鱼的放置 | SUPUZZ 田园',
-                'desc': '珊瑚海底世界怎么搭？从珊瑚种植、约 10 分钟长成 4×4 礁盘、四个生长阶段与最多 2 片繁殖，到小丑鱼、河豚、魔鬼鱼、水母的放置规则与环境分金币产出，一篇讲清 SUPUZZ 田园的海底建造顺序。',
-                'keywords': '珊瑚海底世界,珊瑚礁搭建,珊瑚繁殖,小丑鱼放置,魔鬼鱼,水母,农场游戏攻略,SUPUZZ 田园,免费网页游戏',
+                'title': '珊瑚海底世界搭建攻略：珊瑚种植与各种鱼的放置 | SUPUZZ 田园',
+                'desc': '珊瑚海底世界怎么搭？从珊瑚种植、约 10 分钟长成 4×4 礁盘、四个生长阶段，到小丑鱼、河豚、魔鬼鱼、水母的放置规则与环境分金币产出，一篇讲清 SUPUZZ 田园的海底建造顺序。',
+                'keywords': '珊瑚海底世界,珊瑚礁搭建,珊瑚种植,小丑鱼放置,魔鬼鱼,水母,农场游戏攻略,SUPUZZ 田园,免费网页游戏',
                 'section': '建造笔记',
                 'h1': '如何搭建珊瑚海底世界，还有各种鱼',
                 'eyebrow': 'SUPUZZ GARDEN · 博客 / 建造笔记',
@@ -618,14 +618,14 @@ ARTICLES = [
                 'tldrTitle': '要点速览',
                 'tldr': [
                     '珊瑚群水里和岸上都能种，约 10 分钟长成 4×4 的礁盘；想让鱼住进来，先留出一片水面。',
-                    '四个生长阶段是微光、涌动、繁茂、璀璨；每片母珊瑚最多繁殖 2 片，树木容量满了会暂停。',
+                    '四个生长阶段是微光、涌动、繁茂、璀璨；珊瑚只长自己这一片，不会自行繁殖，想要更多就再种一片。',
                     '海洋生物只能放在珊瑚礁附近水域，按活动高度分层，留出开阔水面比塞满每个角落更好看。',
                     '附近的树木、水面、装饰和菜田抬高环境分，每几秒结算一次金币收入。',
                 ],
                 'faqTitle': '常见问题',
                 'faq': [
                     ('珊瑚要多久才能长成礁？', '刚种下时只是一小丛，约 10 分钟长成 4×4 的珊瑚礁，中间会依次经过微光、涌动、繁茂、璀璨四个阶段。'),
-                    ('珊瑚为什么不再繁殖了？', '每片母珊瑚最多分出 2 片；另外地图上树木容量已满时，繁殖会暂时停下，先清出空间就好。'),
+                    ('珊瑚会自己长出新的一片吗？', '不会。珊瑚群只在原地长大，想要更多就在旁边自己再种；旧存档里此前长出来的珊瑚群会保留。'),
                     ('鱼放不进去怎么办？', '海洋生物只能放在珊瑚礁附近的水域，最常见的原因是附近还没有成熟的珊瑚礁；陆地宠物也不能放进珊瑚影响的浅海。'),
                     ('有哪些海洋生物可以放？', '小丑鱼、苏梅鱼、白鲳鱼、章鱼、河豚、魔鬼鱼和水母，都收在宠物栏的「海洋生物」分组里，按类别挑最快。'),
                     ('珊瑚除了好看还有什么用？', '附近的树木、水面、装饰和菜田越多，环境分越高，每几秒会结算一次金币收入；先在旁边补树和水面收益最明显。'),
@@ -635,12 +635,12 @@ ARTICLES = [
                         '海底珊瑚群水里和岸上都能种，但如果你想让鱼群也住进来，就要先把一片水面留出来。珊瑚群由鹿角珊瑚、海扇、管状海绵、脑珊瑚和海葵组成；每一群的配色和构成都不太一样，刚种下时只是一小丛，约 10 分钟长成 4×4 的珊瑚礁。',
                         '先种两三片，观察它们各自长成什么样子，再决定哪里补、哪里留空。比一上来就铺满更容易看出层次。',
                     ]),
-                    ('s2', '让珊瑚长成礁：四个阶段与两片繁殖', [
-                        '珊瑚会依次经过微光、涌动、繁茂、璀璨四个阶段。成熟后它会向附近繁殖，每片母珊瑚最多分出 2 片；地图上树木容量已满时，繁殖会暂时停下。',
-                        '别急着把整片海铺满，给新珊瑚留出能长开的距离。过一阵再回来看看，礁石会自己连成一片。',
+                    ('s2', '让珊瑚长成礁：四个生长阶段', [
+                        '珊瑚会依次经过微光、涌动、繁茂、璀璨四个阶段。它只在原地长大，不会向附近繁殖出新的珊瑚群，所以礁盘能铺多大，取决于你自己种了几片。',
+                        '想铺满一片海就自己多插几片，注意留出间距。间距留得好，成熟的礁盘之间才有层次，也不会挤成一团。',
                     ]),
                     ('s3', '环境越好，金币越多', [
-                        '珊瑚不是纯摆设。附近的树木、水面、装饰和菜田越多，环境分越高，每几秒就会结算一次金币收入。想提高产出，先补树和水面，再添装饰与菜田；右侧面板能看到环境分、生长进度和已繁殖数量。',
+                        '珊瑚不是纯摆设。附近的树木、水面、装饰和菜田越多，环境分越高，每几秒就会结算一次金币收入。想提高产出，先补树和水面，再添装饰与菜田；右侧面板能看到环境分、生长进度和累计产出。',
                         '同一片海域的珊瑚使用邻近色、底座是海水蓝，不需要刻意混搭，整体反而更像真实的礁盘。',
                     ]),
                     ('s4', '把鱼请进来：谁住珊瑚礁、谁在浅海', [
@@ -652,7 +652,7 @@ ARTICLES = [
                         '同种海洋生物会成群游动，所以留出一片开阔水域，比把鱼塞满每个角落更好看。',
                     ]),
                     ('s6', '几个容易踩的坑', [
-                        '鱼放不进去，通常是附近还没有成熟的珊瑚礁；珊瑚停止繁殖，可能是树木容量已满，或这片母珊瑚已经分出 2 片；金币产出偏低，就回头补环境分。',
+                        '鱼放不进去，通常是附近还没有成熟的珊瑚礁；珊瑚不会自己变多，想扩大礁盘就自己再种；金币产出偏低，就回头补环境分。',
                         '手机上如果掉帧，画面会自动逐级降低分辨率，流畅后再慢慢提回来。缩放太小会被自动抬高，不用担心视角卡在过近的位置。',
                     ]),
                 ],
@@ -663,7 +663,7 @@ ARTICLES = [
             },
             'en': {
                 'title': 'How to Build a Coral Reef & Place Fish: A Farming Game Guide | SUPUZZ Garden',
-                'desc': 'How to build an undersea coral world in SUPUZZ Garden: plant coral, grow a 4x4 reef in about 10 minutes, understand the four growth stages and the two-cluster spreading limit, then place clownfish, pufferfish, manta rays and jellyfish.',
+                'desc': 'How to build an undersea coral world in SUPUZZ Garden: plant coral, grow a 4x4 reef in about 10 minutes, understand the four growth stages, then place clownfish, pufferfish, manta rays and jellyfish.',
                 'keywords': 'coral reef guide,how to build a coral reef,undersea world,clownfish,manta ray,jellyfish,farming game,SUPUZZ Garden,free browser game',
                 'section': 'Build notes',
                 'h1': 'How to build an undersea coral world — and fill it with fish',
@@ -677,14 +677,14 @@ ARTICLES = [
                 'tldrTitle': 'Key takeaways',
                 'tldr': [
                     'Coral clusters can be planted in water or on land, and grow into a 4x4 reef in about 10 minutes. Leave open water first if you want fish to move in.',
-                    'Four growth stages — Glimmer, Surge, Lush, Radiant — and each mother cluster spreads to at most two new ones; spreading pauses when tree capacity is full.',
+                    'Four growth stages — Glimmer, Surge, Lush and Radiant. Coral only grows in place and never spreads on its own, so plant another cluster for a wider reef.',
                     'Marine creatures only go in water near a reef. Layer them by depth and keep some open water instead of filling every corner.',
                     'Nearby trees, water, decorations and crops raise the environment score, which pays out coins every few seconds.',
                 ],
                 'faqTitle': 'Frequently asked questions',
                 'faq': [
                     ('How long does coral take to grow into a reef?', 'It starts as a small clump and grows into a 4x4 reef in about 10 minutes, passing through four stages: Glimmer, Surge, Lush and Radiant.'),
-                    ('Why did my coral stop spreading?', 'Each mother cluster can produce at most two new ones. Spreading also pauses while the map is at its tree capacity, so clear some space first.'),
+                    ('Does coral spread on its own?', 'No. A cluster just grows in place; plant another one nearby if you want a wider reef. Clusters that grew from older saves stay where they are.'),
                     ('Why can’t I place a fish?', 'Marine creatures can only be placed in water near a coral reef — most often there is no mature reef nearby yet. Land pets cannot go into shallows affected by coral either.'),
                     ('Which marine creatures can I place?', 'Clownfish, sumei fish, pomfret, octopuses, pufferfish, manta rays and jellyfish. All of them live in the “Marine life” group of the pet panel.'),
                     ('Does coral do anything besides look nice?', 'The more trees, water, decorations and crops nearby, the higher the environment score, and coins are paid out every few seconds. Adding trees and water first gives the clearest boost.'),
@@ -694,12 +694,12 @@ ARTICLES = [
                         'Undersea coral clusters can be planted both in water and on land, but if you want fish to move in, leave a stretch of water free first. Each cluster is made of staghorn coral, sea fans, tube sponges, brain coral and anemones. Every one has a slightly different palette and mix; it starts as a small clump and grows into a 4×4 reef in about 10 minutes.',
                         'Plant two or three clusters first and see how each one turns out before deciding where to add more and where to leave open water. It makes the final layout much easier to read.',
                     ]),
-                    ('s2', 'From glimmer to radiant: growth and new coral', [
-                        'Coral moves through four stages: Glimmer, Surge, Lush and Radiant. Once mature, it spreads to nearby tiles, with each mother cluster producing up to two new ones. If the map has reached its tree capacity, spreading pauses for a while.',
-                        'There is no rush to cover the whole sea. Leave enough room between clusters for new coral to grow, then come back later — the reef will join up on its own.',
+                    ('s2', 'From glimmer to radiant: four growth stages', [
+                        'Coral moves through four stages: Glimmer, Surge, Lush and Radiant. It only grows in place — it never spreads into new clusters, so how wide your reef gets depends on how many you plant.',
+                        'If you want a wide reef, plant more clusters yourself and leave a gap between them. Spacing is what makes a grown reef read as layers instead of one crowded patch.',
                     ]),
                     ('s3', 'Better surroundings, more coins', [
-                        'Coral is more than decoration. Trees, water, decorations and crops nearby all raise the environment score, and coins are paid out every few seconds. To improve income, add trees and water first, then decorations and fields. The side panel shows the environment score, growth progress and how many clusters have spread.',
+                        'Coral is more than decoration. Trees, water, decorations and crops nearby all raise the environment score, and coins are paid out every few seconds. To improve income, add trees and water first, then decorations and fields. The side panel shows the environment score, growth progress and total earnings.',
                         'Coral in the same area uses neighbouring colours and a deep sea-blue base. You do not need to mix colours on purpose; the reef looks more natural when it stays in one family.',
                     ]),
                     ('s4', 'Move the fish in: reef dwellers and shallow-water roamers', [
@@ -711,7 +711,7 @@ ARTICLES = [
                         'Fish of the same species swim together, so a patch of open water looks better than crowding every corner with fish.',
                     ]),
                     ('s6', 'A few snags worth knowing', [
-                        'If a fish cannot be placed, there is probably no mature reef nearby. If coral stops spreading, the tree capacity may be full, or that mother cluster may already have produced two new ones. Low coin income usually means the environment score needs another boost.',
+                        'If a fish cannot be placed, there is probably no mature reef nearby. Coral does not multiply by itself, so plant another cluster if you want a wider reef. Low coin income usually means the environment score needs another boost.',
                         'On a phone, the view steps down in resolution when frames drop and climbs back when things settle. If the zoom becomes too small, the game lifts it automatically.',
                     ]),
                 ],
@@ -721,9 +721,9 @@ ARTICLES = [
                 'play': 'Play now', 'back': 'Back to the blog',
             },
             'ja': {
-                'title': 'サンゴ礁の海底世界のつくり方：サンゴの繁殖と魚の配置ガイド | SUPUZZ ガーデン',
-                'desc': 'SUPUZZ ガーデンでサンゴの海底世界をつくる方法。サンゴの植え方、約 10 分で育つ 4×4 の礁、四段階の成長と最大 2 群までの繁殖、クマノミやフグ、マンタ、クラゲの配置ルールと環境スコアを順に解説します。',
-                'keywords': 'サンゴ礁,海底世界,サンゴ 育て方,サンゴ 繁殖,クマノミ,マンタ,クラゲ,農場ゲーム,SUPUZZ ガーデン,ブラウザゲーム',
+                'title': 'サンゴ礁の海底世界のつくり方：サンゴの植え方と魚の配置ガイド | SUPUZZ ガーデン',
+                'desc': 'SUPUZZ ガーデンでサンゴの海底世界をつくる方法。サンゴの植え方、約 10 分で育つ 4×4 の礁、四段階の成長、クマノミやフグ、マンタ、クラゲの配置ルールと環境スコアを順に解説します。',
+                'keywords': 'サンゴ礁,海底世界,サンゴ 育て方,サンゴ 植え方,クマノミ,マンタ,クラゲ,農場ゲーム,SUPUZZ ガーデン,ブラウザゲーム',
                 'section': '建造ノート',
                 'h1': 'サンゴの海底世界をつくる：サンゴとさまざまな魚の配置',
                 'eyebrow': 'SUPUZZ GARDEN · ブログ / 建造ノート',
@@ -736,14 +736,14 @@ ARTICLES = [
                 'tldrTitle': 'この記事のポイント',
                 'tldr': [
                     'サンゴ群は水中にも岸にも植えられ、約 10 分で 4×4 の礁に育ちます。魚にも住んでもらうなら、先に水面を空けておきましょう。',
-                    '成長は「きらめき」「うねり」「繁茂」「燦然」の四段階。母サンゴ一枚につき最大 2 群まで増え、樹木容量がいっぱいだと繁殖は一時停止します。',
+                    '成長は「きらめき」「うねり」「繁茂」「燦然」の四段階。サンゴはその場で育つだけで、勝手に増えることはありません。増やしたいときは自分でもう一群植えましょう。',
                     '海洋生物はサンゴ礁の近くの水域にだけ置けます。高さで層に分け、隅々まで埋めるより開けた水面を残すときれいです。',
                     '近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。',
                 ],
                 'faqTitle': 'よくある質問',
                 'faq': [
                     ('サンゴが礁に育つまでどのくらい？', '植えたばかりは小さな塊で、約 10 分で 4×4 のサンゴ礁になります。「きらめき」「うねり」「繁茂」「燦然」の四段階を順にたどります。'),
-                    ('サンゴが増えなくなったのはなぜ？', '母サンゴ一枚につき最大 2 群までです。また地図の樹木容量がいっぱいになると繁殖が一時停止するので、まず空間を空けましょう。'),
+                    ('サンゴは勝手に増えますか？', 'いいえ。その場で育つだけで、新しい群れはできません。広げたいときは近くにもう一群植えてください。以前のセーブで増えていたサンゴはそのまま残ります。'),
                     ('魚が置けないときは？', '海洋生物はサンゴ礁の近くの水域にだけ置けます。多くは近くに成熟した礁がないためです。陸のペットはサンゴの影響がある浅海には入れません。'),
                     ('どんな海洋生物が置けますか？', 'クマノミ、スメイフィッシュ、白鯧、タコ、フグ、マンタ、クラゲです。いずれもペット欄の「海洋生物」グループに入っています。'),
                     ('サンゴは見た目以外に役に立ちますか？', '近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。まず木と水面を補うと効果がはっきりします。'),
@@ -753,12 +753,12 @@ ARTICLES = [
                         '海底のサンゴ群は水中にも岸にも植えられますが、魚にも住んでもらうなら、まず水面を少し空けておきましょう。サンゴ群は鹿角サンゴ、ウチワサンゴ、管状スポンジ、脳サンゴ、イソギンチャクで構成され、群れごとに色や組み合わせが違います。植えたばかりの小さな塊が、約 10 分で 4×4 のサンゴ礁に育ちます。',
                         '最初は二三群だけ植えて、それぞれどう育つか見てから、足す場所と空ける場所を決めると、層がつくりやすくなります。',
                     ]),
-                    ('s2', 'きらめきから燦然へ：育ちと繁殖', [
-                        'サンゴは「きらめき」「うねり」「繁茂」「燦然」の四段階をたどります。成熟すると周囲へ繁殖し、母サンゴ一枚につき最大 2 群まで増えます。地図の樹木容量がいっぱいになると、繁殖は一時停止します。',
-                        '海面を一気に埋めず、新しいサンゴが育つ間隔を残しておきましょう。しばらくして戻ると、礁が自然につながっています。',
+                    ('s2', 'きらめきから燦然へ：四段階の成長', [
+                        'サンゴは「きらめき」「うねり」「繁茂」「燦然」の四段階をたどります。育つのはその場だけで、周囲に新しいサンゴ群を殖やすことはありません。礁の広さは、自分で何群植えたかで決まります。',
+                        '広い礁にしたいときは、間隔を空けながら自分で追加で植えましょう。間隔があるほうが、育ったときに層として見えます。',
                     ]),
                     ('s3', '環境がよいほどコインが増える', [
-                        'サンゴは観賞用だけではありません。近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。収入を上げたいなら、まず木と水面を補い、その次に装飾と畑を足します。右側のパネルで環境スコア、成長度、繁殖数を確認できます。',
+                        'サンゴは観賞用だけではありません。近くの樹木、水面、装飾、畑が多いほど環境スコアが上がり、数秒ごとにコインが入ります。収入を上げたいなら、まず木と水面を補い、その次に装飾と畑を足します。右側のパネルで環境スコア、成長度、累計収入を確認できます。',
                         '同じ海域のサンゴは近い色合いと深い青色の土台でまとまっています。無理に色を混ぜなくても、礁らしい落ち着いた見た目になります。',
                     ]),
                     ('s4', '魚を迎える：礁に住む者、浅海を巡る者', [
@@ -770,7 +770,7 @@ ARTICLES = [
                         '同じ種類の海洋生物は群れで泳ぐので、隅々まで魚で埋めるより、開けた水域を残したほうが絵になります。',
                     ]),
                     ('s6', 'つまずきやすいポイント', [
-                        '魚が置けないときは、近くに成熟したサンゴ礁がないことが多いです。サンゴが増えないときは樹木容量がいっぱいか、母サンゴがすでに 2 群分けた可能性があります。コインが増えないときは環境スコアを見直しましょう。',
+                        '魚が置けないときは、近くに成熟したサンゴ礁がないことが多いです。サンゴは勝手に増えないので、礁を広げたいときは自分でもう一群植えましょう。コインが増えないときは環境スコアを見直しましょう。',
                         'スマホでフレームが落ちると解像度が段階的に下がり、安定すると徐々に戻ります。ズームが小さくなりすぎても、ゲーム側が自動で引き上げます。',
                     ]),
                 ],
