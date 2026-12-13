@@ -31,17 +31,14 @@ location /play/ {
 }
 
 # ------------------------------------------------------------------
-# 联合社区 · 共享世界：同一套《田野之间》构建，独立挂在 /shared/。
-# 共享 API 由 4190 端口的 community-field 服务提供，状态存本机 JSON。
+# 联合社区 · 共享世界已下线：旧入口 /shared/ 一律 301 回个人农场 /play/。
+# 带上原链接的 lang 参数，老书签也能落到对应语言。
 # ------------------------------------------------------------------
-location = /shared {
-    return 301 /shared/;
-}
-location /shared/ {
-    limit_except GET HEAD { deny all; }
-    root /var/www;
-    try_files $uri $uri/ /shared/index.html;
-    add_header Cache-Control "no-cache" always;
+location ~ ^/shared(?:/|$) {
+    if ($args ~ "(?:^|&)lang=([^&]+)") {
+        return 301 /play/?lang=$1;
+    }
+    return 301 /play/;
 }
 location /api/community/ {
     limit_except GET HEAD POST PUT OPTIONS { deny all; }
