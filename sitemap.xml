@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://game.supuzz.com/guide.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://game.supuzz.com/en/guide.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://game.supuzz.com/ja/guide.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://game.supuzz.com/changelog.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://game.supuzz.com/en/changelog.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://game.supuzz.com/ja/changelog.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
@@ -111,6 +111,45 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/blog-dinosaur-age.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/dinosaur-age-cover.jpg</image:loc>
+      <image:title>恐龙时代来了：8 种恐龙伙伴怎么养</image:title>
+      <image:caption>SUPUZZ 田园实机截图，南瓜田旁有霸王龙、三角龙、腕龙与绿恐龙在散步</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/en/blog-dinosaur-age.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/dinosaur-age-cover.jpg</image:loc>
+      <image:title>The Age of Dinosaurs: how to raise 8 prehistoric companions</image:title>
+      <image:caption>In-game screenshot of SUPUZZ Garden with dinosaurs strolling beside a pumpkin field</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/ja/blog-dinosaur-age.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/dinosaur-age-cover.jpg</image:loc>
+      <image:title>恐竜時代がやってきた：8 種の恐竜の育て方</image:title>
+      <image:caption>SUPUZZ ガーデンの実機画像。かぼちゃ畑のそばを恐竜が散歩している</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://game.supuzz.com/blog-coral-reef.html</loc>

@@ -1,6 +1,6 @@
 {
   "source": "SUPUZZ-Garden/little-field core.js + planning.js",
-  "extractedAt": "2026-12-13",
+  "extractedAt": "2026-12-15",
   "categories": [
     "crops",
     "fields",
@@ -680,6 +680,226 @@
       "descKey": "planning.dragonflyDescription"
     },
     {
+      "key": "trex",
+      "category": "pets",
+      "name": {
+        "zh": "霸王龙",
+        "en": "T. rex",
+        "ja": "ティラノサウルス"
+      },
+      "desc": {
+        "zh": "侏罗纪的霸主，迈着沉重步子巡视农场。",
+        "en": "The Jurassic tyrant, patrolling the farm with heavy steps.",
+        "ja": "重い足取りで農場を巡回する、ジュラ紀の王者。"
+      },
+      "cost": 280,
+      "tier": 0,
+      "w": 0.72,
+      "d": 0.72,
+      "nameKey": "planning.trex",
+      "descKey": "planning.trexDescription"
+    },
+    {
+      "key": "triceratops",
+      "category": "pets",
+      "name": {
+        "zh": "三角龙",
+        "en": "Triceratops",
+        "ja": "トリケラトプス"
+      },
+      "desc": {
+        "zh": "头戴三只角和宽大颈盾的植食恐龙。",
+        "en": "A plant-eater with three horns and a broad frill.",
+        "ja": "三本の角と幅広い襟首を持つ草食恐竜。"
+      },
+      "cost": 190,
+      "tier": 0,
+      "w": 0.7,
+      "d": 0.7,
+      "nameKey": "planning.triceratops",
+      "descKey": "planning.triceratopsDescription"
+    },
+    {
+      "key": "brachiosaurus",
+      "category": "pets",
+      "name": {
+        "zh": "腕龙",
+        "en": "Brachiosaurus",
+        "ja": "ブラキオサウルス"
+      },
+      "desc": {
+        "zh": "伸长脖子就能吃到树冠的巨型恐龙。",
+        "en": "A giant that reaches the treetops with its long neck.",
+        "ja": "長い首で木のてっぺんの葉を食べる巨大恐竜。"
+      },
+      "cost": 340,
+      "tier": 0,
+      "w": 0.85,
+      "d": 0.85,
+      "nameKey": "planning.brachiosaurus",
+      "descKey": "planning.brachiosaurusDescription"
+    },
+    {
+      "key": "stegosaurus",
+      "category": "pets",
+      "name": {
+        "zh": "剑龙",
+        "en": "Stegosaurus",
+        "ja": "ステゴサウルス"
+      },
+      "desc": {
+        "zh": "背着两排骨板，尾尖带四根长刺。",
+        "en": "Two rows of back plates and four spikes on its tail.",
+        "ja": "背中に二列の骨板、尻尾に四本の棘を持つ。"
+      },
+      "cost": 210,
+      "tier": 0,
+      "w": 0.7,
+      "d": 0.7,
+      "nameKey": "planning.stegosaurus",
+      "descKey": "planning.stegosaurusDescription"
+    },
+    {
+      "key": "velociraptor",
+      "category": "pets",
+      "name": {
+        "zh": "迅猛龙",
+        "en": "Velociraptor",
+        "ja": "ヴェロキラプトル"
+      },
+      "desc": {
+        "zh": "敏捷的小型猎手，后肢藏着镰刀爪。",
+        "en": "A nimble little hunter with sickle claws on its feet.",
+        "ja": "足に鎌のような爪を持つ、素早い小型の捕食者。"
+      },
+      "cost": 130,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.velociraptor",
+      "descKey": "planning.velociraptorDescription"
+    },
+    {
+      "key": "ankylosaurus",
+      "category": "pets",
+      "name": {
+        "zh": "甲龙",
+        "en": "Ankylosaurus",
+        "ja": "アンキロサウルス"
+      },
+      "desc": {
+        "zh": "身披骨甲，尾巴末端是沉重的骨锤。",
+        "en": "Armoured hide and a heavy bone club at the tail.",
+        "ja": "全身を骨の装甲で覆い、尻尾の先に骨の槌を持つ。"
+      },
+      "cost": 230,
+      "tier": 0,
+      "w": 0.68,
+      "d": 0.68,
+      "nameKey": "planning.ankylosaurus",
+      "descKey": "planning.ankylosaurusDescription"
+    },
+    {
+      "key": "parasaurolophus",
+      "category": "pets",
+      "name": {
+        "zh": "副栉龙",
+        "en": "Parasaurolophus",
+        "ja": "パラサウロロフス"
+      },
+      "desc": {
+        "zh": "头顶伸出一根向后弯的长管状头冠。",
+        "en": "A long, backward-curving tube crest on its head.",
+        "ja": "頭から後ろへ伸びる長い管状のトサカを持つ。"
+      },
+      "cost": 160,
+      "tier": 0,
+      "w": 0.6,
+      "d": 0.6,
+      "nameKey": "planning.parasaurolophus",
+      "descKey": "planning.parasaurolophusDescription"
+    },
+    {
+      "key": "pteranodon",
+      "category": "pets",
+      "name": {
+        "zh": "翼龙",
+        "en": "Pteranodon",
+        "ja": "プテラノドン"
+      },
+      "desc": {
+        "zh": "张开双翼在农场上空盘旋的史前飞行者。",
+        "en": "A prehistoric flyer circling above the farm.",
+        "ja": "農場の上空を舞う、太古の翼を持つ飛行生物。"
+      },
+      "cost": 170,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.pteranodon",
+      "descKey": "planning.pteranodonDescription"
+    },
+    {
+      "key": "windmill",
+      "category": "buildings",
+      "name": {
+        "zh": "风车",
+        "en": "Windmill",
+        "ja": "風車"
+      },
+      "desc": {
+        "zh": "农场边上的风车，纯装饰，不产生收益。",
+        "en": "A decorative windmill for the edge of the farm.",
+        "ja": "農場の端に置く飾りの風車です。"
+      },
+      "cost": 0,
+      "tier": 0,
+      "w": 2.2,
+      "d": 2.2,
+      "nameKey": "planning.022",
+      "descKey": "building.windmillDescription"
+    },
+    {
+      "key": "market",
+      "category": "buildings",
+      "name": {
+        "zh": "菜摊",
+        "en": "Market stall",
+        "ja": "青空市場"
+      },
+      "desc": {
+        "zh": "农场里的菜摊，摆着当季蔬果，纯装饰。",
+        "en": "A little produce stall with seasonal vegetables; decoration only.",
+        "ja": "季節の野菜を並べた屋台です。飾りだけです。"
+      },
+      "cost": 0,
+      "tier": 0,
+      "w": 2.6,
+      "d": 1.7,
+      "nameKey": "planning.023",
+      "descKey": "building.marketDescription"
+    },
+    {
+      "key": "homeWell",
+      "category": "buildings",
+      "name": {
+        "zh": "水井",
+        "en": "Well",
+        "ja": "井戸"
+      },
+      "desc": {
+        "zh": "农场里的水井，能取水，也能拆掉换位置。",
+        "en": "The farm well; you can move or remove it.",
+        "ja": "農場の井戸です。移動も取り除きもできます。"
+      },
+      "cost": 0,
+      "tier": 0,
+      "w": 2.2,
+      "d": 2.2,
+      "nameKey": "planning.024",
+      "descKey": "building.homeWellDescription"
+    },
+    {
       "key": "flowerbed",
       "category": "decor",
       "name": {
@@ -718,6 +938,26 @@
       "d": 0.2,
       "nameKey": "planning.037",
       "descKey": "planning.036"
+    },
+    {
+      "key": "fenceLine",
+      "category": "decor",
+      "name": {
+        "zh": "可弯栅篱",
+        "en": "Flexible Fence",
+        "ja": "曲がる柵"
+      },
+      "desc": {
+        "zh": "按住拖动连续铺设，相邻的栅篱自动接上；把下一格铺到拐过去的位置，转角就长成 L 形拐角，拐角只占一格，拆掉这一格就拆掉了这个弯。",
+        "en": "Drag to lay a continuous run; neighbouring sections join automatically. To turn a corner, lay the next section on the square you want to turn into - the bend forms an L in a single square, and removing that square removes the bend.",
+        "ja": "ドラッグして連続に敷きます。隣り合う柵は自動でつながります。曲げたい時は次を曲がりたいマスに敷くと、曲がりが 1 マスで L 字になります。そのマスを壊せば曲がりも消えます。"
+      },
+      "cost": 8,
+      "tier": 0,
+      "w": 0.5,
+      "d": 0.5,
+      "nameKey": "planning.fenceLine",
+      "descKey": "planning.fenceLineDescription"
     },
     {
       "key": "bench",

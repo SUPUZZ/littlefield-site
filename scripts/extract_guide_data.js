@@ -30,7 +30,11 @@ function pick(keyGroup) {
 }
 
 const items = [];
+const seen = new Set();
 function add(key, category, names, descs, cost, extra = {}) {
+  // 1.97 起风车/菜摊/水井同时出现在 EXTRAS 和 BUILDINGS，按 key 去重只保留一项。
+  if (seen.has(key)) return;
+  seen.add(key);
   items.push({ key, category, name: names, desc: descs, cost, ...extra });
 }
 

@@ -5,9 +5,42 @@
   <id>https://game.supuzz.com/blog-feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://game.supuzz.com/blog-feed.xml"/>
   <link rel="alternate" type="text/html" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
   <author><name>SUPUZZ</name><uri>https://game.supuzz.com/</uri></author>
   <rights>© 2026 SUPUZZ</rights>
+  <entry xml:lang="zh-CN">
+    <title>恐龙时代来了：8 种恐龙伙伴怎么养</title>
+    <id>https://game.supuzz.com/blog-dinosaur-age.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-dinosaur-age.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-age.html" hreflang="ja"/>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="text">恐龙时代登陆 SUPUZZ 田园：霸王龙、三角龙、腕龙、剑龙、迅猛龙、甲龙、副栉龙、翼龙共 8 种史前伙伴。本文实机拆解每种恐龙的体型、走路速度与觅食动作，讲清放置位置、自由游走与翼龙跨地图飞行。现在恐龙是装饰宠物，经济模型后续加入。免费网页农场游戏。</summary>
+    <category term="玩法介绍"/>
+  </entry>
+  <entry xml:lang="en">
+    <title>The Age of Dinosaurs: how to raise 8 prehistoric companions</title>
+    <id>https://game.supuzz.com/en/blog-dinosaur-age.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-dinosaur-age.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-age.html" hreflang="ja"/>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="text">The Age of Dinosaurs is live in SUPUZZ Garden: T. rex, Triceratops, Brachiosaurus, Stegosaurus, Velociraptor, Ankylosaurus, Parasaurolophus and Pteranodon. This guide covers each dinosaur’s size, walking speed and grazing behaviour, where to place them, free roaming and how pteranodons fly beyond the map. Dinosaurs are decorative pets for now; an economy model is planned. Free browser farming game.</summary>
+    <category term="Gameplay"/>
+  </entry>
+  <entry xml:lang="ja">
+    <title>恐竜時代がやってきた：8 種の恐竜の育て方</title>
+    <id>https://game.supuzz.com/ja/blog-dinosaur-age.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-age.html" hreflang="ja"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-dinosaur-age.html" hreflang="en"/>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="text">SUPUZZ ガーデンに「恐竜時代」が登場。ティラノサウルス、トリケラトプス、ブラキオサウルス、ステゴサウルス、ヴェロキラプトル、アンキロサウルス、パラサウロロフス、プテラノドンの 8 種を実機画像で紹介。体型や歩く速さ、採食、配置場所、自由な散歩、翼竜のマップ外飛行まで解説。現在は装飾ペットで、経済モデルは今後追加予定。無料ブラウザ農場ゲーム。</summary>
+    <category term="遊び方"/>
+  </entry>
   <entry xml:lang="zh-CN">
     <title>红蟹的秘密：「我有一个秘密」，海底世界要从哪里进？</title>
     <id>https://game.supuzz.com/blog-crab-secret.html</id>

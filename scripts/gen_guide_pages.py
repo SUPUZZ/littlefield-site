@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / 'scripts/guide_data.json').read_text(encoding='utf-8'))
 ITEMS = DATA['items']
-VERSION = '2026.12.10'
+VERSION = '2026.12.15'
 
 CROPS = {'carrot', 'wheat', 'cabbage', 'pumpkin'}
 # 保留原有精写作物说明（游戏里作物无描述词条）
@@ -41,7 +41,7 @@ CROP_NOTES = {
 T = {
     'zh': {
         'lang': 'zh-CN', 'dir': '', 'title': 'SUPUZZ 田园图鉴 · 蔬菜 / 农田 / 建筑 / 树木 / 宠物 / 装饰',
-        'desc': 'SUPUZZ 田园完整内容图鉴：4 种蔬菜、3 种菜田、13 种建筑、10 种树木、18 种宠物、8 种装饰与铁轨小火车，含造价、占地、解锁条件与实际收益。图片取自游戏 3D 模型。',
+        'desc': 'SUPUZZ 田园完整内容图鉴：4 种蔬菜、3 种菜田、16 种建筑、10 种树木、26 种宠物、9 种装饰与铁轨小火车，含造价、占地、解锁条件与实际收益。图片取自游戏 3D 模型。',
         'ogtitle': 'SUPUZZ 田园图鉴 · SUPUZZ GARDEN',
         'ogdesc': '作物、农田、建筑、树木、宠物、装饰一次查全：造价、解锁等级、效果与实际收益都在这里。',
         'h1': '田园图鉴',
@@ -71,7 +71,7 @@ T = {
     },
     'en': {
         'lang': 'en', 'dir': 'en/', 'title': 'SUPUZZ Garden Field Guide · Crops / Fields / Buildings / Trees / Pets',
-        'desc': 'Complete SUPUZZ Garden field guide: 4 crops, 3 field plots, 13 buildings, 10 trees, 18 pets, 8 decorations and the rail train — with costs, footprints, unlocks and returns. Images rendered from the game 3D models.',
+        'desc': 'Complete SUPUZZ Garden field guide: 4 crops, 3 field plots, 16 buildings, 10 trees, 26 pets, 9 decorations and the rail train — with costs, footprints, unlocks and returns. Images rendered from the game 3D models.',
         'ogtitle': 'SUPUZZ Garden Field Guide · SUPUZZ GARDEN',
         'ogdesc': 'Crops, fields, buildings, trees, pets and decorations in one place — costs, unlock levels, effects and returns.',
         'h1': 'Field Guide',
@@ -101,7 +101,7 @@ T = {
     },
     'ja': {
         'lang': 'ja', 'dir': 'ja/', 'title': 'SUPUZZ ガーデン図鑑 · 作物 / 菜園 / 建物 / 樹木 / ペット',
-        'desc': 'SUPUZZ ガーデンの完全図鑑：作物4種、菜園3種、建物13種、樹木10種、ペット18種、装飾8種と鉄道を掲載。費用、占位、解放条件、収益つき。画像はゲームの3Dモデルから生成。',
+        'desc': 'SUPUZZ ガーデンの完全図鑑：作物4種、菜園3種、建物16種、樹木10種、ペット26種、装飾9種と鉄道を掲載。費用、占位、解放条件、収益つき。画像はゲームの3Dモデルから生成。',
         'ogtitle': 'SUPUZZ ガーデン図鑑 · SUPUZZ GARDEN',
         'ogdesc': '作物、菜園、建物、樹木、ペット、装飾を一か所で：費用、解放レベル、効果、収益を確認。',
         'h1': 'フィールド図鑑',
@@ -219,24 +219,24 @@ def gsec_head(cat, L):
     desc = {
         'zh': {'crops': '4 种蔬菜，种子价、售价、生长时间与净收益一览。',
                'fields': '3 种可自由布置的菜田，按占地和形状挑选。',
-               'buildings': '13 种建筑按农场等级逐步解锁，从住宿、储水一路到全自动收割与销售。',
+               'buildings': '16 种建筑按农场等级逐步解锁，从住宿、储水一路到全自动收割与销售。',
                'trees': '10 种树木，把农庄点成四季不同的风景。',
-               'pets': '18 种宠物会自己在农场活动，海洋宠物只能放在水域。',
-               'decor': '8 种庭院装饰，给田埂和院子添点细节。',
+               'pets': '26 种宠物会自己在农场活动，海洋宠物只能放在水域。',
+               'decor': '9 种庭院装饰，给田埂和院子添点细节。',
                'rails': '铺轨道、接闭环，小火车就会自己出发。'},
         'en': {'crops': 'Four crops with seed cost, sell price, growth time and net profit at a glance.',
                'fields': 'Three placeable field plots — pick by footprint and shape.',
-               'buildings': 'Thirteen buildings unlock by farm level, from beds and water to full automation.',
+               'buildings': 'Sixteen buildings unlock by farm level, from beds and water to full automation.',
                'trees': 'Ten trees to dress your farm in every season.',
-               'pets': 'Eighteen pets roam the farm; marine pets live only in water.',
-               'decor': 'Eight garden decorations to add detail to fields and yards.',
+               'pets': 'Twenty-six pets roam the farm; marine pets live only in water.',
+               'decor': 'Nine garden decorations to add detail to fields and yards.',
                'rails': 'Lay rails into a closed loop and the little train departs on its own.'},
         'ja': {'crops': '作物4種。種の値段、売値、生育時間、純利益を一覧で。',
                'fields': '自由に配置できる菜園3種。占位と形で選べます。',
-               'buildings': '建物13種は農場レベルで解放。住まいと水から完全自動化まで。',
+               'buildings': '建物16種は農場レベルで解放。住まいと水から完全自動化まで。',
                'trees': '樹木10種で、農場を四季の景色に。',
-               'pets': 'ペット18種が農場を自由に歩き回ります。海洋ペットは水域のみ。',
-               'decor': '庭の装飾8種で、畑や庭にディテールを。',
+               'pets': 'ペット26種が農場を自由に歩き回ります。海洋ペットは水域のみ。',
+               'decor': '庭の装飾9種で、畑や庭にディテールを。',
                'rails': '線路を閉じた輪にすると、列車が自動で出発します。'},
     }
     d = desc[L['tag']][cat]
