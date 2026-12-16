@@ -21,7 +21,7 @@
 
 - 正式名：英文 **SUPUZZ Garden**，中文 **SUPUZZ 田园**；副标题 **Create Your Little World / 创造你的小小世界**。
 - 历史名 **Little Field / 田野之间** 只用于兼容：首页 `<title>` 括号、meta description 的 “Formerly known as”、JSON-LD `alternateName`、首页更名说明与旧文标题后缀。不要在其他可见文案里混用。
-- 内部标识不要跟着改名：`littlefield_*` 的 localStorage / 缓存键、`window.LittleField`、埋点里的 `brandName: 'littlefield'`、仓库与目录路径都保持原样。
+- 内部标识不要跟着改名：`littlefield_*` 的 localStorage / 缓存键、`window.LittleField`、仓库与目录路径保持原样；埋点里的 `brandName` 必须使用 `supuzz-garden`（2026-12-16 起，后台 Brand.name / displayName 同步为 `supuzz-garden`）。
 
 ## 页面与语言
 

@@ -9,6 +9,8 @@
   const endpoint = apiOrigin + '/api';
   const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
   const validUuid = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value || '');
+  // 游戏开始后由 play-tracker.js 写入 window.FarmPlaySessionId；落地页等非游戏页面没有。
+  const gameSession = () => validUuid(window.FarmPlaySessionId) ? window.FarmPlaySessionId : null;
   let visitorId;
   try {
     visitorId = localStorage.getItem('littlefield_visitor');
@@ -30,20 +32,45 @@
     try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([text], { type: 'application/json' }))) return; } catch {}
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text, keepalive: true }).catch(() => {});
   };
-  const track = event => send(endpoint + '/game/events', { id: uuid(), visitorId, event, pagePath: location.pathname.slice(0, 160), ...attribution });
+  const track = event => {
+    const sessionId = gameSession();
+    send(endpoint + '/game/events', {
+      id: uuid(), visitorId, event, pagePath: location.pathname.slice(0, 160),
+      ...(sessionId ? { sessionId } : {}),
+      ...attribution
+    });
+  };
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-game-event]');
     if (link && link.getAttribute('aria-disabled') !== 'true' && ['apk_download', 'web_launch'].includes(link.dataset.gameEvent)) track(link.dataset.gameEvent);
   });
-  let pageViewId, visibleSince = document.hidden ? null : performance.now(), activeMs = 0;
+  let pageViewId, sessionSent = false, visibleSince = document.hidden ? null : performance.now(), activeMs = 0;
+  const pageViewSession = gameSession();
+  const reportSession = () => {
+    const sessionId = gameSession();
+    if (!pageViewId || !sessionId || sessionSent) return;
+    sessionSent = true;
+    send(endpoint + '/pageview/' + encodeURIComponent(pageViewId) + '/session', { sessionId });
+  };
+  window.addEventListener('littlefield:playsession', reportSession);
   const flush = () => {
     if (visibleSince !== null) { activeMs += performance.now() - visibleSince; visibleSince = document.hidden ? null : performance.now(); }
     const duration = Math.min(86400, Math.floor(activeMs / 1000));
     if (pageViewId && duration > 0) send(endpoint + '/pageview/' + encodeURIComponent(pageViewId) + '/duration', { duration });
   };
   fetch(endpoint + '/pageview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-    body: JSON.stringify({ brandName: 'littlefield', domain: location.hostname, pageUrl: location.origin + location.pathname + location.search, referrer: document.referrer, userAgent: navigator.userAgent, visitorId })
-  }).then(response => response.ok ? response.json() : null).then(data => { pageViewId = data?.id; flush(); }).catch(() => {});
+    body: JSON.stringify({
+      brandName: 'supuzz-garden', domain: location.hostname,
+      pageUrl: location.origin + location.pathname + location.search,
+      referrer: document.referrer, userAgent: navigator.userAgent, visitorId,
+      ...(pageViewSession ? { sessionId: pageViewSession } : {})
+    })
+  }).then(response => response.ok ? response.json() : null).then(data => {
+    pageViewId = data?.id;
+    if (pageViewId && pageViewSession) sessionSent = true;
+    reportSession();
+    flush();
+  }).catch(() => {});
   document.addEventListener('visibilitychange', () => { flush(); if (!document.hidden && visibleSince === null) visibleSince = performance.now(); });
   window.addEventListener('pagehide', () => { flush(); visibleSince = null; });
   window.addEventListener('pageshow', () => { if (!document.hidden && visibleSince === null) visibleSince = performance.now(); });
