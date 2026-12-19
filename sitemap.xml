@@ -1,123 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://game.supuzz.com/</loc>
+    <loc>https://game.supuzz.com/zh-CN/</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/"/>
   </url>
   <url>
-    <loc>https://game.supuzz.com/en/</loc>
+    <loc>https://game.supuzz.com/</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/ja/</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/zh-CN/guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/guide.html"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/guide.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/guide.html"/>
-  </url>
-  <url>
-    <loc>https://game.supuzz.com/en/guide.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/guide.html"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/ja/guide.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/guide.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/guide.html"/>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/zh-CN/changelog.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/changelog.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html"/>
-  </url>
-  <url>
-    <loc>https://game.supuzz.com/en/changelog.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/ja/changelog.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/changelog.html"/>
   </url>
   <url>
-    <loc>https://game.supuzz.com/farming-game.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/farming-game.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://game.supuzz.com/farm-ipo.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/farm-ipo.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://game.supuzz.com/why-stock-trades-lose.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/why-stock-trades-lose.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://game.supuzz.com/money-basics-for-kids.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/money-basics-for-kids.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://game.supuzz.com/blog.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/blog.html</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog.html"/>
   </url>
   <url>
-    <loc>https://game.supuzz.com/en/blog.html</loc>
+    <loc>https://game.supuzz.com/blog.html</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog.html"/>
   </url>
   <url>
     <loc>https://game.supuzz.com/ja/blog.html</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog.html"/>
   </url>
   <url>
-    <loc>https://game.supuzz.com/blog-dinosaur-age.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/blog-dinosaur-age.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-age.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/dinosaur-age-cover.jpg</image:loc>
@@ -126,11 +126,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://game.supuzz.com/en/blog-dinosaur-age.html</loc>
+    <loc>https://game.supuzz.com/blog-dinosaur-age.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-age.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/dinosaur-age-cover.jpg</image:loc>
@@ -142,8 +142,8 @@
     <loc>https://game.supuzz.com/ja/blog-dinosaur-age.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-age.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-dinosaur-age.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-age.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/dinosaur-age-cover.jpg</image:loc>
@@ -152,10 +152,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://game.supuzz.com/blog-coral-reef.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/blog-coral-reef.html</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-coral-reef.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-coral-reef.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-coral-reef.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-coral-reef.html"/>
     <image:image>
@@ -165,10 +165,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://game.supuzz.com/en/blog-coral-reef.html</loc>
+    <loc>https://game.supuzz.com/blog-coral-reef.html</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-coral-reef.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-coral-reef.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-coral-reef.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-coral-reef.html"/>
     <image:image>
@@ -180,8 +180,8 @@
   <url>
     <loc>https://game.supuzz.com/ja/blog-coral-reef.html</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-coral-reef.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-coral-reef.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-coral-reef.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-coral-reef.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-coral-reef.html"/>
     <image:image>
@@ -192,11 +192,11 @@
   </url>
 
   <url>
-    <loc>https://game.supuzz.com/blog-farming-start.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/blog-farming-start.html</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-farming-start.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-farming-start.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-farming-start.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-farming-start.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-farming-start.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-farming-start.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/farming-start-cover.jpg</image:loc>
@@ -205,11 +205,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://game.supuzz.com/en/blog-farming-start.html</loc>
+    <loc>https://game.supuzz.com/blog-farming-start.html</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-farming-start.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-farming-start.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-farming-start.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-farming-start.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-farming-start.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-farming-start.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/farming-start-cover.jpg</image:loc>
@@ -221,8 +221,8 @@
     <loc>https://game.supuzz.com/ja/blog-farming-start.html</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-farming-start.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-farming-start.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-farming-start.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-farming-start.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-farming-start.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-farming-start.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/farming-start-cover.jpg</image:loc>
@@ -231,11 +231,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://game.supuzz.com/blog-fishing.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/blog-fishing.html</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-fishing.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-fishing.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-fishing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-fishing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-fishing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-fishing.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/fishing-cover.jpg</image:loc>
@@ -244,11 +244,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://game.supuzz.com/en/blog-fishing.html</loc>
+    <loc>https://game.supuzz.com/blog-fishing.html</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-fishing.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-fishing.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-fishing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-fishing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-fishing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-fishing.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/fishing-cover.jpg</image:loc>
@@ -260,8 +260,8 @@
     <loc>https://game.supuzz.com/ja/blog-fishing.html</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-fishing.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-fishing.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-fishing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-fishing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-fishing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-fishing.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/fishing-cover.jpg</image:loc>
@@ -271,11 +271,11 @@
   </url>
 
   <url>
-    <loc>https://game.supuzz.com/blog-crab-secret.html</loc>
+    <loc>https://game.supuzz.com/zh-CN/blog-crab-secret.html</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-crab-secret.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-crab-secret.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-crab-secret.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-crab-secret.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/crab-secret-cover.jpg</image:loc>
@@ -284,11 +284,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://game.supuzz.com/en/blog-crab-secret.html</loc>
+    <loc>https://game.supuzz.com/blog-crab-secret.html</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-crab-secret.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-crab-secret.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-crab-secret.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-crab-secret.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/crab-secret-cover.jpg</image:loc>
@@ -300,8 +300,8 @@
     <loc>https://game.supuzz.com/ja/blog-crab-secret.html</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-crab-secret.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/blog-crab-secret.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/en/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-crab-secret.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-crab-secret.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-crab-secret.html"/>
     <image:image>
       <image:loc>https://game.supuzz.com/assets/crab-secret-cover.jpg</image:loc>

@@ -14,7 +14,7 @@ cp ./*.html "$DIST"/
 cp robots.txt sitemap.xml blog-feed.xml BingSiteAuth.xml favicon.ico manifest.json \
    site.css comic.css stories.css \
    site.js site-chrome.js guide.js analytics.js "$DIST"/
-cp -R assets en ja "$DIST"/
+cp -R assets en ja zh-CN "$DIST"/
 
 # macOS 的 ._* 资源叉不要混进去
 find "$DIST" -name '._*' -o -name '.DS_Store' | while read -r f; do rm -f "$f"; done

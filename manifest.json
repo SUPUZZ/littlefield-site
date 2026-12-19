@@ -1,8 +1,8 @@
 {
-  "name": "SUPUZZ 田园 (SUPUZZ Garden)",
-  "short_name": "SUPUZZ 田园",
-  "description": "创造你的小小世界 · 种田、建设与经营的温馨创造游戏",
-  "lang": "zh-CN",
+  "name": "SUPUZZ Garden",
+  "short_name": "SUPUZZ Garden",
+  "description": "Create Your Little World — a cozy creative world to build, explore, grow and play",
+  "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

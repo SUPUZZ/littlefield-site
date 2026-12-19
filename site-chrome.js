@@ -10,12 +10,12 @@
 (() => {
   'use strict';
 
-  const PREFIX = { 'zh-CN': '', 'en': '/en', 'ja': '/ja' };
+  const PREFIX = { 'zh-CN': '/zh-CN', 'en': '', 'ja': '/ja' };
 
   const COPY = {
     'zh-CN': {
       code: 'zh-CN', current: '中文', switchLabel: '切换语言',
-      prefix: '', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN', logoAlt: 'SUPUZZ 田园网站图标',
+      prefix: '/zh-CN', brand: 'SUPUZZ 田园', brandSub: 'SUPUZZ GARDEN', logoAlt: 'SUPUZZ 田园网站图标',
       navLabel: '主导航', footerNavLabel: '页脚导航',
       home: '首页', guide: '田园图鉴', changelog: '游戏更新日志', blog: '博客', privacy: '隐私说明',
       play: '开始种田', playShort: '开始', menuLabel: '打开菜单',
@@ -28,7 +28,7 @@
     },
     en: {
       code: 'en', current: 'EN', switchLabel: 'Switch language',
-      prefix: '/en', brand: 'SUPUZZ Garden', brandSub: 'CREATE YOUR LITTLE WORLD', logoAlt: 'SUPUZZ Garden site icon',
+      prefix: '', brand: 'SUPUZZ Garden', brandSub: 'CREATE YOUR LITTLE WORLD', logoAlt: 'SUPUZZ Garden site icon',
       navLabel: 'Main navigation', footerNavLabel: 'Footer navigation',
       home: 'Home', guide: 'Field guide', changelog: 'Game changelog', blog: 'Blog', privacy: 'Privacy',
       play: 'Play now', playShort: 'Play', menuLabel: 'Open menu',

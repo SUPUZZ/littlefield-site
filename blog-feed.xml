@@ -4,15 +4,15 @@
   <subtitle>建造笔记与玩法文章：珊瑚海底世界、农场经营、渔场捕鱼的思路与细节。</subtitle>
   <id>https://game.supuzz.com/blog-feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://game.supuzz.com/blog-feed.xml"/>
-  <link rel="alternate" type="text/html" hreflang="zh-CN" href="https://game.supuzz.com/blog.html"/>
+  <link rel="alternate" type="text/html" hreflang="en" href="https://game.supuzz.com/blog.html"/>
   <updated>2026-12-15T00:00:00Z</updated>
   <author><name>SUPUZZ</name><uri>https://game.supuzz.com/</uri></author>
   <rights>© 2026 SUPUZZ</rights>
   <entry xml:lang="zh-CN">
     <title>恐龙时代来了：8 种恐龙伙伴怎么养</title>
-    <id>https://game.supuzz.com/blog-dinosaur-age.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-dinosaur-age.html" hreflang="en"/>
+    <id>https://game.supuzz.com/zh-CN/blog-dinosaur-age.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-dinosaur-age.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="en"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-age.html" hreflang="ja"/>
     <published>2026-12-15T00:00:00Z</published>
     <updated>2026-12-15T00:00:00Z</updated>
@@ -21,9 +21,9 @@
   </entry>
   <entry xml:lang="en">
     <title>The Age of Dinosaurs: how to raise 8 prehistoric companions</title>
-    <id>https://game.supuzz.com/en/blog-dinosaur-age.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-dinosaur-age.html" hreflang="en"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="zh-CN"/>
+    <id>https://game.supuzz.com/blog-dinosaur-age.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-dinosaur-age.html" hreflang="zh-CN"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-age.html" hreflang="ja"/>
     <published>2026-12-15T00:00:00Z</published>
     <updated>2026-12-15T00:00:00Z</updated>
@@ -34,8 +34,8 @@
     <title>恐竜時代がやってきた：8 種の恐竜の育て方</title>
     <id>https://game.supuzz.com/ja/blog-dinosaur-age.html</id>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-age.html" hreflang="ja"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-dinosaur-age.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-dinosaur-age.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-age.html" hreflang="en"/>
     <published>2026-12-15T00:00:00Z</published>
     <updated>2026-12-15T00:00:00Z</updated>
     <summary type="text">SUPUZZ ガーデンに「恐竜時代」が登場。ティラノサウルス、トリケラトプス、ブラキオサウルス、ステゴサウルス、ヴェロキラプトル、アンキロサウルス、パラサウロロフス、プテラノドンの 8 種を実機画像で紹介。体型や歩く速さ、採食、配置場所、自由な散歩、翼竜のマップ外飛行まで解説。現在は装飾ペットで、経済モデルは今後追加予定。無料ブラウザ農場ゲーム。</summary>
@@ -43,9 +43,9 @@
   </entry>
   <entry xml:lang="zh-CN">
     <title>红蟹的秘密：「我有一个秘密」，海底世界要从哪里进？</title>
-    <id>https://game.supuzz.com/blog-crab-secret.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-crab-secret.html" hreflang="en"/>
+    <id>https://game.supuzz.com/zh-CN/blog-crab-secret.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-crab-secret.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="en"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-crab-secret.html" hreflang="ja"/>
     <published>2026-12-12T00:00:00Z</published>
     <updated>2026-12-12T00:00:00Z</updated>
@@ -54,9 +54,9 @@
   </entry>
   <entry xml:lang="en">
     <title>The red crab’s secret: where does the undersea world begin?</title>
-    <id>https://game.supuzz.com/en/blog-crab-secret.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-crab-secret.html" hreflang="en"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="zh-CN"/>
+    <id>https://game.supuzz.com/blog-crab-secret.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-crab-secret.html" hreflang="zh-CN"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-crab-secret.html" hreflang="ja"/>
     <published>2026-12-12T00:00:00Z</published>
     <updated>2026-12-12T00:00:00Z</updated>
@@ -67,8 +67,8 @@
     <title>赤いカニの秘密：海底世界はどこから始まる？</title>
     <id>https://game.supuzz.com/ja/blog-crab-secret.html</id>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-crab-secret.html" hreflang="ja"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-crab-secret.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-crab-secret.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-crab-secret.html" hreflang="en"/>
     <published>2026-12-12T00:00:00Z</published>
     <updated>2026-12-12T00:00:00Z</updated>
     <summary type="text">赤いカニが「私には秘密があるんだ！」と言うのはなぜ？ポータルや海底世界とどう関係するのか。SUPUZZ ガーデンの赤いカニの隠しネタを、すでに実装されたサンゴ礁と海洋ペットから、今後実装予定の「赤いカニ＋ポータル」まで整理して解説します。</summary>
@@ -76,9 +76,9 @@
   </entry>
   <entry xml:lang="zh-CN">
     <title>种田游戏新手怎么开局：从两块菜田到稳定农场</title>
-    <id>https://game.supuzz.com/blog-farming-start.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-farming-start.html" hreflang="en"/>
+    <id>https://game.supuzz.com/zh-CN/blog-farming-start.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-farming-start.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="en"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-farming-start.html" hreflang="ja"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
@@ -87,9 +87,9 @@
   </entry>
   <entry xml:lang="en">
     <title>How to start a farming game: from two plots to a steady farm</title>
-    <id>https://game.supuzz.com/en/blog-farming-start.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-farming-start.html" hreflang="en"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="zh-CN"/>
+    <id>https://game.supuzz.com/blog-farming-start.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-farming-start.html" hreflang="zh-CN"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-farming-start.html" hreflang="ja"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
@@ -100,8 +100,8 @@
     <title>農場ゲームのはじめ方：二枚の畑から安定した農場へ</title>
     <id>https://game.supuzz.com/ja/blog-farming-start.html</id>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-farming-start.html" hreflang="ja"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-farming-start.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-farming-start.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-farming-start.html" hreflang="en"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
     <summary type="text">農場ゲームのはじめ方を解説。300 G の補助金受け取り、最初の畑、仲間採用、納屋と井戸、五段階の発展まで、SUPUZZ ガーデンの開業順番と作物の収益を一記事で。無料ブラウザゲーム、読みながら遊べます。</summary>
@@ -109,9 +109,9 @@
   </entry>
   <entry xml:lang="zh-CN">
     <title>农场里的捕鱼玩法：渔船码头、鱼肉市场与鱼群恢复</title>
-    <id>https://game.supuzz.com/blog-fishing.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-fishing.html" hreflang="en"/>
+    <id>https://game.supuzz.com/zh-CN/blog-fishing.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-fishing.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="en"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-fishing.html" hreflang="ja"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
@@ -120,9 +120,9 @@
   </entry>
   <entry xml:lang="en">
     <title>Fishing in a farm game: boat dock, fish market and stock recovery</title>
-    <id>https://game.supuzz.com/en/blog-fishing.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-fishing.html" hreflang="en"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="zh-CN"/>
+    <id>https://game.supuzz.com/blog-fishing.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-fishing.html" hreflang="zh-CN"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-fishing.html" hreflang="ja"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
@@ -133,8 +133,8 @@
     <title>農場ゲームの魚釣り：船小屋、魚市場、魚群の回復</title>
     <id>https://game.supuzz.com/ja/blog-fishing.html</id>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-fishing.html" hreflang="ja"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-fishing.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-fishing.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-fishing.html" hreflang="en"/>
     <published>2026-12-11T00:00:00Z</published>
     <updated>2026-12-11T00:00:00Z</updated>
     <summary type="text">SUPUZZ ガーデンの漁場での魚釣りを解説。新区画で漁場を見つけ、180 G の船小屋を建て、一回 2 匹を持ち帰り、140 G の魚市場で 18 G/匹で売る。魚群の回復と自動漁労のルールまで。無料ブラウザゲーム。</summary>
@@ -142,9 +142,9 @@
   </entry>
   <entry xml:lang="zh-CN">
     <title>如何搭建珊瑚海底世界，还有各种鱼</title>
-    <id>https://game.supuzz.com/blog-coral-reef.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-coral-reef.html" hreflang="en"/>
+    <id>https://game.supuzz.com/zh-CN/blog-coral-reef.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-coral-reef.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="en"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-coral-reef.html" hreflang="ja"/>
     <published>2026-12-09T00:00:00Z</published>
     <updated>2026-12-09T00:00:00Z</updated>
@@ -153,9 +153,9 @@
   </entry>
   <entry xml:lang="en">
     <title>How to build an undersea coral world — and fill it with fish</title>
-    <id>https://game.supuzz.com/en/blog-coral-reef.html</id>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-coral-reef.html" hreflang="en"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="zh-CN"/>
+    <id>https://game.supuzz.com/blog-coral-reef.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-coral-reef.html" hreflang="zh-CN"/>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-coral-reef.html" hreflang="ja"/>
     <published>2026-12-09T00:00:00Z</published>
     <updated>2026-12-09T00:00:00Z</updated>
@@ -166,8 +166,8 @@
     <title>サンゴの海底世界をつくる：サンゴとさまざまな魚の配置</title>
     <id>https://game.supuzz.com/ja/blog-coral-reef.html</id>
     <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-coral-reef.html" hreflang="ja"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="zh-CN"/>
-    <link rel="alternate" type="text/html" href="https://game.supuzz.com/en/blog-coral-reef.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-coral-reef.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-coral-reef.html" hreflang="en"/>
     <published>2026-12-09T00:00:00Z</published>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary type="text">SUPUZZ ガーデンでサンゴの海底世界をつくる方法。サンゴの植え方、約 10 分で育つ 4×4 の礁、四段階の成長、クマノミやフグ、マンタ、クラゲの配置ルールと環境スコアを順に解説します。</summary>

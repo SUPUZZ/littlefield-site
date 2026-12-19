@@ -25,13 +25,14 @@
 
 ## 页面与语言
 
-- 中文放在根目录，英文放在 `en/`，日文放在 `ja/`，三边**结构对应**：`index.html` ↔ `en/index.html` ↔ `ja/index.html`，`guide.html` / `changelog.html` / `privacy.html` 同理。导航栏四个模块固定为首页 / 博客 / 田园图鉴 / 游戏更新日志；移动端收进 `.nav-menu`。
+- 英文放在根目录，中文放在 `zh-CN/`，日文放在 `ja/`，三边**结构对应**：`index.html` ↔ `zh-CN/index.html` ↔ `ja/index.html`，`guide.html` / `changelog.html` / `privacy.html` 同理。导航栏四个模块固定为首页 / 博客 / 田园图鉴 / 游戏更新日志；移动端收进 `.nav-menu`。
+- 站点默认语言是英文：英文根路径是正式页，`x-default` 一律指向英文根路径版本。旧 `/en/` 地址保留为跳转页（跳转到根路径同页）；旧中文根目录长文（`farming-game.html` 等）跳转到 `/zh-CN/` 对应页。根目录不再放中文正文。
 - **顶栏与底栏是同一个组件**：`site-chrome.js` 统一渲染顶部工具栏和底部栏，两者共用 `.site-bar` 样式。页面里只留 `<div data-chrome="toolbar">` / `<div data-chrome="footer">` 占位（内含 `noscript` 静态链接做兜底），**不要在 HTML 里直接写 `<header>` / `<footer>`**。改菜单项、语言切换或游玩按钮只改组件，改样式只改 `.site-bar`。新增页面必须引入 `/site-chrome.js` 并放上两个占位。语言切换是 `.nav-lang-switch` 下拉（只显示当前语言，点开列出另外两种），不再平铺全部语言；手机端只有 `.site-bar--toolbar` 强制单行（收紧 gap、缩小品牌、CTA 用短标签），底栏内容多仍允许换行。
 - 改中文页的可见文案时同步改英文页与日文页；链接不要跨语言串。
 - 博客专栏是 `blog.html`（栏目页）+ `blog-coral-reef.html`（文章页），三语各一份；入口放在主导航第四个模块、三个首页的文章卡片和页脚组件。新增博客文章要同步更新栏目页卡片、三语 hreflang、sitemap 和 `site-chrome.js` 的 `PORTABLE`。
-- 博客 SEO：文章页带 `Article` + `FAQPage` + `BreadcrumbList`，栏目页带 `Blog` + `ItemList` + `BreadcrumbList`；正文必须有封面图（三语 alt）、要点速览与常见问题，title / description / keywords 覆盖长尾搜索意图，`og:type` 与 `x-default` 按页面区分。sitemap 里三条文章 URL 带 image 扩展；`blog-feed.xml` 是 Atom feed。
+- 博客 SEO：文章页带 `Article` + `FAQPage` + `BreadcrumbList`，栏目页带 `Blog` + `ItemList` + `BreadcrumbList`；正文必须有封面图（三语 alt）、要点速览与常见问题，title / description / keywords 覆盖长尾搜索意图，`og:type` 按页面区分，`x-default` 统一指向英文版本。sitemap 里博客文章 URL 带 image 扩展；`blog-feed.xml` 是 Atom feed。
 - 博客三语文案、页面与 feed 都由 `scripts/gen_blog_pages.py` 生成——这是**内容维护工具，不是构建步骤**，站点仍无构建流程。改文案改脚本再重跑 `python3 scripts/gen_blog_pages.py`；新增文章要同步栏目页卡片、sitemap（含 image）、feed 的 entry，以及 `scripts/stage.sh` 白名单（新增文件时）。
-- **田园图鉴也是生成的，不要手改 `guide.html`**：权威数值来自游戏源码 `SUPUZZ-Garden/little-field`（`core.js` / `planning.js` / `evolution.js`）。流程：改游戏后跑 `node scripts/extract_guide_data.js <游戏源码目录>` 导出 `scripts/guide_data.json`，再跑 `python3 scripts/gen_guide_pages.py` 重建三语 `guide.html`。图鉴卡片图 `assets/guide/<key>.png` 是从游戏 3D 模型渲染的真实缩略图（128×128，无静态源图）；作物（carrot/wheat/cabbage/pumpkin）没有独立模型，用 `gen_guide_pages.py` 里的手绘 SVG。游戏加新物品时要重新导出对应缩略图，否则卡片缺图。建筑按 `tier` 分六组，分组标题在 `BUILDING_GROUPS`。
+- **田园图鉴也是生成的，不要手改 `guide.html`**：权威数值来自游戏源码 `SUPUZZ-Garden/little-field`（`core.js` / `planning.js` / `evolution.js`）。流程：改游戏后跑 `node scripts/extract_guide_data.js <游戏源码目录>` 导出 `scripts/guide_data.json`，再跑 `python3 scripts/gen_guide_pages.py` 重建三语 guide 页面（`/guide.html`、`/zh-CN/guide.html`、`/ja/guide.html`）。图鉴卡片图 `assets/guide/<key>.png` 是从游戏 3D 模型渲染的真实缩略图（128×128，无静态源图）；作物（carrot/wheat/cabbage/pumpkin）没有独立模型，用 `gen_guide_pages.py` 里的手绘 SVG。游戏加新物品时要重新导出对应缩略图，否则卡片缺图。建筑按 `tier` 分六组，分组标题在 `BUILDING_GROUPS`。
 - **进入游戏的链接必须显式带语言，与落地页语言一一对应**：中文页 `.../play/?lang=zh-CN`，英文页 `.../play/?lang=en`，日文页 `.../play/?lang=ja`。游戏本体内置 zh-CN / en / ja 三语界面（2026-12-11 起落地页已对齐）；`site.js` 的 `pageLang`、`site-chrome.js` 的 `playLang`、博客生成器的 `play_lang` 都按此映射，改语言映射时三处要一起改。
 - 游戏语言优先级是 `?lang` → localStorage → 浏览器语言 → 默认 zh-CN，不带参数时英文系统的人会直接进英文版。
 - 新增可索引页面时：
@@ -40,7 +41,7 @@
   3. 可索引页加 `<meta name="robots" content="max-image-preview:large">`；
   4. 文章页补 `Article` + `BreadcrumbList` JSON-LD（参考现有长文）；
   5. `privacy.html` 用页面内 `noindex`，不要加 `robots.txt` 的 `Disallow`。
-- 站内链接一律用根路径（以 `/` 开头），不要用相对路径——页面分布在根目录与 `en/` 两处，相对路径会串。
+- 站内链接一律用根路径（以 `/` 开头），不要用相对路径——页面分布在根目录、`zh-CN/` 与 `ja/`，相对路径会串。
 
 ## 样式与资源
 
@@ -50,7 +51,7 @@
 - 首页与图鉴页都有 `data-game-event="web_launch"` 埋点属性，新增游玩按钮时沿用该事件名，不要自造。`apk_download` 仅为历史事件保留，页面已不再提供 APK 下载。
 - 移动端底部悬浮游玩条 `.mobile-download` 只放在三个首页（`<body class="has-mobile-download">`），内页不要加；CSS 靠这个 class 给首页底部留 110px 空间。游玩按钮仍走顶栏/底栏组件，内页不再单独放悬浮条。
 - 页面上的版本号、按钮禁用态都由 `site.js` 拉 `/release.json` 决定。这个接口挂在 `.cn`，跨域取；取不到时按钮会**保持置灰**（不是样式坏了）。改 `site.js` 或 Nginx 时务必保留这条路径。
-- 每个可收藏页面都要带完整图标组：根目录 `/favicon.ico`、`/assets/favicon-16x16.png`、`/assets/favicon-32x32.png`、`/assets/apple-touch-icon.png` 与 `/manifest.json`（英文页用 `/en/manifest.json`，日文页用 `/ja/manifest.json`）。只声明 SVG 图标时，部分浏览器和收藏夹不会显示图标；新增页面照抄首页 `<head>`。
+- 每个可收藏页面都要带完整图标组：根目录 `/favicon.ico`、`/assets/favicon-16x16.png`、`/assets/favicon-32x32.png`、`/assets/apple-touch-icon.png` 与 `/manifest.json`（英文页用 `/manifest.json`，中文页用 `/zh-CN/manifest.json`，日文页用 `/ja/manifest.json`）。只声明 SVG 图标时，部分浏览器和收藏夹不会显示图标；新增页面照抄首页 `<head>`。
 - `/shared/` 由 Nginx 直接托管，后端不会注入统计。游戏构建里的 `shared-analytics.js` 只在路径以 `/shared/` 开头时加载本站 `/analytics.js`；`/play/` 仍由服务端注入。不要改成无条件加载，否则 `/play/` 会重复上报 PV。
 - `.com` 上的埋点是跨域上报，依赖 `game.supuzz.cn` 的 Nginx 放行 `OPTIONS`；不要顺手把 `ops/nginx/littlefield.inc` 里统计相关 location 的 `limit_except` 改回只允许 POST。
 

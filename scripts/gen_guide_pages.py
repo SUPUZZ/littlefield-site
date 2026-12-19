@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成三语田园图鉴 guide.html / en/guide.html / ja/guide.html。
+"""生成三语田园图鉴 guide.html / zh-CN/guide.html / ja/guide.html。
 
 数据源：scripts/guide_data.json（由 extract_guide_data.js 从游戏源码提取）
 图片：assets/guide/<key>.png —— 游戏 3D 模型真实缩略图；作物用手绘 SVG。
@@ -133,7 +133,8 @@ T = {
 
 CAT_ORDER = ['crops', 'fields', 'buildings', 'trees', 'pets', 'decor', 'rails']
 PLAY_LANG = {'zh': 'zh-CN', 'en': 'en', 'ja': 'ja'}
-CANON = {'zh': 'https://game.supuzz.com/guide.html', 'en': 'https://game.supuzz.com/en/guide.html', 'ja': 'https://game.supuzz.com/ja/guide.html'}
+CANON = {'zh': 'https://game.supuzz.com/zh-CN/guide.html', 'en': 'https://game.supuzz.com/guide.html', 'ja': 'https://game.supuzz.com/ja/guide.html'}
+MANIFEST = {'zh': '/zh-CN/manifest.json', 'en': '/manifest.json', 'ja': '/ja/manifest.json'}
 
 
 def esc(s):
@@ -293,7 +294,7 @@ def head(L, tag):
   <title>{esc(L['title'])}</title>
   <meta name="description" content="{esc(L['desc'])}">
   <link rel="canonical" href="{canon}">
-{alts}  <link rel="alternate" hreflang="x-default" href="{CANON['zh']}">
+{alts}  <link rel="alternate" hreflang="x-default" href="{CANON['en']}">
   <meta property="og:locale" content="{L['oglocale']}">
 {ogalts}  <meta property="og:type" content="article">
   <meta property="og:site_name" content="SUPUZZ GARDEN">
@@ -309,7 +310,9 @@ def head(L, tag):
   <link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="{MANIFEST[tag]}">
   <link rel="preconnect" href="https://game.supuzz.cn" crossorigin>
   <link rel="stylesheet" href="/site.css">
   <script defer src="/analytics.js"></script>
@@ -383,6 +386,7 @@ def page(tag):
     return intro + body + footer
 
 
-for tag, path in [('zh', ROOT / 'guide.html'), ('en', ROOT / 'en/guide.html'), ('ja', ROOT / 'ja/guide.html')]:
+for tag, path in [('zh', ROOT / 'zh-CN/guide.html'), ('en', ROOT / 'guide.html'), ('ja', ROOT / 'ja/guide.html')]:
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(page(tag), encoding='utf-8')
     print('生成', path.relative_to(ROOT), len(page(tag)), '字节')

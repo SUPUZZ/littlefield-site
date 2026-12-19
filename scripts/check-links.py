@@ -7,7 +7,7 @@
 
 规则：
   - 站内绝对路径（以 / 开头）从仓库根目录解析，相对路径按所在页面解析；
-  - 以目录结尾的路径按 index.html 处理（/en/ -> en/index.html）；
+  - 以目录结尾的路径按 index.html 处理（/zh-CN/ -> zh-CN/index.html）；
   - /play、/api、/shared 由后端提供，只校验前缀白名单，不要求文件存在；
   - sitemap.xml 只能列 game.supuzz.com 页面（协议要求 <loc> 与 sitemap 同 host），
     且不能包含 /play/ 等后端路径。
@@ -63,7 +63,7 @@ def resolve(page: str, url: str) -> str | None:
 
 def check_html() -> int:
     pages = sorted(p for p in os.listdir(ROOT) if p.endswith(".html"))
-    for folder in ("en", "ja"):
+    for folder in ("en", "ja", "zh-CN"):
         sub = os.path.join(ROOT, folder)
         if os.path.isdir(sub):
             pages += [f"{folder}/{p}" for p in sorted(os.listdir(sub)) if p.endswith(".html")]
