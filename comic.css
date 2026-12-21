@@ -83,7 +83,6 @@ h1 span:after { display:none; }
 .faq-items details[open] { background:#f5edda; padding-inline:16px; border-radius:8px; }
 .faq-items a { color:var(--green); text-decoration:underline; text-underline-offset:3px; }
 
-.mobile-download { background:#fff8e8f5; border-top:1.5px solid var(--ink-line); backdrop-filter:none; }
 .guide-hero { border-bottom:1px solid var(--line); }
 .toolbar { border-block:1.5px solid #aeaa80; background:#e5ebd0; }
 .chip { border-color:#9e956f; background:#fffaf0; border-radius:7px; }

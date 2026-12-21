@@ -113,6 +113,45 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog.html"/>
   </url>
   <url>
+    <loc>https://game.supuzz.com/zh-CN/blog-dinosaur-hatching.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-hatching.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/dinosaur-hatching-cover.webp</image:loc>
+      <image:title>恐龙蛋怎么孵化：从研究院到破壳的完整流程</image:title>
+      <image:caption>实机截图：恐龙研究院与孵化器旁，科学家搬运恐龙蛋，地上摆着一排彩色恐龙蛋</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/blog-dinosaur-hatching.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-hatching.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/dinosaur-hatching-cover.webp</image:loc>
+      <image:title>How to Hatch Dinosaur Eggs: Incubator, Scientists &amp; Care</image:title>
+      <image:caption>In-game view of the Dinosaur Research Institute and incubator, with a scientist carrying an egg and a row of coloured dinosaur eggs</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://game.supuzz.com/ja/blog-dinosaur-hatching.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://game.supuzz.com/zh-CN/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://game.supuzz.com/blog-dinosaur-hatching.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://game.supuzz.com/blog-dinosaur-hatching.html"/>
+    <image:image>
+      <image:loc>https://game.supuzz.com/assets/dinosaur-hatching-cover.webp</image:loc>
+      <image:title>恐竜の卵の孵化方法：研究所から孵化まで完全ガイド</image:title>
+      <image:caption>実機画像：恐竜研究所と孵化器のそばで科学者が卵を運び、地面に色とりどりの恐竜の卵が並ぶ</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://game.supuzz.com/zh-CN/blog-dinosaur-age.html</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://game.supuzz.com/ja/blog-dinosaur-age.html"/>

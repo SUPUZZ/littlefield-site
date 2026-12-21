@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://game.supuzz.com'
 FEED_URL = SITE + '/blog-feed.xml'
-LATEST_DATE = '2026-12-15'
+LATEST_DATE = '2026-12-21'
 LATEST_DATE_W3C = LATEST_DATE + 'T00:00:00Z'
 
 # 语言级配置（站点名、导航文案、hreflang 等）
@@ -87,6 +87,200 @@ INDEX = {
 
 # 文章列表：slug / 路径 / 日期 / 封面 / 各语文案。顺序即栏目页卡片顺序。
 ARTICLES = [
+    {
+        'slug': 'dinosaur-hatching',
+        'date': '2026-12-21',
+        'image': '/assets/dinosaur-hatching-cover.webp',
+        'paths': {'zh': 'zh-CN/blog-dinosaur-hatching.html', 'en': 'blog-dinosaur-hatching.html', 'ja': 'ja/blog-dinosaur-hatching.html'},
+        'copy': {
+            'zh': {
+                'title': '恐龙蛋怎么孵化？孵化器、科学家与照料全攻略 | SUPUZZ 田园',
+                'desc': '恐龙蛋放进孵化器才会孵化。这篇讲清 SUPUZZ 田园 2.00 恐龙研究院的完整孵化流程：建研究院与孵化器、雇科学家搬蛋、清洁保温保湿照料、3 分钟破壳与 60 G 奖励、蛋壳回收，以及 8 种恐龙蛋价格。免费网页农场游戏。',
+                'keywords': '恐龙蛋怎么孵化,恐龙孵化器,恐龙研究院,养恐龙的农场游戏,恐龙蛋价格,破壳,科学家搬蛋,蛋壳回收,网页种田游戏,SUPUZZ 田园',
+                'section': '玩法攻略',
+                'h1': '恐龙蛋怎么孵化：从研究院到破壳的完整流程',
+                'eyebrow': 'SUPUZZ GARDEN · 博客 / 玩法攻略',
+                'intro': '2.00 更新后，恐龙蛋不再是买来就立刻站在农场里的宠物——它要经历一套真正的孵化流程。你得先建好恐龙研究院和孵化器，雇科学家把蛋搬进去，孵化器会自动完成清洁、保温、保湿，约 3 分钟后幼龙破壳、再长成成体。这篇按实际操作步骤讲清每一步的造价、时长和奖励，顺便给出 8 种恐龙蛋的价格，让你一次看懂恐龙蛋到底怎么孵。',
+                'cardTitle': '恐龙蛋怎么孵化：从研究院到破壳的完整流程',
+                'cardDesc': '蛋要进孵化器才会孵：建研究院、雇科学家、自动照料、3 分钟破壳、60 G 奖励与蛋壳回收，附 8 种蛋价。',
+                'toc': '这篇聊什么',
+                'imgAlt': 'SUPUZZ 田园实机截图，恐龙研究院与孵化器旁，科学家正在搬运恐龙蛋，地上摆着一排彩色恐龙蛋',
+                'imgCaption': '2.00 更新实机画面：左边是孵化器，右边是恐龙研究院，科学家正把蛋搬进孵化器。',
+                'tldrTitle': '要点速览',
+                'tldr': [
+                    '恐龙蛋放在地上不会孵化，必须先建恐龙研究院和孵化器（两者同为第 3 阶段解锁），再由科学家把蛋搬进孵化器。',
+                    '最多雇 4 名科学家，招聘价依次 200、250、300、350 G；只有科学家能搬蛋，普通伙伴碰不得。孵化器初始 3 个孵化位，600 G 升级到 6 个。',
+                    '清洁、保温、保湿由孵化器自动完成，照料到位约 3 分钟（180 秒）破壳，每枚蛋奖励 60 G 并计入累计经济。',
+                    '破壳会留下带锯齿破口和物种斑点的蛋壳，破口造型每次都不同，清洁回收再得 10 G。',
+                    '幼龙以约 35% 的体型破壳，再过约 3 分钟长成成体，之后就和「恐龙时代」里的 8 种恐龙一样在农场散步。',
+                ],
+                'faqTitle': '常见问题',
+                'faq': [
+                    ('为什么我的恐龙蛋放在地上不孵化？', '因为蛋必须进入孵化器才会累计孵化进度。放到地上的蛋进度会一直停在 0，无论等多久都不会破壳。雇一名科学家，他会自动把蛋搬进孵化器的空位；孵化器建好后才会开始计时。'),
+                    ('恐龙蛋要多久才能孵出来？', '在孵化器里照料到位约 3 分钟（180 秒）破壳；破壳后的幼龙还要再过约 3 分钟才长成成体。这是 2.00 更新延长后的时长，比早期版本久。'),
+                    ('最多能雇几名科学家，多少钱？', '最多 4 名，招聘价依次是 200、250、300、350 G。科学家不占普通伙伴的床位，而且只负责搬运恐龙蛋，普通伙伴不会去碰蛋。'),
+                    ('孵化器能放几枚蛋？', '初始 3 个孵化位，花 600 G 可升级到 6 个。孵化器和恐龙研究院是同一阶段（第 3 阶段）解锁的，建议一起建。'),
+                    ('清洁、保温、保湿要我自己做吗？', '不用。蛋一旦进入孵化器，清洁、保温、保湿三项照料由孵化器自动完成，你不需要手动给每枚蛋安排照料。'),
+                    ('孵出恐龙有什么奖励？蛋壳怎么办？', '每孵出一枚蛋奖励 60 G，并计入累计经济（影响农场评级）。破壳后留下的蛋壳带锯齿破口和物种斑点，造型每次都不同，清洁回收还能再得 10 G。'),
+                    ('恐龙蛋和直接买成年恐龙有什么区别？', '蛋价约为成年恐龙的 60%，但要多花约 6 分钟孵化加成长，还需要研究院、孵化器和科学家。适合想体验完整孵化过程、追求累计经济奖励的玩家；直接买成体则省事。'),
+                ],
+                'sections': [
+                    ('s1', '第一步：先建研究院和孵化器', [
+                        '恐龙孵化是一整套设施链，不是买一枚蛋就能开始。2.00 更新加入了「恐龙研究院」和「恐龙孵化器」两栋建筑，两者都在第 3 阶段解锁，建议同时建造——只建一个，蛋照样孵不了。',
+                        '流程是这样的：在建造面板里放下恐龙研究院和孵化器，研究院用来容纳科学家，孵化器用来放蛋。孵化器初始有 3 个孵化位，如果想同时孵更多蛋，花 600 G 可以升级到 6 个。先确认这两栋建筑都建好，再去买蛋，否则蛋只会躺在地上。',
+                    ]),
+                    ('s2', '第二步：雇科学家，只有他们能搬蛋', [
+                        '恐龙蛋不能瞬间放置，必须由工人搬到位，而能搬蛋的只有科学家。在恐龙研究院里招聘，最多 4 名，价格依次是 200、250、300、350 G。科学家不占普通伙伴的床位，工作也很专一：只搬运恐龙蛋，普通伙伴不会去碰蛋。',
+                        '雇好科学家后，把恐龙蛋放在农场的地面上，科学家会双手捧起蛋，送进孵化器的空位。没有空位时他会先在研究院里等着，不会把蛋乱放。孵化完成后，他会把幼龙搬回原来的位置或附近的空地，放下后先退开几步，蛋才破壳——这是为了不让他挡在破壳现场。空闲时科学家会自己走回研究院休息，有蛋要搬再出来。',
+                    ]),
+                    ('s3', '第三步：孵化器自动照料，约 3 分钟破壳', [
+                        '蛋必须进入孵化器才会孵化——这是 2.00 更新最关键的一条规则。放在地上的蛋，孵化进度始终为 0，等多久都不会有变化；只有进了孵化器才算开始。',
+                        '照料分三项：清洁、保温、保湿。好消息是这三项都由孵化器自动完成，你不用手动给每枚蛋安排照料。照料到位后，孵化进度约 180 秒（3 分钟）走满，幼龙破壳。这个时长是 2.00 更新特意延长的，比早期版本久，为的是让搬运和照料的过程看得见。',
+                    ]),
+                    ('s4', '第四步：幼龙成长与 60 G 奖励', [
+                        '每枚蛋破壳都会奖励 60 G，而且这笔收入会计入累计经济——不只是当天进账，还会推动农场评级阶段前进。想冲累计经营的玩家，孵蛋是一条稳定的收入来源。',
+                        '刚破壳的幼龙只有约 35% 的体型，看得出是「幼年」状态。再过约 3 分钟，它会长成完全体，体型、步速和行为就和「恐龙时代」更新里的成年恐龙一致：会自己找路散步、绕开树和建筑，腕龙会去树边觅食，翼龙会飞出地图再绕回来。',
+                    ]),
+                    ('s5', '第五步：蛋壳别扔，回收再得 10 G', [
+                        '破壳后地上会留下蛋壳，这是 2.00 更新特意做出来的细节。蛋壳有锯齿状的破口，壳面带对应物种的斑点，霸王龙蛋和甲龙蛋的斑点配色不一样。更细的是，破口的造型、壳高和碎片每次都不同，两枚蛋孵出来也不会留下一样的壳。',
+                        '蛋壳不算占地，不会挡你摆放新建筑。清洁回收它还能再拿 10 G——孵一枚蛋的「蛋 + 壳」两段收益合起来是 70 G。留着当装饰也行，农场里散落几枚带斑点的蛋壳，反而更像真正养过恐龙的地方。',
+                    ]),
+                    ('s6', '8 种恐龙蛋价格一览', [
+                        '恐龙蛋的价格约为成年恐龙的 60%，但孵化要花时间、还要有设施链，所以便宜的那部分是和时间成本交换。以成年恐龙价格为参照：迅猛龙蛋 120 G（成体 200 G）、副栉龙蛋 140 G（240 G）、翼龙蛋 160 G（260 G）、三角龙蛋 170 G（290 G）。',
+                        '中高价一档：剑龙蛋 190 G（320 G）、甲龙蛋 210 G（350 G）、霸王龙蛋 250 G（420 G）、腕龙蛋 310 G（510 G）。都是开局 PET 分类里的蛋，但要先有研究院和孵化器才能孵。预算有限就从迅猛龙蛋开始，跑通一次完整流程，再考虑霸王龙和腕龙这种高价蛋。',
+                    ]),
+                ],
+                'relatedTitle': '继续读',
+                'related': [('/blog-dinosaur-age.html', '恐龙时代：8 种恐龙伙伴怎么养'), ('/guide.html', '田园图鉴'), ('/blog.html', '返回博客')],
+                'galleryTitle': '实机画面', 'gallery': [{'src': '/assets/dinosaur-hatching-care.webp', 'alt': 'SUPUZZ 田园实机截图，两名科学家在孵化器旁，其中一人双手捧着恐龙蛋，旁边摆着一排等待搬运的蛋', 'caption': '科学家双手捧蛋送进孵化器，地上还排着等待搬运的恐龙蛋。'}], 'start': '先建好恐龙研究院和孵化器，再雇一名科学家放回第一枚蛋。',
+                'play': '打开网页版', 'back': '返回博客',
+            },
+            'en': {
+                'title': 'How to Hatch Dinosaur Eggs: Incubator, Scientists & Care | SUPUZZ Garden',
+                'desc': 'How to hatch dinosaur eggs in SUPUZZ Garden: build the Dinosaur Research Institute and incubator, hire scientists to carry eggs, and let automatic cleaning, warming and moisturizing do the rest. Eggs hatch in about 3 minutes for a 60 G reward, with recyclable eggshells and 8 egg prices explained.',
+                'keywords': 'how to hatch dinosaur eggs,dinosaur incubator,dinosaur research institute,dinosaur egg care,hatch dinosaur eggs game,scientists carry eggs,dinosaur eggshell,egg prices,farm game dinosaur,SUPUZZ Garden',
+                'section': 'Gameplay guide',
+                'h1': 'How to hatch dinosaur eggs: from the research institute to the shell',
+                'eyebrow': 'SUPUZZ GARDEN · Blog / Gameplay guide',
+                'intro': 'Since update 2.00, a dinosaur egg is no longer a pet that appears the moment you buy it — it goes through a real hatching process. You build a Dinosaur Research Institute and incubator, hire scientists to carry the egg in, and let the incubator handle cleaning, warming and moisturizing before a hatchling breaks out and grows up. This guide walks through every step with the actual costs, timings and rewards, plus all eight egg prices, so you can see exactly how dinosaur hatching works.',
+                'cardTitle': 'How to hatch dinosaur eggs: from the research institute to the shell',
+                'cardDesc': 'Eggs only hatch inside an incubator: build the institute, hire scientists, auto-care for 3 minutes, collect a 60 G reward and recycle the shell — with all 8 egg prices.',
+                'toc': 'In this article',
+                'imgAlt': 'In-game screenshot of SUPUZZ Garden showing the Dinosaur Research Institute and incubator, a scientist carrying an egg, and a row of coloured dinosaur eggs',
+                'imgCaption': 'Update 2.00 in-game view: the incubator on the left, the Dinosaur Research Institute on the right, and a scientist carrying an egg inside.',
+                'tldrTitle': 'Key takeaways',
+                'tldr': [
+                    'A dinosaur egg will not hatch on the ground. Build the Dinosaur Research Institute and incubator first (both unlock at stage 3), then have a scientist carry the egg inside.',
+                    'Hire up to 4 scientists for 200, 250, 300 and 350 G. Only scientists can move eggs; regular helpers never touch them. The incubator starts with 3 slots and upgrades to 6 for 600 G.',
+                    'Cleaning, warming and moisturizing are handled automatically by the incubator. A well-cared egg hatches in about 3 minutes (180 seconds) and pays a 60 G reward that counts toward cumulative income.',
+                    'Hatching leaves an eggshell with a jagged rim and species markings; the break shape changes every time, and cleaning it up earns another 10 G.',
+                    'Hatchlings start at about 35% size and reach full size in roughly 3 more minutes, then behave like the eight dinosaurs from the Age of Dinosaurs update.',
+                ],
+                'faqTitle': 'Frequently asked questions',
+                'faq': [
+                    ('Why is my dinosaur egg not hatching on the ground?', 'Because an egg only builds incubation progress inside a Dinosaur Incubator. An egg left on the ground stays at 0 progress no matter how long you wait. Hire a scientist — they will pick it up with both hands and carry it to a free incubator slot, where the timer starts.'),
+                    ('How long does a dinosaur egg take to hatch?', 'About 3 minutes (180 seconds) of incubation once it is inside the incubator and cared for. The hatchling then needs roughly another 3 minutes to grow into a full-sized dinosaur. This is the longer timing introduced in update 2.00.'),
+                    ('How many scientists can I hire and how much do they cost?', 'Up to 4 scientists, costing 200, 250, 300 and 350 G in that order. Scientists do not use regular helper beds and only handle dinosaur eggs — ordinary helpers will not touch them.'),
+                    ('How many eggs can the incubator hold?', 'Three slots by default, upgradable to six for 600 G. The incubator unlocks at the same stage as the Dinosaur Research Institute (stage 3), so build the two together.'),
+                    ('Do I need to clean, warm and moisturize the eggs myself?', 'No. Once an egg is inside the incubator, all three care tasks — cleaning, warming and moisturizing — are performed automatically, so you do not assign helpers to individual eggs.'),
+                    ('What reward do I get for hatching, and what do I do with the eggshell?', 'Each hatch awards 60 G and counts toward cumulative income, which pushes farm progression. The leftover eggshell has a jagged rim and species markings that vary every time; clean it up for another 10 G.'),
+                    ('Is an egg cheaper than buying an adult dinosaur?', 'Yes — an egg costs about 60% of the adult price, but it adds roughly six minutes of hatching and growing plus the facility chain. Eggs suit players who want the full hatching experience and the cumulative-income reward; buying the adult is the quicker route.'),
+                ],
+                'sections': [
+                    ('s1', 'Step 1: build the institute and incubator first', [
+                        'Dinosaur hatching is a chain of facilities, not a single purchase. Update 2.00 added two buildings: the Dinosaur Research Institute and the Dinosaur Incubator. Both unlock at stage 3, and you should build them together — with only one of the two, an egg still will not hatch.',
+                        'The flow is simple: place the research institute and the incubator in the build panel. The institute houses your scientists; the incubator holds the eggs. The incubator starts with three slots, and spending 600 G upgrades it to six if you want to hatch more eggs at once. Get both buildings up before you buy an egg, otherwise it will just sit on the ground.',
+                    ]),
+                    ('s2', 'Step 2: hire scientists — only they can move eggs', [
+                        'A dinosaur egg cannot be placed instantly; a worker has to carry it into position, and only scientists can do this. Recruit them at the Dinosaur Research Institute, up to four in total, for 200, 250, 300 and 350 G. Scientists do not take a regular helper bed and have one dedicated job: moving dinosaur eggs. Ordinary helpers never touch them.',
+                        'Once you have a scientist, drop a dinosaur egg anywhere on the farm and they will carry it with both hands into a free incubator slot. If there is no free slot, they wait inside the institute rather than dumping the egg outside. After hatching, they carry the hatchling back to its original spot or nearby open ground, and step a few paces away before the shell breaks so they are not standing in the way. When idle, scientists walk back inside the institute to rest and come out again when an egg needs moving.',
+                    ]),
+                    ('s3', 'Step 3: automatic care and a roughly 3-minute hatch', [
+                        'An egg must enter the incubator to hatch — this is the single most important rule in update 2.00. An egg on the ground keeps its incubation progress at zero, however long you wait; only an egg inside the incubator starts the timer.',
+                        'Care comes in three parts: cleaning, warming and moisturizing. The good news is the incubator performs all three automatically, so you never assign care to individual eggs. With care kept up, incubation fills in about 180 seconds (3 minutes) and a hatchling breaks out. This duration was deliberately lengthened in update 2.00 so the carrying and care process is actually visible.',
+                    ]),
+                    ('s4', 'Step 4: growing up and the 60 G reward', [
+                        'Every egg that hatches pays a 60 G reward, and that income counts toward cumulative income — it is not just a one-off payout, but progress toward the next farm stage. For players pushing cumulative earnings, hatching is a steady source of income.',
+                        'A new hatchling starts at about 35% size, so it visibly reads as a juvenile. After roughly another 3 minutes it reaches full size and behaves exactly like the adult dinosaurs from the Age of Dinosaurs update: finding its own way around, steering past trees and buildings, with Brachiosaurus grazing at trees and Pteranodon flying out past the map before circling back.',
+                    ]),
+                    ('s5', 'Step 5: do not throw away the eggshell', [
+                        'Breaking the shell leaves an eggshell on the ground, a detail added on purpose in update 2.00. It has a jagged broken rim and a species marking on the surface — T. rex and Ankylosaurus eggs use different spot colours. Better still, the break shape, shell height and fragments vary every time, so no two eggs leave the same shell.',
+                        'Eggshells do not occupy space and will not block new placement. Cleaning one up earns another 10 G, so the egg-plus-shell chain returns 70 G per hatch. Leaving them as decoration works too: a few spotted shells scattered around make the farm look like a place where dinosaurs really were raised.',
+                    ]),
+                    ('s6', 'All eight dinosaur egg prices', [
+                        'Eggs cost about 60% of the adult dinosaur price, but they take time and a full facility chain, so the saving is traded against time. Against the adult prices: Velociraptor egg 120 G (adult 200 G), Parasaurolophus egg 140 G (240 G), Pteranodon egg 160 G (260 G), Triceratops egg 170 G (290 G).',
+                        'The higher tier: Stegosaurus egg 190 G (320 G), Ankylosaurus egg 210 G (350 G), T. rex egg 250 G (420 G) and Brachiosaurus egg 310 G (510 G). All eight are eggs in the starting Pets category, but you need the institute and incubator before you can hatch them. On a budget, start with a Velociraptor egg to run through the whole chain once, then work up to T. rex and Brachiosaurus.',
+                    ]),
+                ],
+                'relatedTitle': 'Keep reading',
+                'related': [('/blog-dinosaur-age.html', 'The Age of Dinosaurs: raising 8 prehistoric companions'), ('/guide.html', 'Field guide'), ('/blog.html', 'Back to the blog')],
+                'galleryTitle': 'In-game screenshots', 'gallery': [{'src': '/assets/dinosaur-hatching-care.webp', 'alt': 'In-game screenshot of SUPUZZ Garden with two scientists beside the incubator, one carrying a dinosaur egg in both hands, with a row of eggs nearby', 'caption': 'A scientist carries an egg with both hands into the incubator, with more eggs waiting on the ground.'}], 'start': 'Build the Dinosaur Research Institute and incubator, hire a scientist, and set down your first egg.',
+                'play': 'Play in browser', 'back': 'Back to the blog',
+            },
+            'ja': {
+                'title': '恐竜の卵の孵化方法：孵化器・科学者・ケアの完全ガイド | SUPUZZ ガーデン',
+                'desc': 'SUPUZZ ガーデンで恐竜の卵を孵化させる方法。恐竜研究所と孵化器を建て、科学者に卵を運ばせ、清掃・保温・保湿は自動で完了。約3分で孵化して60G報酬、卵の殻はリサイクル可能。8種の卵価格も解説する無料ブラウザ農場ゲーム。',
+                'keywords': '恐竜の卵 孵化方法,恐竜孵化器,恐竜研究所,恐竜の卵 価格,科学者 卵 運搬,卵の殻 リサイクル,恐竜を育てるゲーム,ブラウザ農場ゲーム,SUPUZZ ガーデン',
+                'section': 'ゲーム攻略',
+                'h1': '恐竜の卵の孵化方法：研究所から孵化まで完全ガイド',
+                'eyebrow': 'SUPUZZ GARDEN · ブログ / ゲーム攻略',
+                'intro': '2.00 アップデート以降、恐竜の卵は買った瞬間にペットになるのではなく、実際の孵化プロセスを経るようになりました。恐竜研究所と孵化器を建て、科学者に卵を運ばせ、孵化器が清掃・保温・保湿を自動で行い、約3分で赤ちゃん恐竜が産まれて成長します。この記事では各手順の費用・時間・報酬を実機に沿って解説し、8種すべての卵価格も紹介します。恐竜の卵の孵化方法が一度で分かる内容です。',
+                'cardTitle': '恐竜の卵の孵化方法：研究所から孵化まで完全ガイド',
+                'cardDesc': '卵は孵化器の中でしか孵化しません。研究所、科学者の運搬、自動ケア、約3分の孵化、60G報酬と卵の殻のリサイクル、8種の卵価格つき。',
+                'toc': 'この記事の内容',
+                'imgAlt': 'SUPUZZ ガーデンの実機画像。恐竜研究所と孵化器のそばで科学者が卵を運び、地面には色とりどりの恐竜の卵が並んでいる',
+                'imgCaption': '2.00 の実機画面。左が孵化器、右が恐竜研究所で、科学者が卵を中へ運んでいます。',
+                'tldrTitle': 'この記事のポイント',
+                'tldr': [
+                    '恐竜の卵は地面に置いただけでは孵化しません。まず恐竜研究所と孵化器（どちらも第3ステージで解放）を建て、科学者に卵を中へ運ばせます。',
+                    '科学者は最大4人、採用費は順に200、250、300、350G。卵を運べるのは科学者だけで、通常の仲間は触れません。孵化器は最初3スロット、600Gで6スロットに拡張できます。',
+                    '清掃・保温・保湿は孵化器が自動で行い、ケアが行き届いた卵は約3分（180秒）で孵化し、60Gの報酬が累計経済に加算されます。',
+                    '孵化後はギザギザの割れ口と種ごとの模様がある卵の殻が残り、割れ方は毎回違います。掃除してリサイクルするとさらに10G獲得できます。',
+                    '赤ちゃん恐竜は約35%の大きさで産まれ、さらに約3分で成体に。以降は「恐竜時代」の8種と同じように農場を歩き回ります。',
+                ],
+                'faqTitle': 'よくある質問',
+                'faq': [
+                    ('なぜ恐竜の卵を地面に置いても孵化しないの？', '卵は孵化器の中でしか孵化進度が進まないからです。地面に置いた卵はいくら待っても進度が0のままです。科学者を雇えば、両手で卵を持ち上げて孵化器の空きスロットへ運び、そこで初めてタイマーが始まります。'),
+                    ('恐竜の卵はどのくらいで孵りますか？', '孵化器の中に入りケアが行き届いていれば約3分（180秒）で孵化します。産まれた赤ちゃん恐竜が成体になるまでさらに約3分かかります。これは2.00で延長された時間です。'),
+                    ('科学者は何人まで雇えますか？費用は？', '最大4人で、採用費は順に200、250、300、350Gです。科学者は通常の仲間のベッドを使わず、恐竜の卵の運搬だけを担当します。通常の仲間は卵に触れません。'),
+                    ('孵化器には何個まで卵を入れられますか？', '最初は3スロットで、600Gかけて6スロットに拡張できます。孵化器は恐竜研究所と同じ第3ステージで解放されるので、2つ一緒に建てるのがおすすめです。'),
+                    ('清掃・保温・保湿は自分でする必要がありますか？', 'いいえ。卵が孵化器に入ると、清掃・保温・保湿の3つのケアはすべて自動で行われます。卵ごとに仲間を割り当てる必要はありません。'),
+                    ('孵化の報酬は？卵の殻はどうするの？', '孵化ごとに60Gの報酬が入り、累計経済に加算されて農場のステージ進行にもつながります。残った卵の殻は割れ口と種ごとの模様が毎回変わり、掃除するとさらに10Gになります。'),
+                    ('卵は成体の恐竜より安いですか？', 'はい。卵は成体価格の約60%ですが、孵化と成長に約6分かかり、施設も必要です。孵化体験と累計経済の報酬を重視するなら卵、手早く増やしたいなら成体購入が向いています。'),
+                ],
+                'sections': [
+                    ('s1', '手順1：まず研究所と孵化器を建てる', [
+                        '恐竜の孵化は一つの施設チェーンです。卵を買っただけでは始まりません。2.00で追加された「恐竜研究所」と「恐竜孵化器」はどちらも第3ステージで解放され、2つを一緒に建てるのが基本です。片方だけでは卵は孵化しません。',
+                        '流れは単純です。建造パネルで恐竜研究所と孵化器を配置します。研究所は科学者を迎える場所、孵化器は卵を入れる場所です。孵化器は最初3スロットで、一度に多く孵したいなら600Gで6スロットに拡張できます。卵を買う前に2つを完成させておきましょう。さもないと卵は地面に置いたままになります。',
+                    ]),
+                    ('s2', '手順2：科学者を雇う。卵を運べるのは彼らだけ', [
+                        '恐竜の卵は瞬時に配置できず、運んで設置する必要があります。そして運べるのは科学者だけです。恐竜研究所で採用し、最大4人まで、費用は順に200、250、300、350G。科学者は通常の仲間のベッドを使わず、仕事は恐竜の卵の運搬一筋で、通常の仲間は卵に触れません。',
+                        '科学者を雇ったら、卵を農場の好きな場所に置いてください。両手で持ち上げて孵化器の空きスロットへ運びます。空きがなければ外に置かず、研究所の中で待機します。孵化後は赤ちゃん恐竜を元の場所か近くの空き地へ運び、置いた後に数歩離れてから割れます。仕事がない科学者は研究所へ戻って休み、卵が出るとまた外へ来ます。',
+                    ]),
+                    ('s3', '手順3：自動ケアと約3分の孵化', [
+                        '卵は孵化器の中でしか孵化しません。これが2.00で最も重要なルールです。地面の卵は孵化進度が0のままで、どれだけ待っても変化しません。タイマーが始まるのは孵化器に入ってからです。',
+                        'ケアは清掃・保温・保湿の3種類。良い点は、これらを孵化器がすべて自動で行うことです。卵ごとにケアを割り当てる必要はありません。ケアが保たれた卵は約180秒（3分）で進度がいっぱいになり、赤ちゃん恐竜が産まれます。この時間は運搬とケアの様子が見えるよう、2.00で意図的に延長されました。',
+                    ]),
+                    ('s4', '手順4：成長と60Gの報酬', [
+                        '卵が孵るたびに60Gの報酬が入ります。この収入は累計経済に加算され、単発の入金だけでなく農場の次のステージ進行にもつながります。累計収益を伸ばしたいなら、孵化は安定した収入源です。',
+                        '産まれたばかりの赤ちゃん恐竜は約35%の大きさで、はっきり「幼体」と分かります。さらに約3分で成体になり、歩き方や行動は「恐竜時代」の成体と同じになります。自分で道を選んで歩き、木や建物を避け、腕竜は木の葉を食べに行き、翼竜は地図の外へ飛んでから戻ってきます。',
+                    ]),
+                    ('s5', '手順5：卵の殻は捨てない。リサイクルでさらに10G', [
+                        '割れた後には卵の殻が地面に残ります。これは2.00で意図的に作られたディテールです。殻にはギザギザの割れ口と、種ごとの模様があります。ティラノサウルスとアンキロサウルスでは斑点の色が違います。さらに割れ口の形・殻の高さ・破片は毎回変わるので、2つの卵から同じ殻は出ません。',
+                        '卵の殻は場所を占有せず、新しい配置の邪魔になりません。掃除するとさらに10G。卵と殻を合わせると1回の孵化で70Gになります。飾りとして残すのも良いでしょう。斑点のある殻が点在するだけで、恐竜を育てた場所らしくなります。',
+                    ]),
+                    ('s6', '8種の恐竜の卵価格', [
+                        '恐竜の卵は成体価格の約60%ですが、時間と施設チェーンが必要なので、安さは時間と引き換えです。成体価格と並べると：ヴェロキラプトル卵120G（成体200G）、パラサウロロフス卵140G（240G）、プテラノドン卵160G（260G）、トリケラトプス卵170G（290G）。',
+                        '少し高めの一群：ステゴサウルス卵190G（320G）、アンキロサウルス卵210G（350G）、ティラノサウルス卵250G（420G）、ブラキオサウルス卵310G（510G）。8種すべて初期のペット分類の卵ですが、孵化には研究所と孵化器が必要です。予算が限られていれば、まずヴェロキラプトル卵で一連の流れを体験し、その後ティラノサウルスやブラキオサウルスへ進みましょう。',
+                    ]),
+                ],
+                'relatedTitle': 'あわせて読む',
+                'related': [('/blog-dinosaur-age.html', '恐竜時代：8種の恐竜の育て方'), ('/guide.html', 'フィールド図鑑'), ('/blog.html', 'ブログに戻る')],
+                'galleryTitle': '実機画像', 'gallery': [{'src': '/assets/dinosaur-hatching-care.webp', 'alt': 'SUPUZZ ガーデンの実機画像。孵化器のそばに2人の科学者が立ち、片方が恐竜の卵を両手で運んでいる。傍らには卵が並んでいる', 'caption': '科学者が卵を両手で孵化器へ運びます。地面には運ばれるのを待つ卵が並んでいます。'}], 'start': '恐竜研究所と孵化器を建て、科学者を雇って最初の卵を置きましょう。',
+                'play': 'ブラウザで遊ぶ', 'back': 'ブログに戻る',
+            },
+        },
+    },
     {'slug': 'dinosaur-age', 'date': '2026-12-15', 'image': '/assets/dinosaur-age-cover.jpg', 'paths': {'zh': 'zh-CN/blog-dinosaur-age.html', 'en': 'blog-dinosaur-age.html', 'ja': 'ja/blog-dinosaur-age.html'}, 'copy': {'zh': {'title': '恐龙时代来了：8 种恐龙伙伴怎么养 | SUPUZZ 田园', 'desc': '恐龙时代登陆 SUPUZZ 田园：霸王龙、三角龙、腕龙、剑龙、迅猛龙、甲龙、副栉龙、翼龙共 8 种史前伙伴。本文实机拆解每种恐龙的体型、走路速度与觅食动作，讲清放置位置、自由游走与翼龙跨地图飞行。现在恐龙是装饰宠物，经济模型后续加入。免费网页农场游戏。', 'keywords': '恐龙时代,恐龙农场游戏,养恐龙,网页种田游戏,霸王龙,腕龙,翼龙,三角龙,迅猛龙,史前宠物,农场游戏攻略,SUPUZZ 田园', 'section': '玩法介绍', 'h1': '恐龙时代来了：8 种恐龙伙伴怎么养', 'eyebrow': 'SUPUZZ GARDEN · 博客 / 玩法介绍', 'intro': '宠物栏里新开了「恐龙时代」分组，八种史前伙伴一次住进农场。它们不是站在原地摆好看的模型：每一种都有自己的体型和步速，会在田埂间散步，腕龙走到树边抬头吃叶子，翼龙飞出地图再绕回来。这篇用实机画面讲清它们怎么活动、放在哪里合适，以及现在能玩到什么。', 'cardTitle': '恐龙时代来了：8 种恐龙伙伴怎么养', 'cardDesc': '八种恐龙住进农场：谁走得最慢、谁跑得最快、谁能飞出地图。附实机截图，讲清放置与游走。', 'toc': '这篇聊什么', 'imgAlt': 'SUPUZZ 田园农场实机截图，南瓜田旁有霸王龙、三角龙、腕龙与绿恐龙在散步', 'imgCaption': '实机画面：八种恐龙就在这片农场里自由活动，田埂和水边都能走。', 'tldrTitle': '要点速览', 'tldr': ['宠物栏新增「恐龙时代」分组，共 8 种：霸王龙、三角龙、腕龙、剑龙、迅猛龙、甲龙、副栉龙、翼龙，造价 130～340 G，开局就能买。', '体型与步速按物种区分：腕龙最大最慢，迅猛龙最小最快；同种之间还有随机的大小差异，不会一眼看去全是复制品。', '恐龙会自己找路散步，能走过农田，绕开树和建筑；腕龙会走到树边觅食，翼龙在已开拓地块间巡航，还会飞出边界一圈再回来。', '目前恐龙是装饰性伙伴，不产出金币；经济模型计划在后续版本加入，先把牧场的位置留好。'], 'faqTitle': '常见问题', 'faq': [('恐龙现在能产金币吗？', '暂时不能。当前版本恐龙是装饰性伙伴，主要用来让农场更有生气；经济模型会在后续版本加入，届时本页会更新为完整攻略。'), ('八种恐龙分别要多少钱？', '迅猛龙 130 G、副栉龙 160 G、翼龙 170 G、三角龙 190 G、剑龙 210 G、甲龙 230 G、霸王龙 280 G、腕龙 340 G，都属于开局可解锁的宠物。'), ('恐龙会踩坏庄稼吗？', '不会。恐龙散步时可以走过农田，但不会收获或破坏作物；它们会绕开农舍、栅篱和树木。'), ('为什么我的恐龙看起来卡住不动？', '大型恐龙转向很慢，比如腕龙每秒只转一点点，看起来像停着，其实是在慢慢调整方向。给它几秒就会继续走；如果贴在树边，通常是它在觅食。'), ('翼龙要放在哪里？', '翼龙在空中飞，已开拓土地的任意位置都能放——田里、水面、屋顶上方都行。放下后它会在地块之间巡航，还会飞出开拓边界再折返。'), ('恐龙之间会互相碰撞吗？', '不会。恐龙之间不检查碰撞，所以不会挤在一起发抖；它们仍会避开树、建筑等地形障碍。')], 'sections': [('s1', '八种恐龙，一次住进农场', ['更新后在建造面板的宠物栏里找到「恐龙时代」分组，八种史前伙伴按价格和体型排开：迅猛龙 130 G、副栉龙 160 G、翼龙 170 G、三角龙 190 G、剑龙 210 G、甲龙 230 G、霸王龙 280 G、腕龙 340 G。都是开局可解锁的宠物，不用先攒等级。', '造型各有识别点：霸王龙是侏罗纪的霸主，迈着沉重步子巡视；三角龙头戴三只角和宽大颈盾；腕龙伸长脖子就能吃到树冠；剑龙背着两排骨板、尾尖带四根长刺；迅猛龙后肢藏着镰刀爪；甲龙披着骨甲、尾巴末端是骨锤；副栉龙头顶伸出一根向后弯的长管状头冠；翼龙张开双翼在农场上空盘旋。']), ('s2', '体型与步速：一眼就能分出谁是谁', ['恐龙的动作和位移是配对的：腕龙体型最大、转身最慢，走起来沉稳；霸王龙步子重、巡视范围大；迅猛龙个头最小，却是跑得最快的一只，轻轻一晃就穿过田埂。甲龙、剑龙低矮笨重，副栉龙不紧不慢。', '同种恐龙也不会长得一模一样。每只的体型按存档种子取一个固定倍率，有的偏大有的偏小，但同一只每次读档都保持原来的大小——既不会满场复制品，也不会读一次档换一个样。']), ('s3', '会自己找路的散步伙伴', ['恐龙放下后不是雕塑。它们会按自己的习性在农场里自由走动，沿弧线转弯，遇到树、建筑和栅篱会提前绕开，也能直接走过农田而不破坏庄稼。大型恐龙转身慢是正常的：腕龙每秒只转很小的角度，看着像定住，其实是在慢慢掉头。', '腕龙还会走到附近的树边抬头觅食，这是它独有的动作。其他恐龙按各自的步速巡视自己的地盘，彼此不再因为碰撞挤成一团发抖——想拍一张安静的牧场合影，比过去容易多了。']), ('s4', '翼龙：飞出地图再绕回来', ['翼龙是八种里唯一在空中活动的。建造时只要落在已开拓土地上，田里、水面、建筑上方都能放，不受地面占位限制。', '它会在你拥有的地块之间巡航，还会往开拓边界外再飞一圈才折返——所以镜头拉远时，能看到它从地图边缘飞出去，过一会儿又从另一侧回来。想去看看别的地块长什么样，跟着翼龙的飞行方向就行。']), ('s5', '现在能玩到什么，之后会加什么', ['说清楚边界：目前恐龙是装饰性伙伴，不参与金币结算。它们的价值在于让农场动起来——有大型恐龙慢慢走过田埂，有迅猛龙窜过菜地，有翼龙从天边绕回来。', '经济模型计划在后续版本加入。现在可以先按牧场的思路留出空间：把恐龙放在田边、水边和树旁，等产出系统上线时，布局不用推倒重来。本页会在更新后同步补上收益规则。']), ('s6', '布置上的几个小建议', ['大型恐龙给足转身空间，别塞在农舍和栅篱的夹角里；腕龙靠近树木，它觅食时会自己走过去。迅猛龙放在开阔处，跑起来的样子最好看。', '搭配同版本新增的可弯栅篱围出一片史前牧场：在装饰分类里按住拖动就能连续铺设，相邻的栅篱自动接成直线、拐角、三通和十字，拐角只占一格。翼龙则随意放在地块中间，让它承担「巡逻天际线」的角色。'])], 'relatedTitle': '继续读', 'related': [('/guide.html', '田园图鉴'), ('/blog.html', '返回博客'), ('/', '回到首页')], 'start': '打开宠物栏的「恐龙时代」，先领一只迅猛龙看看它跑起来。', 'play': '打开网页版', 'back': '返回博客', 'galleryTitle': '实机画面', 'gallery': [{'src': '/assets/dinosaur-age-herd.jpg', 'alt': 'SUPUZZ 田园实机截图，绿色恐龙群在水边与树旁散步', 'caption': '水边和树旁是恐龙最爱走的两条路线，同种恐龙会自然地走成一串。'}, {'src': '/assets/dinosaur-age-fence.jpg', 'alt': 'SUPUZZ 田园实机截图，农田旁的可弯栅篱与恐龙群', 'caption': '同版本新增的可弯栅篱，沿田边拖出一段史前牧场。'}]}, 'en': {'title': 'The Age of Dinosaurs: How to Raise 8 Prehistoric Companions | SUPUZZ Garden', 'desc': 'The Age of Dinosaurs is live in SUPUZZ Garden: T. rex, Triceratops, Brachiosaurus, Stegosaurus, Velociraptor, Ankylosaurus, Parasaurolophus and Pteranodon. This guide covers each dinosaur’s size, walking speed and grazing behaviour, where to place them, free roaming and how pteranodons fly beyond the map. Dinosaurs are decorative pets for now; an economy model is planned. Free browser farming game.', 'keywords': 'dinosaur farming game,raise dinosaurs,free browser farming,age of dinosaurs,T rex,brachiosaurus,pteranodon,triceratops,velociraptor,prehistoric pets,farming game guide,SUPUZZ Garden', 'section': 'Gameplay', 'h1': 'The Age of Dinosaurs: how to raise 8 prehistoric companions', 'eyebrow': 'SUPUZZ GARDEN · Blog / Gameplay', 'intro': 'A new Dinosaurs group has opened in the pet palette, and eight prehistoric companions have moved into the farm at once. They are not static models: each has its own size and walking speed, they stroll between the field rows, Brachiosaurus walks to a tree to graze, and Pteranodon flies out past the map before circling back. This guide uses real in-game screenshots to show how they move, where to place them, and what you can do with them today.', 'cardTitle': 'The Age of Dinosaurs: how to raise 8 prehistoric companions', 'cardDesc': 'Eight dinosaurs move into the farm: which walks slowest, which runs fastest, which flies off the map. In-game screenshots and placement tips included.', 'toc': 'In this article', 'imgAlt': 'In-game screenshot of SUPUZZ Garden with T. rex, Triceratops, Brachiosaurus and green dinosaurs strolling beside a pumpkin field', 'imgCaption': 'In-game view: all eight dinosaurs roam this farm freely, across field paths and along the water.', 'tldrTitle': 'Key takeaways', 'tldr': ['A new Dinosaurs group adds eight pets: T. rex, Triceratops, Brachiosaurus, Stegosaurus, Velociraptor, Ankylosaurus, Parasaurolophus and Pteranodon, costing 130–340 G and available from the start.', 'Size and speed are matched to the species: Brachiosaurus is the largest and slowest, Velociraptor the smallest and fastest. Individuals also vary in size, so a herd never looks cloned.', 'Dinosaurs find their own way around, walk across fields, avoid trees and buildings, and turn in gentle arcs. Brachiosaurus grazes at trees; Pteranodon cruises between owned plots and flies one ring beyond the border before returning.', 'Dinosaurs are decorative companions right now and earn no coins. An economy model is planned for a later update — leave room in your farm for one.'], 'faqTitle': 'Frequently asked questions', 'faq': [('Do dinosaurs earn coins yet?', 'Not yet. In the current version dinosaurs are decorative companions that make the farm feel alive. An economy model is planned for a later update, and this page will be updated into a full guide when it arrives.'), ('How much do the eight dinosaurs cost?', 'Velociraptor 130 G, Parasaurolophus 160 G, Pteranodon 170 G, Triceratops 190 G, Stegosaurus 210 G, Ankylosaurus 230 G, T. rex 280 G and Brachiosaurus 340 G. All are unlocked from the start.'), ('Do dinosaurs damage crops?', 'No. They can walk across fields without harvesting or destroying crops, and they steer around farmhouses, fences and trees.'), ('Why does my dinosaur look stuck?', 'Large dinosaurs turn very slowly — Brachiosaurus rotates only a little each second, so it can look stopped while it is slowly changing direction. Give it a few seconds. If it is beside a tree, it is probably grazing.'), ('Where should I place a Pteranodon?', 'Pteranodons fly, so any spot on owned land works — fields, water or above a building. Once placed they cruise between your plots and fly out past the opened boundary before turning back.'), ('Do dinosaurs collide with each other?', 'No. Dinosaurs do not check collisions against one another, so a group never jitters when crowded. They still avoid terrain obstacles such as trees and buildings.')], 'sections': [('s1', 'Eight dinosaurs move in at once', ['Open the new Dinosaurs group in the pet section of the build panel. It lines up eight prehistoric companions by price and size: Velociraptor 130 G, Parasaurolophus 160 G, Pteranodon 170 G, Triceratops 190 G, Stegosaurus 210 G, Ankylosaurus 230 G, T. rex 280 G and Brachiosaurus 340 G. All are available from the first day, with no level gate.', 'Each has a clear silhouette. T. rex patrols with heavy steps; Triceratops carries three horns and a wide frill; Brachiosaurus stretches its neck to the treetops; Stegosaurus wears two rows of plates and four tail spikes; Velociraptor hides sickle claws on its hind feet; Ankylosaurus is armoured with a bone club at the tail; Parasaurolophus sports a long backward-curving crest; Pteranodon glides above the farm on spread wings.']), ('s2', 'Size and pace: easy to tell apart', ['Motion is matched to body size. Brachiosaurus is the largest and slowest, moving with weight; T. rex takes heavy, deliberate steps over a wide patrol area; Velociraptor is the smallest and by far the quickest, darting across a field path in a blink. Ankylosaurus and Stegosaurus are low and bulky, while Parasaurolophus keeps an unhurried pace.', 'Same-species dinosaurs are not identical either. Each individual gets a fixed scale factor from the save seed, so some are a little larger and some smaller — but the same individual keeps its size on every reload. You get a varied herd without a size that flickers between sessions.']), ('s3', 'Companions that find their own way', ['Once placed, dinosaurs are not statues. They stroll around the farm according to their own habits, turn in gentle arcs, steer around trees, buildings and fences in advance, and can walk straight across fields without damaging crops. Slow turns on big dinosaurs are normal: Brachiosaurus rotates only a tiny angle per second and can look stationary while it is gradually changing heading.', 'Brachiosaurus also walks to a nearby tree and raises its head to graze — a behaviour unique to it. The rest patrol their own patch at their own pace, and they no longer crowd into a jittering pile trying to avoid each other, which makes a quiet herd photo much easier to get.']), ('s4', 'Pteranodon: fly out, then circle back', ['Pteranodon is the only one of the eight that lives in the air. When building, any spot on owned land works — a field, the water, or above a building — because it ignores ground occupancy.', 'It cruises between the plots you own, then flies one extra ring beyond the opened border before turning back. Zoom out and you can watch it leave the map edge and return from the other side a while later. To get a sense of a neighbouring plot, just follow the direction the pteranodon flies.']), ('s5', 'What is here now, and what comes next', ['To be clear: dinosaurs are decorative companions today and do not take part in coin settlement. Their value is motion — a big dinosaur crossing the field paths, a velociraptor darting through the vegetables, a pteranodon circling in from the horizon.', 'An economy model is planned for a later update. In the meantime, lay out your farm like a ranch: put dinosaurs near fields, water and trees so that when production arrives you will not have to rebuild. This page will be updated with the earnings rules when it ships.']), ('s6', 'A few layout tips', ['Give large dinosaurs room to turn instead of tucking them into a corner between a farmhouse and a fence; put Brachiosaurus near trees so it can walk over to graze. Place Velociraptor in the open — that is where its running reads best.', 'Use the new bendable fence from the same update to mark out a prehistoric paddock: pick it in Decor and drag to lay a continuous run. Neighbouring sections join into straight lines, corners, T-junctions and crossings, with a corner taking a single square. Put Pteranodon anywhere in the middle of your plots and let it patrol the skyline.'])], 'relatedTitle': 'Keep reading', 'related': [('/guide.html', 'Field guide'), ('/blog.html', 'Back to the blog'), ('/', 'Back to home')], 'start': 'Open the Dinosaurs group in the pet palette and adopt a Velociraptor to watch it run.', 'play': 'Play in browser', 'back': 'Back to blog', 'galleryTitle': 'In-game screenshots', 'gallery': [{'src': '/assets/dinosaur-age-herd.jpg', 'alt': 'In-game screenshot of green dinosaurs walking beside water and trees in SUPUZZ Garden', 'caption': 'Water edges and tree lines are the two routes dinosaurs favour; same-species individuals naturally walk in a line.'}, {'src': '/assets/dinosaur-age-fence.jpg', 'alt': 'In-game screenshot of bendable fences beside a field with a dinosaur herd in SUPUZZ Garden', 'caption': 'The bendable fence added in the same update lays out a prehistoric paddock along the field edge.'}]}, 'ja': {'title': '恐竜時代がやってきた：8 種の恐竜の育て方 | SUPUZZ ガーデン', 'desc': 'SUPUZZ ガーデンに「恐竜時代」が登場。ティラノサウルス、トリケラトプス、ブラキオサウルス、ステゴサウルス、ヴェロキラプトル、アンキロサウルス、パラサウロロフス、プテラノドンの 8 種を実機画像で紹介。体型や歩く速さ、採食、配置場所、自由な散歩、翼竜のマップ外飛行まで解説。現在は装飾ペットで、経済モデルは今後追加予定。無料ブラウザ農場ゲーム。', 'keywords': '恐竜時代,恐竜 農場ゲーム,恐竜を育てる,ブラウザ農場ゲーム,ティラノサウルス,ブラキオサウルス,プテラノドン,トリケラトプス,ヴェロキラプトル,古代ペット,農場ゲーム攻略,SUPUZZ ガーデン', 'section': '遊び方', 'h1': '恐竜時代がやってきた：8 種の恐竜の育て方', 'eyebrow': 'SUPUZZ GARDEN · ブログ / 遊び方', 'intro': 'ペット欄に「恐竜時代」が増え、8 種の古代生物が一気に農場へやってきました。置きっぱなしの模型ではありません。それぞれ体格と歩く速さが違い、畝の間を散歩し、ブラキオサウルスは木のそばへ行って葉を食べ、プテラノドンはマップの外まで飛んで戻ってきます。この記事では実機の画像を使って、どう動くのか、どこに置くとよいのか、今何ができるのかをまとめます。', 'cardTitle': '恐竜時代がやってきた：8 種の恐竜の育て方', 'cardDesc': '8 種の恐竜が農場へ。いちばん遅いのは誰で、いちばん速いのは誰、マップの外へ飛ぶのは誰？実機画像つきで解説。', 'toc': 'この記事でわかること', 'imgAlt': 'SUPUZZ ガーデンの実機画像。かぼちゃ畑のそばをティラノサウルス、トリケラトプス、ブラキオサウルス、緑の恐竜が散歩している', 'imgCaption': '実機画面：8 種の恐竜がこの農場を自由に歩き回ります。畑の畝や水辺も通ります。', 'tldrTitle': '要点早見', 'tldr': ['ペット欄に「恐竜時代」が追加。ティラノサウルス、トリケラトプス、ブラキオサウルス、ステゴサウルス、ヴェロキラプトル、アンキロサウルス、パラサウロロフス、プテラノドンの 8 種。価格は 130〜340 G で、最初から購入できます。', '体格と歩く速さは種ごとに違います。ブラキオサウルスが最大で最遅、ヴェロキラプトルが最小で最速。同種でも個体によって大きさが違い、同じ個体はセーブごとに同じ大きさを保ちます。', '恐竜は自分で道を選んで散歩し、畑を歩いて渡り、木や建物を避けます。ブラキオサウルスは木のそばで採食し、プテラノドンは開拓地の間を巡航して境界の外まで飛んで戻ります。', '現在の恐竜は装飾的なペットで、コインは生みません。経済モデルは今後のアップデートで追加予定です。牧場のスペースを先に確保しておきましょう。'], 'faqTitle': 'よくある質問', 'faq': [('恐竜はコインを生みますか？', 'まだ生みません。現在のバージョンでは恐竜は農場に活気を加える装飾ペットです。経済モデルは今後のアップデートで追加予定で、実装時にこのページを完全な攻略に更新します。'), ('8 種の恐竜の値段は？', 'ヴェロキラプトル 130 G、パラサウロロフス 160 G、プテラノドン 170 G、トリケラトプス 190 G、ステゴサウルス 210 G、アンキロサウルス 230 G、ティラノサウルス 280 G、ブラキオサウルス 340 G。すべて最初から解放されています。'), ('恐竜は作物を踏み荒らしますか？', 'いいえ。畑を歩いて渡っても作物を収穫したり壊したりしません。農家、柵、木は事前に避けて通ります。'), ('恐竜が動かないように見えるのはなぜ？', '大型の恐竜はとてもゆっくり向きを変えます。ブラキオサウルスは 1 秒にほんの少ししか回らないため、止まって見えても実際は向きを変えている最中です。数秒待ってみてください。木のそばなら採食している可能性が高いです。'), ('プテラノドンはどこに置けますか？', '空を飛ぶので、開拓済みの土地ならどこでも置けます。畑、水面、建物の上でも構いません。置くと開拓地の間を行き来し、境界の外まで飛んでから引き返します。'), ('恐竜同士はぶつかりますか？', 'ぶつかりません。恐竜同士は衝突判定を行わないため、集まっても震えたりしません。木や建物などの地形障害は避け続けます。')], 'sections': [('s1', '8 種の恐竜が一気に農場へ', ['建造パネルのペット欄にある新しい「恐竜時代」グループを開くと、価格と体格順に 8 種が並びます。ヴェロキラプトル 130 G、パラサウロロフス 160 G、プテラノドン 170 G、トリケラトプス 190 G、ステゴサウルス 210 G、アンキロサウルス 230 G、ティラノサウルス 280 G、ブラキオサウルス 340 G。すべて初日から購入でき、レベル制限はありません。', '姿つきもはっきり違います。ティラノサウルスは重い足取りで見回り、トリケラトプスは三本の角と広い襟、ブラキオサウルスは木のてっぺんに届く首、ステゴサウルスは二列の板と四本の尾のとげ、ヴェロキラプトルは後ろ足にかぎ爪、アンキロサウルスは骨の鎧と尾のハンマー、パラサウロロフスは後ろに反った長い冠、プテラノドンは広げた翼で農場の上を滑空します。']), ('s2', '体格と歩み：ひと目で見分けられる', ['動きは体格に合わせて作られています。ブラキオサウルスは最大で最も遅く、重々しく歩きます。ティラノサウルスは重い一歩で広い範囲を見回り、ヴェロキラプトルは最小ながらずっと速く、畝の間を一瞬で駆け抜けます。アンキロサウルスとステゴサウルスは低くどっしり、パラサウロロフスはマイペースに歩きます。', '同种の恐竜も完全に同じではありません。個体ごとにセーブのシードから固定の倍率が決まり、少し大きい個体、少し小さい個体が混ざります。ただし同じ個体は読み込み直しても同じ大きさのまま。群れに変化がありつつ、セーブごとに大きさが変わることはありません。']), ('s3', '自分で道を選ぶ散歩仲間', ['置いた恐竜は置物ではありません。それぞれの習性で農場を歩き、滑らかな弧で向きを変え、木や建物、柵を前もって避け、畑をまっすぐ歩いて渡っても作物を傷つけません。大型恐竜の旋回が遅いのは仕様です。ブラキオサウルスは 1 秒にごく小さな角度しか回らず、止まって見えても実はゆっくり向きを変えているところです。', 'ブラキオサウルスは近くの木まで歩いて頭を上げて食べる動作をします。ほかの恐竜も自分のペースで縄張りを巡回し、互いに避け合って震えることもなくなりました。静かな群れの写真が以前よりずっと撮りやすくなっています。']), ('s4', 'プテラノドン：マップの外へ飛んで戻る', ['プテラノドンは 8 種の中で唯一空を飛びます。建造時は開拓済みの土地ならどこでも置けます。畑でも水面でも建物の上でも構いません。地面の占有判定を受けないためです。', '持っている区画の間を巡航し、さらに開拓境界の外に 1 周多く飛んでから戻ってきます。ズームを引くと、マップの縁から出て行って、しばらくして反対側から戻ってくるのが見えます。隣の区画がどんな様子か知りたいときは、プテラノドンの飛ぶ方向について行くのが早いです。']), ('s5', '今できること、これから加わること', ['はっきりさせておくと、恐竜は現在装飾的な仲間で、コインの計算には参加しません。価値は動きそのものです。大きな恐竜が畝を横切り、ヴェロキラプトルが野菜の間を駆け、プテラノドンが地平線の向こうから旋回して戻ってきます。', '経済モデルは今後のアップデートで追加予定です。そのときに配置を組み直さなくて済むよう、今のうちに牧場のような余白を作っておきましょう。恐竜を畑の端、水辺、木のそばに置いておくのがおすすめです。実装時にはこのページに収益ルールを追記します。']), ('s6', '配置のちょっとしたコツ', ['大型恐竜には向きを変える余裕を。農家と柵の角に押し込まないでください。ブラキオサウルスは木の近くに置くと、自分で歩いて採食に行きます。ヴェロキラプトルは開けた場所が走り映えします。', '同じアップデートで追加された曲がる柵で史前の牧場を囲むのもいいでしょう。装飾カテゴリで選んでドラッグすると連続して敷け、隣り合う柵は直線・角・T 字・十字に自動でつながります。角は 1 マスだけ使用します。プテラノドンは区画の真ん中に置いて、空の見回り役にするのがおすすめです。'])], 'relatedTitle': 'あわせて読む', 'related': [('/guide.html', 'フィールド図鑑'), ('/blog.html', 'ブログに戻る'), ('/', 'ホームへ戻る')], 'start': 'ペット欄の「恐竜時代」を開いて、まずはヴェロキラプトルを迎えて走りを見てください。', 'play': 'ブラウザで遊ぶ', 'back': 'ブログに戻る', 'galleryTitle': '実機画像', 'gallery': [{'src': '/assets/dinosaur-age-herd.jpg', 'alt': 'SUPUZZ ガーデンの実機画像。水辺と木のそばを緑の恐竜の群れが歩いている', 'caption': '水辺と木のそばは恐竜がよく通る 2 本のルート。同種は自然に一列に並んで歩きます。'}, {'src': '/assets/dinosaur-age-fence.jpg', 'alt': 'SUPUZZ ガーデンの実機画像。畑のそばの曲がる柵と恐竜の群れ', 'caption': '同じアップデートで追加された曲がる柵で、畑の縁に史前の牧場を区切りました。'}]}}},
     {
         'slug': 'crab-secret',

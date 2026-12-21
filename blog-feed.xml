@@ -5,9 +5,42 @@
   <id>https://game.supuzz.com/blog-feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://game.supuzz.com/blog-feed.xml"/>
   <link rel="alternate" type="text/html" hreflang="en" href="https://game.supuzz.com/blog.html"/>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <author><name>SUPUZZ</name><uri>https://game.supuzz.com/</uri></author>
   <rights>© 2026 SUPUZZ</rights>
+  <entry xml:lang="zh-CN">
+    <title>恐龙蛋怎么孵化：从研究院到破壳的完整流程</title>
+    <id>https://game.supuzz.com/zh-CN/blog-dinosaur-hatching.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-dinosaur-hatching.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-hatching.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-hatching.html" hreflang="ja"/>
+    <published>2026-12-21T00:00:00Z</published>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary type="text">恐龙蛋放进孵化器才会孵化。这篇讲清 SUPUZZ 田园 2.00 恐龙研究院的完整孵化流程：建研究院与孵化器、雇科学家搬蛋、清洁保温保湿照料、3 分钟破壳与 60 G 奖励、蛋壳回收，以及 8 种恐龙蛋价格。免费网页农场游戏。</summary>
+    <category term="玩法攻略"/>
+  </entry>
+  <entry xml:lang="en">
+    <title>How to hatch dinosaur eggs: from the research institute to the shell</title>
+    <id>https://game.supuzz.com/blog-dinosaur-hatching.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-hatching.html" hreflang="en"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-dinosaur-hatching.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-hatching.html" hreflang="ja"/>
+    <published>2026-12-21T00:00:00Z</published>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary type="text">How to hatch dinosaur eggs in SUPUZZ Garden: build the Dinosaur Research Institute and incubator, hire scientists to carry eggs, and let automatic cleaning, warming and moisturizing do the rest. Eggs hatch in about 3 minutes for a 60 G reward, with recyclable eggshells and 8 egg prices explained.</summary>
+    <category term="Gameplay guide"/>
+  </entry>
+  <entry xml:lang="ja">
+    <title>恐竜の卵の孵化方法：研究所から孵化まで完全ガイド</title>
+    <id>https://game.supuzz.com/ja/blog-dinosaur-hatching.html</id>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/ja/blog-dinosaur-hatching.html" hreflang="ja"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/zh-CN/blog-dinosaur-hatching.html" hreflang="zh-CN"/>
+    <link rel="alternate" type="text/html" href="https://game.supuzz.com/blog-dinosaur-hatching.html" hreflang="en"/>
+    <published>2026-12-21T00:00:00Z</published>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary type="text">SUPUZZ ガーデンで恐竜の卵を孵化させる方法。恐竜研究所と孵化器を建て、科学者に卵を運ばせ、清掃・保温・保湿は自動で完了。約3分で孵化して60G報酬、卵の殻はリサイクル可能。8種の卵価格も解説する無料ブラウザ農場ゲーム。</summary>
+    <category term="ゲーム攻略"/>
+  </entry>
   <entry xml:lang="zh-CN">
     <title>恐龙时代来了：8 种恐龙伙伴怎么养</title>
     <id>https://game.supuzz.com/zh-CN/blog-dinosaur-age.html</id>
