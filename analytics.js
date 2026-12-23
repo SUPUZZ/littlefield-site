@@ -4,8 +4,16 @@
   // 只让第一份生效，避免 PV 与时长被重复上报。
   if (window.__littlefieldAnalyticsLoaded) return;
   window.__littlefieldAnalyticsLoaded = true;
-  // .com 是 GitHub Pages 上的纯静态镜像，接口在 .cn；.cn 自身仍走同源，避免多余预检。
-  const apiOrigin = location.hostname === 'game.supuzz.cn' ? '' : 'https://game.supuzz.cn';
+  // 生产落地页（.com）把统计送到生产游戏域；生产游戏自身走同源。
+  // 本地和其它测试域名只能走测试后台（默认本机 8080），绝不能回退到生产接口。
+  const host = location.hostname;
+  const localHost = host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]';
+  const testApi = String(window.__LF_TEST_API__ || document.querySelector('meta[name="game-test-api"]')?.content || '').replace(/\/+$/, '');
+  const apiOrigin = host === 'game.supuzz.com'
+    ? 'https://game.supuzz.cn'
+    : host === 'game.supuzz.cn'
+      ? ''
+      : (localHost ? (testApi || 'http://127.0.0.1:8080') : testApi);
   const endpoint = apiOrigin + '/api';
   const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
   const validUuid = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value || '');
@@ -17,6 +25,7 @@
     if (!validUuid(visitorId)) { visitorId = uuid(); localStorage.setItem('littlefield_visitor', visitorId); }
   } catch { visitorId = uuid(); }
   const params = new URLSearchParams(location.search);
+  if ((host === 'game.supuzz.com' || host === 'game.supuzz.cn') && (params.has('coins') || params.has('test'))) return;
   const trim = value => typeof value === 'string' ? value.slice(0, 120) : '';
   let attribution = {};
   try { attribution = JSON.parse(sessionStorage.getItem('littlefield_attribution') || '{}') || {}; } catch {}
