@@ -1224,7 +1224,7 @@ def render_article(cfg, key, art):
     )
     if gallery:
         gallery = f'      <section class="story-gallery-wrap"><h2>{esc(d.get("galleryTitle", ""))}</h2>\n{gallery}\n      </section>\n'
-    # 可选正文视频：YouTube 嵌入，插在配图之后、FAQ 之前，三语共用同一视频。
+    # 可选正文视频：YouTube 嵌入，放在封面图之前（标题之后），三语共用同一视频。
     video = art.get('video')
     video_html = (
         f'      <figure class="story-video"><div class="story-video-frame">'
@@ -1245,11 +1245,11 @@ def render_article(cfg, key, art):
     <nav class="breadcrumbs" aria-label="{cfg['breadcrumb']}">{crumb}</nav>
     <article>
       <header class="story-heading"><p class="eyebrow">{esc(d['eyebrow'])}</p><h1>{esc(d['h1'])}</h1><p class="story-intro">{esc(d['intro'])}</p><p class="story-dates">{published}</p></header>
-      <figure class="story-cover"><img src="{art['image']}" alt="{esc(d['imgAlt'])}" width="1200" height="630" decoding="async"><figcaption>{esc(d['imgCaption'])}</figcaption></figure>
+{video_html}      <figure class="story-cover"><img src="{art['image']}" alt="{esc(d['imgAlt'])}" width="1200" height="630" decoding="async"><figcaption>{esc(d['imgCaption'])}</figcaption></figure>
       <nav class="story-toc" aria-label="{esc(d['toc'])}"><strong>{esc(d['toc'])}</strong><ol>{toc}</ol></nav>
       <section class="story-takeaways" aria-label="{esc(d['tldrTitle'])}"><h2>{esc(d['tldrTitle'])}</h2><ul>{tldr}</ul></section>
 {sections}
-{gallery}{video_html}      <section class="story-faq" aria-label="{esc(d['faqTitle'])}"><h2>{esc(d['faqTitle'])}</h2>{faq}</section>
+{gallery}      <section class="story-faq" aria-label="{esc(d['faqTitle'])}"><h2>{esc(d['faqTitle'])}</h2>{faq}</section>
     </article>
     <aside class="story-related" aria-label="{esc(d['relatedTitle'])}"><h2>{esc(d['relatedTitle'])}</h2><ul>{related}</ul></aside>
     <div class="story-start"><p>{esc(d['start'])}</p><a class="button primary" href="https://game.supuzz.cn/play/?lang={play_lang}" data-game-event="web_launch" aria-disabled="true" tabindex="-1">{esc(d['play'])} ↗</a><a class="button secondary" href="{cfg['blogPath']}">{esc(d['back'])}</a></div>
