@@ -91,6 +91,7 @@ ARTICLES = [
         'slug': 'dinosaur-hatching',
         'date': '2026-12-21',
         'image': '/assets/dinosaur-hatching-cover.webp',
+        'video': {'id': 'A_jRBvLEaxM', 'title': 'Build your own miniature farm world in SUPUZZ Garden!'},
         'paths': {'zh': 'zh-CN/blog-dinosaur-hatching.html', 'en': 'blog-dinosaur-hatching.html', 'ja': 'ja/blog-dinosaur-hatching.html'},
         'copy': {
             'zh': {
@@ -1223,6 +1224,15 @@ def render_article(cfg, key, art):
     )
     if gallery:
         gallery = f'      <section class="story-gallery-wrap"><h2>{esc(d.get("galleryTitle", ""))}</h2>\n{gallery}\n      </section>\n'
+    # 可选正文视频：YouTube 嵌入，插在配图之后、FAQ 之前，三语共用同一视频。
+    video = art.get('video')
+    video_html = (
+        f'      <figure class="story-video"><div class="story-video-frame">'
+        f'<iframe src="https://www.youtube.com/embed/{esc(video["id"])}" title="{esc(video["title"])}" '
+        f'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>\n'
+        if video else ''
+    )
     tldr = ''.join(f'<li>{esc(t)}</li>' for t in d['tldr'])
     faq = ''.join(f'<div class="story-faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in d['faq'])
     related = ''.join(f'<li><a href="{u}">{esc(t)} →</a></li>' for u, t in localize_related(key, d['related']))
@@ -1239,7 +1249,7 @@ def render_article(cfg, key, art):
       <nav class="story-toc" aria-label="{esc(d['toc'])}"><strong>{esc(d['toc'])}</strong><ol>{toc}</ol></nav>
       <section class="story-takeaways" aria-label="{esc(d['tldrTitle'])}"><h2>{esc(d['tldrTitle'])}</h2><ul>{tldr}</ul></section>
 {sections}
-{gallery}      <section class="story-faq" aria-label="{esc(d['faqTitle'])}"><h2>{esc(d['faqTitle'])}</h2>{faq}</section>
+{gallery}{video_html}      <section class="story-faq" aria-label="{esc(d['faqTitle'])}"><h2>{esc(d['faqTitle'])}</h2>{faq}</section>
     </article>
     <aside class="story-related" aria-label="{esc(d['relatedTitle'])}"><h2>{esc(d['relatedTitle'])}</h2><ul>{related}</ul></aside>
     <div class="story-start"><p>{esc(d['start'])}</p><a class="button primary" href="https://game.supuzz.cn/play/?lang={play_lang}" data-game-event="web_launch" aria-disabled="true" tabindex="-1">{esc(d['play'])} ↗</a><a class="button secondary" href="{cfg['blogPath']}">{esc(d['back'])}</a></div>
