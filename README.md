@@ -116,6 +116,15 @@ push 到 `main` 触发 `.github/workflows/deploy.yml`：链接自检 → `script
 
 首次使用要在仓库 Settings → Pages 把 **Source 设为 GitHub Actions**。没启用时工作流不会报错，只在日志里提示后跳过。
 
+提交当前分支后，可以用本地脚本做发布前检查和推送：
+
+```bash
+node scripts/release.cjs          # 检查当前提交的链接与 dist 清单，然后 push
+node scripts/release.cjs --dry-run
+```
+
+脚本在临时 worktree 中检查当前提交，工作区里未提交的改动不会进入检查或发布。`--dry-run` 只检查、不推送。
+
 **手动（阿里云 → `game.supuzz.cn`）**
 
 ```bash
