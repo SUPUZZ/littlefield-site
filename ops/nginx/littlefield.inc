@@ -169,11 +169,91 @@ location = /api/game/preview/tags/remove {
     proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
 }
+# 后台预览设置「今日明星榜」。
+location = /api/game/preview/star {
+    limit_except GET POST OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 4k;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
 location = /api/game/play/build {
     limit_except POST OPTIONS { deny all; }
     limit_req zone=littlefield_analytics burst=20 nodelay;
     limit_req_status 429;
     client_max_body_size 700k;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+# 别人的农场：地图列表、只读预览与每日限次点赞。
+location = /api/game/maps {
+    limit_except GET OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 4k;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+location ~ "^/api/game/maps/[a-f0-9]{64}$" {
+    limit_except GET OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 4k;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+location ~ "^/api/game/maps/[a-f0-9]{64}/like$" {
+    limit_except POST OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 4k;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+# 后台创造模式：读取 / 自动保存官方示范农场，以及设为今日明星榜。
+location = /api/game/creative {
+    limit_except GET OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 4k;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+location = /api/game/creative/state {
+    limit_except POST OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 3m;
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+location = /api/game/creative/star {
+    limit_except POST OPTIONS { deny all; }
+    limit_req zone=littlefield_analytics burst=20 nodelay;
+    limit_req_status 429;
+    client_max_body_size 4k;
     proxy_pass http://127.0.0.1:8080;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
