@@ -9,6 +9,13 @@
 import json
 from pathlib import Path
 
+GTM_HEAD = """  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TP4GDHX4');</script>
+  <!-- End Google Tag Manager -->"""
+GTM_BODY = """  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TP4GDHX4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->"""
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / 'scripts/guide_data.json').read_text(encoding='utf-8'))
 ITEMS = DATA['items']
@@ -287,6 +294,7 @@ def head(L, tag):
     return f'''<!doctype html>
 <html lang="{L['lang']}">
 <head>
+{GTM_HEAD}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
@@ -338,6 +346,7 @@ def sprite_defs():
 def page(tag):
     L = dict(T[tag]); L['tag'] = tag
     intro = f'''{head(L, tag)}<body>
+{GTM_BODY}
   <a class="skip" href="#main">{L['skip']}</a>
 {sprite_defs()}
   <main id="main">

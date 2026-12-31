@@ -17,6 +17,13 @@ import json
 import re
 from pathlib import Path
 
+GTM_HEAD = """  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TP4GDHX4');</script>
+  <!-- End Google Tag Manager -->"""
+GTM_BODY = """  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TP4GDHX4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->"""
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://game.supuzz.com'
 FEED_URL = SITE + '/blog-feed.xml'
@@ -1050,6 +1057,7 @@ def head(cfg, key, page, url, title, desc, art=None):
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
+{GTM_HEAD}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
@@ -1094,6 +1102,7 @@ def head(cfg, key, page, url, title, desc, art=None):
   <link rel="stylesheet" href="/comic.css">
 </head>
 <body>
+{GTM_BODY}
   <a class="skip" href="#main">{'Skip to content' if lang == 'en' else '本文へスキップ' if lang == 'ja' else '跳到正文'}</a>
 '''
 
