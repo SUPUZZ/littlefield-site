@@ -265,7 +265,7 @@ location = /api/game/scripts {
     limit_except GET POST OPTIONS { deny all; }
     limit_req zone=littlefield_analytics burst=20 nodelay;
     limit_req_status 429;
-    client_max_body_size 512k;
+    client_max_body_size 1m;
     proxy_pass http://127.0.0.1:8080;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
