@@ -174,7 +174,7 @@ location = /api/game/preview/star {
     limit_except GET POST OPTIONS { deny all; }
     limit_req zone=littlefield_analytics burst=20 nodelay;
     limit_req_status 429;
-    client_max_body_size 4k;
+    client_max_body_size 1m;
     proxy_pass http://127.0.0.1:8080;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
@@ -253,7 +253,7 @@ location = /api/game/creative/star {
     limit_except POST OPTIONS { deny all; }
     limit_req zone=littlefield_analytics burst=20 nodelay;
     limit_req_status 429;
-    client_max_body_size 4k;
+    client_max_body_size 1m;
     proxy_pass http://127.0.0.1:8080;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
@@ -261,11 +261,12 @@ location = /api/game/creative/star {
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 # 交流社区：60 秒操作脚本的发布、列表、详情、点赞与作者删除。
+# body 上限含完整的 state 与 16:9 封面 dataURL（≤512KB），故放宽到 2m。
 location = /api/game/scripts {
     limit_except GET POST OPTIONS { deny all; }
     limit_req zone=littlefield_analytics burst=20 nodelay;
     limit_req_status 429;
-    client_max_body_size 1m;
+    client_max_body_size 2m;
     proxy_pass http://127.0.0.1:8080;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
