@@ -194,3 +194,11 @@ html[lang="en"] .capital-threshold strong{font-size:clamp(28px,3vw,42px);letter-
   .site-bar--toolbar .brand img{width:24px;height:24px}
   .site-bar--toolbar .site-nav{gap:6px}
 }
+
+/* ---------- 首页实景回放（进入页面即加载游戏回放，就绪后淡出封面图） ---------- */
+/* 首页实景回放：iframe（回放封面+播放键）直接占住图片位可交互；
+   漫画图只在 iframe 加载完成前做占位，就绪后淡出。 */
+.photo-frame>.hero-live{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;background:#cbe7ed}
+.photo-frame>img{position:relative;transition:opacity .6s ease}
+.photo-frame.is-live>img{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.photo-frame>.photo-tag{z-index:3}
