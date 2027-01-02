@@ -45,16 +45,14 @@ h1 span:after { display:none; }
 .hero-notes { gap:16px; flex-wrap:wrap; }
 .hero-notes i { font-weight:700; }
 .hero-visual { padding:0 0 28px; }
-.photo-frame { aspect-ratio:4/3; border:2px solid var(--ink-line); border-radius:18px 8px 20px 8px; box-shadow:7px 8px 0 #d0bb8f; background:#e3e6ce; transform:rotate(1.2deg); }
+.photo-frame { aspect-ratio:4/3; border:2px solid var(--ink-line); border-radius:14px; box-shadow:6px 7px 0 #d0bb8f; background:#e3e6ce; }
 .photo-frame>img { object-fit:cover; object-position:center; }
-.photo-tag { left:17px; top:17px; padding:9px 12px; color:var(--ink); background:#fff8e8f5; border:1px solid #8b7956; border-radius:6px 4px 7px 4px; box-shadow:2px 2px 0 #8b79564a; font-size:10px; letter-spacing:.5px; }
-.field-note { left:-16px; bottom:-2px; background:#fff8e8; border:1.5px solid var(--ink-line); border-radius:8px 5px 10px 5px; box-shadow:3px 4px 0 #9f8b63; padding:16px 20px; transform:rotate(-3deg); }
+.field-note { position:relative; left:auto; bottom:auto; display:inline-flex; align-items:center; gap:13px; margin:16px 0 0; background:#fff8e8; border:1.5px solid var(--ink-line); border-radius:8px 5px 10px 5px; box-shadow:3px 4px 0 #9f8b63; padding:14px 20px; transform:none; }
 .field-note>span { color:#648355; font-size:27px; }
 .field-note small { color:var(--muted); }
-.scribble { right:4px; bottom:-18px; color:#75805d; }
+.scribble { right:4px; bottom:-2px; color:#75805d; }
 .season-strip { border-block:1.5px solid #9e956d; background:#e5ebd0; }
 .season-strip .wrap { padding-block:20px; color:#5c6d47; font-weight:600; }
-.season-strip span:nth-child(even) { color:#9f9857; }
 .life { padding-block:82px; }
 .section-heading .eyebrow,.faq .eyebrow { color:#85815a; letter-spacing:2px; }
 .features { gap:24px; }
@@ -105,7 +103,7 @@ h1 span:after { display:none; }
 @media(max-width:1100px) {
   .hero { gap:28px; padding-top:44px; }
   .photo-frame { aspect-ratio:1.05; }
-  .field-note { left:-8px; padding:14px 16px; }
+  .field-note { padding:14px 16px; }
   .site-nav { gap:12px; }
 }
 @media(max-width:900px) {
@@ -131,10 +129,9 @@ h1 span:after { display:none; }
   .rebrand-note { margin-bottom:18px; padding:6px 11px; font-size:10px; }
   .hero-visual { width:100%; padding:0 5px 30px 0; }
   .photo-frame { aspect-ratio:4/3; box-shadow:5px 6px 0 #d0bb8f; }
-  .photo-tag { left:11px; top:12px; font-size:9px; padding:8px 10px; }
-  .field-note { bottom:5px; left:9px; padding:12px 15px; font-size:12px; }
+  .field-note { margin-top:12px; padding:12px 15px; font-size:12px; }
   .field-note small { font-size:9px; margin-top:5px; }
-  .scribble { right:6px; font-size:13px; }
+  .scribble { right:6px; bottom:6px; font-size:13px; }
   .features article { padding-bottom:24px; }
   .feature-image { aspect-ratio:1.8; }
   .features .feature-number { margin-top:20px; }
