@@ -273,7 +273,7 @@ location = /api/game/scripts {
     proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
 }
-location ~ "^/api/game/scripts/[A-Za-z0-9_-]+/like$" {
+location ~ "^/api/game/scripts/[A-Za-z0-9_-]+/(like|dislike|play)$" {
     limit_except POST OPTIONS { deny all; }
     limit_req zone=littlefield_analytics burst=20 nodelay;
     limit_req_status 429;
