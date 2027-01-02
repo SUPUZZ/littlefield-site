@@ -66,6 +66,26 @@ html[lang="ja"] h1,html[lang="ja"] h2{font-family:"Hiragino Mincho ProN","Yu Min
 .changelog code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#ecefe2;padding:1px 5px;border-radius:4px}
 .changelog-intro{font-size:13px;line-height:1.9;color:var(--muted);margin:0 0 12px}
 @media(max-width:760px){.changelog{padding-block:30px}.changelog h1{font-size:28px}.changelog-list>li{grid-template-columns:1fr;gap:10px;padding-block:20px}}
+/* 更新日志分页（components/changelog.js：每页 15 个版本；无 JS 时全部条目照常显示） */
+.changelog-list>li[hidden]{display:none}
+.changelog-list{scroll-margin-top:calc(var(--chrome-h) + 24px)}
+.changelog-pager{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 56px;padding-top:22px;border-top:1.5px dashed #c9bb95}
+.changelog-pager-status{margin:0;font-size:12px;line-height:1.6;letter-spacing:.3px;color:var(--muted)}
+.changelog-pager-btns{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.changelog-pager button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 12px;border:1.5px solid var(--ink-line);border-radius:9px 6px 10px 6px;background:#fffaf0;color:var(--ink);font:inherit;font-size:12px;font-weight:700;letter-spacing:.3px;line-height:1;cursor:pointer;box-shadow:1.5px 2px 0 #c9b78e;transition:background .16s,transform .12s,box-shadow .12s}
+.changelog-pager button:hover:not(:disabled):not([aria-current]){background:#f6e6bd}
+.changelog-pager button:active:not(:disabled):not([aria-current]){transform:translate(1px,1px);box-shadow:0 0 0 #c9b78e}
+.changelog-pager button[aria-current="page"]{background:#efd085;box-shadow:2px 2px 0 var(--ink-line);cursor:default}
+.changelog-pager button:disabled{opacity:.42;cursor:default;box-shadow:none}
+.changelog-pager-num{padding:0;font-variant-numeric:tabular-nums}
+.changelog-pager button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:760px){
+  .changelog-pager{margin-bottom:40px;padding-top:18px;justify-content:center}
+  .changelog-pager-status{width:100%;text-align:center}
+  .changelog-pager-btns{justify-content:center}
+  .changelog-pager button{min-width:34px;height:34px;padding:0 10px;font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){.changelog-pager button{transition:none}}
 /* 图鉴计数：英文版换掉中文的「找到 / 项」。 */
 html[lang="en"] .gcount:before{content:"Found "}
 html[lang="en"] .gcount:after{content:" items"}

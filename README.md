@@ -43,7 +43,8 @@
 │   ├── toolbar.js              # 顶栏组件（含语言切换，页面里留 data-chrome="toolbar" 占位）
 │   ├── footer.js               # 底栏组件（不含语言切换；底行：版权 + Feedback / 隐私 / Cookie 设置 / 邮箱）
 │   ├── consent.js              # Cookie 同意横幅 + 同意后加载 GTM（<head> 同步引入，全站唯一 GTM 注入点）
-│   └── feedback.js             # 页脚 Feedback 弹窗（提交到 api.supuzz.cn/api/feedback）
+│   ├── feedback.js             # 页脚 Feedback 弹窗（提交到 api.supuzz.cn/api/feedback）
+│   └── changelog.js            # 更新日志分页（每页 15 个版本，?page=N，渐进增强）
 ├── analytics.js                # 访问与转化埋点
 ├── robots.txt / sitemap.xml
 ├── ops/nginx/                  # game.supuzz.cn 的 Nginx 配置与切换说明

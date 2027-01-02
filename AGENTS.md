@@ -36,6 +36,7 @@
 - 博客三语文案、页面与 feed 都由 `scripts/gen_blog_pages.py` 生成——这是**内容维护工具，不是构建步骤**，站点仍无构建流程。改文案改脚本再重跑 `python3 scripts/gen_blog_pages.py`；新增文章要同步栏目页卡片、sitemap（含 image）、feed 的 entry，以及 `scripts/stage.sh` 白名单（新增文件时）。
 - **田园图鉴也是生成的，不要手改 `guide.html`**：权威数值来自游戏源码 `SUPUZZ-Garden/little-field`（`core.js` / `planning.js` / `evolution.js`）。流程：改游戏后跑 `node scripts/extract_guide_data.js <游戏源码目录>` 导出 `scripts/guide_data.json`，再跑 `python3 scripts/gen_guide_pages.py` 重建三语 guide 页面（`/guide.html`、`/zh-CN/guide.html`、`/ja/guide.html`）。图鉴卡片图 `assets/guide/<key>.png` 是从游戏 3D 模型渲染的真实缩略图（128×128，无静态源图）；作物（carrot/wheat/cabbage/pumpkin）没有独立模型，用 `gen_guide_pages.py` 里的手绘 SVG。游戏加新物品时要重新导出对应缩略图，否则卡片缺图。建筑按 `tier` 分六组，分组标题在 `BUILDING_GROUPS`。
 - **进入游戏的链接必须显式带语言，与落地页语言一一对应**：中文页 `.../play/?lang=zh-CN`，英文页 `.../play/?lang=en`，日文页 `.../play/?lang=ja`。游戏本体内置 zh-CN / en / ja 三语界面（2026-12-11 起落地页已对齐）；`site.js` 的 `pageLang`、`components/toolbar.js` 与 `components/footer.js` 的 `playLang`、博客生成器的 `play_lang` 都按此映射，改语言映射时要一起改。
+- **更新日志分页**：`changelog.html` / `zh-CN/` / `ja/` 三页引入 `components/changelog.js`（`defer`），把 `.changelog-list > li` 按 **每页 15 个版本** 切成页，页码记在 `?page=N`（越界自动纠正）；无 JS 时全部条目照常显示，所以新版本仍直接往 `<ol class="changelog-list">` 顶部追加即可，不用改脚本。分页条样式在 `site.css` 的 `.changelog-pager` 段。
 - 游戏语言优先级是 `?lang` → localStorage → 浏览器语言 → 默认 zh-CN，不带参数时英文系统的人会直接进英文版。
 - 新增可索引页面时：
   1. 在对应语言目录加 HTML；
