@@ -1,10 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TP4GDHX4');</script>
-  <!-- End Google Tag Manager -->
   <meta charset="utf-8">
+  <script src="/components/consent.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#fff8e8">
@@ -41,16 +39,15 @@
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/stories.css">
   <script defer src="/analytics.js"></script>
-  <script defer src="/site-chrome.js"></script>
+  <script defer src="/components/toolbar.js"></script>
+  <script defer src="/components/footer.js"></script>
+  <script defer src="/components/feedback.js"></script>
   <script defer src="/site.js"></script>
   <script defer src="/assets/watch-hero.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://game.supuzz.com/zh-CN/#website","url":"https://game.supuzz.com/zh-CN/","name":"SUPUZZ 田园","alternateName":["SUPUZZ Garden"],"inLanguage":"zh-CN"},{"@type":"VideoGame","name":"SUPUZZ 田园","alternateName":["SUPUZZ Garden","Little Field","田野之间"],"slogan":"创造你的小小世界","url":"https://game.supuzz.com/zh-CN/","inLanguage":"zh-CN","genre":["模拟经营","种田游戏","农场经营","上市模拟"],"playMode":["SinglePlayer"],"gamePlatform":["Web browser"],"publisher":{"@type":"Organization","name":"SUPUZZ","logo":{"@type":"ImageObject","url":"https://game.supuzz.com/assets/favicon-512.png","width":512,"height":512}},"description":"SUPUZZ 田园（原《田野之间》）是一个温馨的创造世界：种菜、捕鱼、建村庄、探索经营，还能把农场带进资本市场。","@id":"https://game.supuzz.com/zh-CN/#videogame","applicationCategory":"GameApplication","isAccessibleForFree":true,"image":"https://game.supuzz.com/assets/farm-preview.jpg","screenshot":"https://game.supuzz.com/assets/farm-comic.jpg","isPartOf":{"@id":"https://game.supuzz.com/zh-CN/#website"}}]}</script>
   <link rel="stylesheet" href="/comic.css">
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TP4GDHX4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#main">跳到正文</a>
   <div data-chrome="toolbar"><noscript><a href="/zh-CN/">首页</a><a href="/zh-CN/blog.html">博客</a><a href="/zh-CN/guide.html">田园图鉴</a><a href="/zh-CN/changelog.html">游戏更新日志</a><a href="/zh-CN/privacy.html">隐私说明</a></noscript></div>
   <main id="main">
@@ -60,14 +57,13 @@
         <h1>SUPUZZ 田园<br> <span class="h1-line">– 创造你的小小世界</span></h1>
         <p class="intro">一个可以建造、探索、种植与游玩的温馨世界。<br>种菜、捕鱼、盖一间小屋，<br>和伙伴一起，把小小田园慢慢变成家。<br>从田园种植到后期上市，探索经营的不同可能。</p>
         <p class="rebrand-note"><span>原名</span>《田野之间 Little Field》，现更名为 <b>SUPUZZ 田园</b>。</p>
-        <div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang=zh-CN" data-game-event="web_launch" aria-disabled="true" tabindex="-1">打开网页版 <span aria-hidden="true">↗</span></a></div>
+        <div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang=zh-CN" data-game-event="web_launch" aria-disabled="true" tabindex="-1">打开网页版</a></div>
         <p class="release-note">网页版 <span>·</span> <span id="release-version">读取发布信息中</span></p>
         <div class="hero-notes"><span><i aria-hidden="true">✓</i> 无需注册</span><span><i aria-hidden="true">✓</i> 本机存档</span><span><i aria-hidden="true">✓</i> 打开即玩</span></div>
       </div>
       <div class="hero-visual">
         <div class="photo-frame" data-watch data-watch-lang="zh-CN"><img src="/assets/farm-comic.jpg" alt="SUPUZZ 田园游戏实景：乡间小屋、菜田和正在忙碌的伙伴" width="1440" height="1080" fetchpriority="high"></div>
         <div class="field-note"><span aria-hidden="true">🌱</span><div>今天也有好好生长<small>慢一点，收获会来的。</small></div></div>
-        <span class="scribble" aria-hidden="true">your little escape ↗</span>
       </div>
     </section>
     <div class="season-strip"><div class="wrap"><span>从第一颗种子开始</span><span>在晴天与春雨之间</span><span>给生活一点田园感</span><span>按自己的节奏生长</span></div></div>
@@ -123,7 +119,7 @@
         <article><p class="eyebrow">05 / BLOG · 玩法入门</p><h3><a href="/zh-CN/blog-fishing.html">农场里的捕鱼玩法：渔船码头、鱼肉市场与鱼群恢复</a></h3><p>开拓新区发现渔场，建码头派船出航，再把鱼肉送进市场。每航次 2 份、鱼群 20 秒恢复一尾，这套规则一次讲清。</p><a class="story-card-link" href="/zh-CN/blog-fishing.html">读这篇建造笔记 <span aria-hidden="true">→</span></a></article>
         <article><p class="eyebrow">06 / BLOG · 建造笔记</p><h3><a href="/zh-CN/blog-coral-reef.html">如何搭建珊瑚海底世界，还有各种鱼</a></h3><p>从第一片珊瑚群开始，摆好鹿角珊瑚、海扇和管状海绵，再让小丑鱼、魔鬼鱼、水母各就各位。照着这套顺序，在农场里搭出一片会生长的海底世界。</p><a class="story-card-link" href="/zh-CN/blog-coral-reef.html">读这篇建造笔记 <span aria-hidden="true">→</span></a></article></div>
     </section>
-    <section class="invitation wrap" id="download"><div class="invitation-copy"><p class="eyebrow">A LITTLE TIME FOR YOURSELF</p><h2>你的小小世界已经准备好了。<br>就等你来。</h2><p>随手打开网页版，开始你的小小田园。</p><div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang=zh-CN" data-game-event="web_launch" aria-disabled="true" tabindex="-1">在线开始 <span aria-hidden="true">↗</span></a></div></div><div class="invitation-art" aria-hidden="true"><img src="/assets/icon.svg" alt="SUPUZZ 田园网站图标" width="190" height="190"><span>make room for slow days.</span></div></section>
+    <section class="invitation wrap" id="download"><div class="invitation-copy"><p class="eyebrow">A LITTLE TIME FOR YOURSELF</p><h2>你的小小世界已经准备好了。<br>就等你来。</h2><p>随手打开网页版，开始你的小小田园。</p><div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang=zh-CN" data-game-event="web_launch" aria-disabled="true" tabindex="-1">在线开始</a></div></div><div class="invitation-art" aria-hidden="true"><img src="/assets/icon.svg" alt="SUPUZZ 田园网站图标" width="190" height="190"><span>make room for slow days.</span></div></section>
     <section class="faq wrap" id="questions"><div><p class="eyebrow">BEFORE YOU START</p><h2>出发前，<br>你可能想知道。</h2></div><div class="faq-items">
       <details><summary>网页版需要安装吗？</summary><p>不需要。打开浏览器就能玩，首次加载需要联网，浏览器需支持 WebGL。进度保存在本机，建议固定使用同一浏览器与设备继续游玩。</p></details>
       <details><summary>进度会自动保存吗？</summary><p>会。游戏会在重要操作和离开页面时自动保存，保留主存档与备用存档。请使用同一浏览器和设备继续游玩；清除浏览器数据可能移除存档。</p></details>

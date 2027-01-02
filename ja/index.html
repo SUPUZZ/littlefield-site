@@ -1,10 +1,8 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TP4GDHX4');</script>
-  <!-- End Google Tag Manager -->
   <meta charset="utf-8">
+  <script src="/components/consent.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#fff8e8">
@@ -41,16 +39,15 @@
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/stories.css">
   <script defer src="/analytics.js"></script>
-  <script defer src="/site-chrome.js"></script>
+  <script defer src="/components/toolbar.js"></script>
+  <script defer src="/components/footer.js"></script>
+  <script defer src="/components/feedback.js"></script>
   <script defer src="/site.js"></script>
   <script defer src="/assets/watch-hero.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://game.supuzz.com/ja/#website","url":"https://game.supuzz.com/ja/","name":"SUPUZZ ガーデン","alternateName":["SUPUZZ Garden","SUPUZZ 田园"],"inLanguage":"ja"},{"@type":"VideoGame","name":"SUPUZZ ガーデン","alternateName":["SUPUZZ Garden","SUPUZZ 田园","Little Field"],"slogan":"小さな世界を、あなたの手で","url":"https://game.supuzz.com/ja/","inLanguage":"ja","genre":["農場経営ゲーム","育成ゲーム","畑づくり","上市シミュレーション"],"playMode":["SinglePlayer"],"gamePlatform":["Web browser"],"publisher":{"@type":"Organization","name":"SUPUZZ","logo":{"@type":"ImageObject","url":"https://game.supuzz.com/assets/favicon-512.png","width":512,"height":512}},"description":"SUPUZZ ガーデン（旧 Little Field）は、野菜を育て、魚を釣り、村を築き、農場を上場させることもできる無料の農場経営ゲームです。","@id":"https://game.supuzz.com/ja/#videogame","applicationCategory":"GameApplication","isAccessibleForFree":true,"image":"https://game.supuzz.com/assets/farm-preview.jpg","screenshot":"https://game.supuzz.com/assets/farm-comic.jpg","isPartOf":{"@id":"https://game.supuzz.com/ja/#website"}}]}</script>
   <link rel="stylesheet" href="/comic.css">
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TP4GDHX4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#main">本文へ移動</a>
   <div data-chrome="toolbar"><noscript><a href="/ja/">ホーム</a><a href="/ja/blog.html">ブログ</a><a href="/ja/guide.html">フィールド図鑑</a><a href="/ja/changelog.html">ゲーム更新履歴</a><a href="/ja/privacy.html">プライバシー</a></noscript></div>
   <main id="main">
@@ -60,14 +57,13 @@
         <h1>SUPUZZ ガーデン<br> <span class="h1-line">– 小さな世界を、あなたの手で</span></h1>
         <p class="intro">耕して、探して、育てて、遊ぶ。<br>野菜を育て、魚を釣り、小さな家を建てる。<br>仲間と一緒に、小さな畑を少しずつ我が家にしていく。<br>畑仕事から後半の上場まで、経営の楽しさを体験できます。</p>
         <p class="rebrand-note"><span>旧題</span>「Little Field（田野之间）」から <b>SUPUZZ ガーデン</b> に改名しました。</p>
-        <div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang=ja" data-game-event="web_launch" aria-disabled="true" tabindex="-1">ブラウザ版を開く <span aria-hidden="true">↗</span></a></div>
+        <div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang=ja" data-game-event="web_launch" aria-disabled="true" tabindex="-1">ブラウザ版を開く</a></div>
         <p class="release-note">ブラウザ版 <span>·</span> <span id="release-version"> release 情報を確認中</span></p>
         <div class="hero-notes"><span><i aria-hidden="true">✓</i> 登録不要</span><span><i aria-hidden="true">✓</i> 端末に保存</span><span><i aria-hidden="true">✓</i> 開いてすぐ遊べる</span></div>
       </div>
       <div class="hero-visual">
         <div class="photo-frame" data-watch data-watch-lang="ja"><img src="/assets/farm-comic.jpg" alt="SUPUZZ ガーデンのゲーム画面：田舎の家、菜園、働く仲間たち" width="1440" height="1080" fetchpriority="high"></div>
         <div class="field-note"><span aria-hidden="true">🌱</span><div>今日もすくすく育っています<small>急がなくても、収穫はやってきます。</small></div></div>
-        <span class="scribble" aria-hidden="true">your little escape ↗</span>
       </div>
     </section>
     <div class="season-strip"><div class="wrap"><span>最初の種から</span><span>晴れと春雨のあいだで</span><span>日常にちょっと田園を</span><span>自分のペースで育つ</span></div></div>
@@ -123,7 +119,7 @@
         <article><p class="eyebrow">05 / BLOG · 遊び方入門</p><h3><a href="/ja/blog-fishing.html">農場ゲームの魚釣り：船小屋、魚市場、魚群の回復</a></h3><p>漁場を見つけ、船小屋を建てて出航し、魚市場で売る。一回 2 匹、20 秒ごとに一匹回復するルールをまとめました。</p><a class="story-card-link" href="/ja/blog-fishing.html">この建造ノートを読む <span aria-hidden="true">→</span></a></article>
         <article><p class="eyebrow">06 / BLOG · 建造ノート</p><h3><a href="/ja/blog-coral-reef.html">サンゴの海底世界をつくる：サンゴとさまざまな魚の配置</a></h3><p>最初のサンゴ群から始めて、鹿角サンゴやウチワサンゴ、管状スポンジを並べ、クマノミやマンタ、クラゲの居場所を決める。その順番で、育つ海底世界を農場につくれます。</p><a class="story-card-link" href="/ja/blog-coral-reef.html">この建造ノートを読む <span aria-hidden="true">→</span></a></article></div>
     </section>
-    <section class="invitation wrap" id="download"><div class="invitation-copy"><p class="eyebrow">A LITTLE TIME FOR YOURSELF</p><h2>あなたの小さな世界は、<br>もう準備できています。</h2><p>ブラウザ版を開いて、小さな畑を始めましょう。</p><div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang=ja" data-game-event="web_launch" aria-disabled="true" tabindex="-1">オンラインで遊ぶ <span aria-hidden="true">↗</span></a></div></div><div class="invitation-art" aria-hidden="true"><img src="/assets/icon.svg" alt="SUPUZZ ガーデンのサイトアイコン" width="190" height="190"><span>make room for slow days.</span></div></section>
+    <section class="invitation wrap" id="download"><div class="invitation-copy"><p class="eyebrow">A LITTLE TIME FOR YOURSELF</p><h2>あなたの小さな世界は、<br>もう準備できています。</h2><p>ブラウザ版を開いて、小さな畑を始めましょう。</p><div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang=ja" data-game-event="web_launch" aria-disabled="true" tabindex="-1">オンラインで遊ぶ</a></div></div><div class="invitation-art" aria-hidden="true"><img src="/assets/icon.svg" alt="SUPUZZ ガーデンのサイトアイコン" width="190" height="190"><span>make room for slow days.</span></div></section>
     <section class="faq wrap" id="questions"><div><p class="eyebrow">BEFORE YOU START</p><h2>始める前に、<br>知っておきたいこと。</h2></div><div class="faq-items">
       <details><summary>ブラウザ版のインストールは必要ですか？</summary><p>いいえ。ブラウザで開くだけで遊べます。初回読み込みにはインターネット接続と WebGL 対応ブラウザが必要です。進行状況は端末内に保存されるため、同じブラウザと端末で続きを遊んでください。</p></details>
       <details><summary>進行状況は自動保存されますか？</summary><p>はい。重要な操作時とページを離れるときに自動保存し、メインセーブとバックアップを保持します。同じブラウザと端末で続けてください。ブラウザデータを消去するとセーブも削除される場合があります。</p></details>

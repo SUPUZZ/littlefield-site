@@ -11,7 +11,7 @@
 
 两边是同一份源码，push 后自动发 Pages；`.cn` 那份只在需要更新 `/analytics.js` 时手动发（见「发布」）。
 
-英文在根目录、中文在 `zh-CN/`、日文在 `ja/`；三语页面结构对应。站点默认语言是英文，页面与 sitemap 的 `x-default` 统一指向英文根路径版本。旧 `/en/` 地址保留为跳转页；旧中文根目录长文（`farming-game.html` 等）跳转到 `/zh-CN/` 对应页。顶栏与底栏由 `site-chrome.js` 统一渲染、共用样式的导航栏包含首页 / 博客 / 田园图鉴 / 游戏更新日志四个模块，移动端折叠显示；页面里只保留 `data-chrome` 占位。博客专栏（`blog.html`）与文章同样有三语版本，入口放在主导航、三个首页的卡片和页脚。博客页面带完整 SEO（三语 hreflang、Article / FAQPage / ItemList 结构化数据、正文配图、要点速览与常见问题），sitemap 为文章页声明 image 扩展，`blog-feed.xml` 提供 Atom 订阅；三语文案与 feed 由 `scripts/gen_blog_pages.py` 统一生成。
+英文在根目录、中文在 `zh-CN/`、日文在 `ja/`；三语页面结构对应。站点默认语言是英文，页面与 sitemap 的 `x-default` 统一指向英文根路径版本。旧 `/en/` 地址保留为跳转页；旧中文根目录长文（`farming-game.html` 等）跳转到 `/zh-CN/` 对应页。顶栏与底栏拆成两个独立组件 `components/toolbar.js`（品牌、主导航含首页 / 博客 / 田园图鉴 / 游戏更新日志、语言切换、游玩按钮、移动端折叠菜单）与 `components/footer.js`（深墨绿三列页脚：品牌 + tagline + 游玩按钮、「探索」站内导航、「更多」含 SUPUZZ Store / 意见反馈 / 隐私说明 / Cookie 设置，底行版权与邮箱），共用 `.site-bar` 样式；两者按 `<html lang>` 取三语文案，底栏不含语言切换。页面里只保留 `data-chrome` 占位。博客专栏（`blog.html`）与文章同样有三语版本，入口放在主导航、三个首页的卡片和页脚。博客页面带完整 SEO（三语 hreflang、Article / FAQPage / ItemList 结构化数据、正文配图、要点速览与常见问题），sitemap 为文章页声明 image 扩展，`blog-feed.xml` 提供 Atom 订阅；三语文案与 feed 由 `scripts/gen_blog_pages.py` 统一生成。
 
 本仓库只负责**页面本身**：介绍页、田园图鉴、玩法长文、隐私政策、样式、图标与埋点脚本。游戏运行包与后台管理仍然由 `feedback-server`（`api.supuzz.cn`）提供，本仓库不包含任何后端代码。
 
@@ -39,7 +39,11 @@
 ├── assets/                     # 图标与游戏截图（来源见 assets/README.md）
 ├── site.css / comic.css / stories.css
 ├── site.js                     # 首页与页面交互
-├── site-chrome.js              # 顶栏 + 底栏共用组件（页面里只留 data-chrome 占位）
+├── components/
+│   ├── toolbar.js              # 顶栏组件（含语言切换，页面里留 data-chrome="toolbar" 占位）
+│   ├── footer.js               # 底栏组件（不含语言切换；底行：版权 + Feedback / 隐私 / Cookie 设置 / 邮箱）
+│   ├── consent.js              # Cookie 同意横幅 + 同意后加载 GTM（<head> 同步引入，全站唯一 GTM 注入点）
+│   └── feedback.js             # 页脚 Feedback 弹窗（提交到 api.supuzz.cn/api/feedback）
 ├── analytics.js                # 访问与转化埋点
 ├── robots.txt / sitemap.xml
 ├── ops/nginx/                  # game.supuzz.cn 的 Nginx 配置与切换说明
@@ -60,6 +64,7 @@
 | `https://game.supuzz.cn/api/game/play/*` | 游玩时长、搭建摘要与预览状态 | feedback-server |
 | `https://game.supuzz.cn/api/game/preview?token=...` | 后台只读游戏预览数据 | feedback-server |
 | `https://api.supuzz.cn/admin/*` | 后台（游戏发布、统计、玩家情况） | feedback-server，游戏域名上 404 |
+| `https://api.supuzz.cn/api/feedback` | 页脚 Feedback 弹窗 → 后台反馈列表（brand=supuzz-garden, domain=game.supuzz.com, source=game-feedback） | feedback-server |
 
 `.cn` 上不会被重定向、必须留在本机的只有：
 

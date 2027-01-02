@@ -50,7 +50,6 @@ h1 span:after { display:none; }
 .field-note { position:relative; left:auto; bottom:auto; display:inline-flex; align-items:center; gap:13px; margin:16px 0 0; background:#fff8e8; border:1.5px solid var(--ink-line); border-radius:8px 5px 10px 5px; box-shadow:3px 4px 0 #9f8b63; padding:14px 20px; transform:none; }
 .field-note>span { color:#648355; font-size:27px; }
 .field-note small { color:var(--muted); }
-.scribble { right:4px; bottom:-2px; color:#75805d; }
 .season-strip { border-block:1.5px solid #9e956d; background:#e5ebd0; }
 .season-strip .wrap { padding-block:20px; color:#5c6d47; font-weight:600; }
 .life { padding-block:82px; }
@@ -113,7 +112,7 @@ h1 span:after { display:none; }
   .brand small { display:none; }
   .brand, .brand span, .nav-play { white-space:nowrap; }
   .nav-play { padding:9px 11px; font-size:11px; }
-  .nav-play span { margin-left:8px; }
+  .nav-play span { margin-left:0; }
   .nav-play .nav-play-full { display:none; }
   .nav-play .nav-play-short { display:inline; margin-left:0; }
 }
@@ -131,7 +130,6 @@ h1 span:after { display:none; }
   .photo-frame { aspect-ratio:4/3; box-shadow:5px 6px 0 #d0bb8f; }
   .field-note { margin-top:12px; padding:12px 15px; font-size:12px; }
   .field-note small { font-size:9px; margin-top:5px; }
-  .scribble { right:6px; bottom:6px; font-size:13px; }
   .features article { padding-bottom:24px; }
   .feature-image { aspect-ratio:1.8; }
   .features .feature-number { margin-top:20px; }

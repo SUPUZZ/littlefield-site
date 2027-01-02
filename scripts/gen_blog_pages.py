@@ -10,19 +10,13 @@
   blog-feed.xml
 
 新增文章时记得同步：栏目页卡片（由 ARTICLES 顺序自动生成）、sitemap（含 image 扩展）、
-以及 site-chrome.js 的 PORTABLE；新文章若放在根目录或 en/、ja/ 下，stage.sh 的通配复制
+以及 components/toolbar.js 的 PORTABLE（语言切换同页对应）；新文章若放在根目录或 en/、ja/ 下，stage.sh 的通配复制
 会自动带进 dist。
 """
 import json
 import re
 from pathlib import Path
 
-GTM_HEAD = """  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TP4GDHX4');</script>
-  <!-- End Google Tag Manager -->"""
-GTM_BODY = """  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TP4GDHX4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->"""
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://game.supuzz.com'
@@ -1057,8 +1051,8 @@ def head(cfg, key, page, url, title, desc, art=None):
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
-{GTM_HEAD}
   <meta charset="utf-8">
+  <script src="/components/consent.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#fff8e8">
@@ -1096,13 +1090,14 @@ def head(cfg, key, page, url, title, desc, art=None):
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/stories.css">
   <script defer src="/analytics.js"></script>
-  <script defer src="/site-chrome.js"></script>
+  <script defer src="/components/toolbar.js"></script>
+  <script defer src="/components/footer.js"></script>
+  <script defer src="/components/feedback.js"></script>
   <script defer src="/site.js"></script>
   <script type="application/ld+json">{json.dumps(ld_graph(cfg, key, page, url, title, desc, art, image_path), ensure_ascii=False)}</script>
   <link rel="stylesheet" href="/comic.css">
 </head>
 <body>
-{GTM_BODY}
   <a class="skip" href="#main">{'Skip to content' if lang == 'en' else '本文へスキップ' if lang == 'ja' else '跳到正文'}</a>
 '''
 
@@ -1261,7 +1256,7 @@ def render_article(cfg, key, art):
 {gallery}      <section class="story-faq" aria-label="{esc(d['faqTitle'])}"><h2>{esc(d['faqTitle'])}</h2>{faq}</section>
     </article>
     <aside class="story-related" aria-label="{esc(d['relatedTitle'])}"><h2>{esc(d['relatedTitle'])}</h2><ul>{related}</ul></aside>
-    <div class="story-start"><p>{esc(d['start'])}</p><a class="button primary" href="https://game.supuzz.cn/play/?lang={play_lang}" data-game-event="web_launch" aria-disabled="true" tabindex="-1">{esc(d['play'])} ↗</a><a class="button secondary" href="{cfg['blogPath']}">{esc(d['back'])}</a></div>
+    <div class="story-start"><p>{esc(d['start'])}</p><a class="button primary" href="https://game.supuzz.cn/play/?lang={play_lang}" data-game-event="web_launch" aria-disabled="true" tabindex="-1">{esc(d['play'])}</a><a class="button secondary" href="{cfg['blogPath']}">{esc(d['back'])}</a></div>
   </main>
   <div data-chrome="footer"><noscript>{ns}</noscript></div>
 </body>

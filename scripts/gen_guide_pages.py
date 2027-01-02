@@ -9,12 +9,6 @@
 import json
 from pathlib import Path
 
-GTM_HEAD = """  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TP4GDHX4');</script>
-  <!-- End Google Tag Manager -->"""
-GTM_BODY = """  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TP4GDHX4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->"""
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / 'scripts/guide_data.json').read_text(encoding='utf-8'))
@@ -140,6 +134,12 @@ T = {
 
 CAT_ORDER = ['crops', 'fields', 'buildings', 'trees', 'pets', 'decor', 'rails']
 PLAY_LANG = {'zh': 'zh-CN', 'en': 'en', 'ja': 'ja'}
+# 无脚本时的兜底站内导航，与其余页面（components/toolbar.js 与 components/footer.js 挂载的 toolbar/footer）保持一致。
+NOSCRIPT = {
+    'zh': '<a href="/zh-CN/">首页</a><a href="/zh-CN/blog.html">博客</a><a href="/zh-CN/guide.html">田园图鉴</a><a href="/zh-CN/changelog.html">游戏更新日志</a><a href="/zh-CN/privacy.html">隐私说明</a>',
+    'en': '<a href="/">Home</a><a href="/blog.html">Blog</a><a href="/guide.html">Field guide</a><a href="/changelog.html">Game changelog</a><a href="/privacy.html">Privacy</a>',
+    'ja': '<a href="/ja/">ホーム</a><a href="/ja/blog.html">ブログ</a><a href="/ja/guide.html">フィールド図鑑</a><a href="/ja/changelog.html">ゲーム更新履歴</a><a href="/ja/privacy.html">プライバシー</a>',
+}
 CANON = {'zh': 'https://game.supuzz.com/zh-CN/guide.html', 'en': 'https://game.supuzz.com/guide.html', 'ja': 'https://game.supuzz.com/ja/guide.html'}
 MANIFEST = {'zh': '/zh-CN/manifest.json', 'en': '/manifest.json', 'ja': '/ja/manifest.json'}
 
@@ -294,8 +294,8 @@ def head(L, tag):
     return f'''<!doctype html>
 <html lang="{L['lang']}">
 <head>
-{GTM_HEAD}
   <meta charset="utf-8">
+  <script src="/components/consent.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#fff8e8">
@@ -324,7 +324,9 @@ def head(L, tag):
   <link rel="preconnect" href="https://game.supuzz.cn" crossorigin>
   <link rel="stylesheet" href="/site.css">
   <script defer src="/analytics.js"></script>
-  <script defer src="/site-chrome.js"></script>
+  <script defer src="/components/toolbar.js"></script>
+  <script defer src="/components/footer.js"></script>
+  <script defer src="/components/feedback.js"></script>
   <script defer src="/site.js"></script>
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <link rel="stylesheet" href="/comic.css">
@@ -346,8 +348,8 @@ def sprite_defs():
 def page(tag):
     L = dict(T[tag]); L['tag'] = tag
     intro = f'''{head(L, tag)}<body>
-{GTM_BODY}
   <a class="skip" href="#main">{L['skip']}</a>
+  <div data-chrome="toolbar"><noscript>{NOSCRIPT[tag]}</noscript></div>
 {sprite_defs()}
   <main id="main">
     <section class="guide-hero wrap">
@@ -386,8 +388,9 @@ def page(tag):
         </ul>
       </div>
     </div>
-    <section class="invitation wrap" id="start"><div class="invitation-copy"><p class="eyebrow">{L['inv_eyebrow']}</p><h2>{L['inv_h']}</h2><p>{L['inv_p']}</p><div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang={PLAY_LANG[tag]}" data-game-event="web_launch" aria-disabled="true" tabindex="-1">{L['inv_btn']} <span aria-hidden="true">↗</span></a></div></div><div class="invitation-art" aria-hidden="true"><img src="/assets/icon.svg" alt="{esc(L['logoalt'])}" width="190" height="190"><span>{L['inv_foot']}</span></div></section>
+    <section class="invitation wrap" id="start"><div class="invitation-copy"><p class="eyebrow">{L['inv_eyebrow']}</p><h2>{L['inv_h']}</h2><p>{L['inv_p']}</p><div class="actions"><a class="button primary" href="https://game.supuzz.cn/play/?lang={PLAY_LANG[tag]}" data-game-event="web_launch" aria-disabled="true" tabindex="-1">{L['inv_btn']}</a></div></div><div class="invitation-art" aria-hidden="true"><img src="/assets/icon.svg" alt="{esc(L['logoalt'])}" width="190" height="190"><span>{L['inv_foot']}</span></div></section>
   </main>
+  <div data-chrome="footer"><noscript>{NOSCRIPT[tag]}</noscript></div>
   <script defer src="/guide.js"></script>
 </body>
 </html>
