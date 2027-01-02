@@ -1,6 +1,6 @@
 {
   "source": "SUPUZZ-Garden/little-field core.js + planning.js",
-  "extractedAt": "2026-12-15",
+  "extractedAt": "2026-12-24",
   "categories": [
     "crops",
     "fields",
@@ -89,8 +89,8 @@
       },
       "desc": {
         "zh": "小巧的方形耕作区，正好占满 2×2 方格，适合填补边角。",
-        "en": "A small square growing area, exactly 2×2 tiles, great for filling corners.",
-        "ja": "ちょうど 2×2 マスの小さな耕作区で、角の埋め合わせに最適です。"
+        "en": "A 2×2 plot, great for filling corners.",
+        "ja": "ちょうど 2×2 マス。角の埋め合わせに最適。"
       },
       "cost": 8,
       "tier": 0,
@@ -109,8 +109,8 @@
       },
       "desc": {
         "zh": "可以开垦、播种和收获，伙伴会按新位置照料。",
-        "en": "Can be tilled, sown and harvested — helpers tend it in its new spot.",
-        "ja": "耕して種をまき、収穫できます。仲間は新しい場所でも世話をします。"
+        "en": "Can be tilled, sown and harvested here.",
+        "ja": "新しい場所でも耕し、まき、収穫できます。"
       },
       "cost": 15,
       "tier": 0,
@@ -149,8 +149,8 @@
       },
       "desc": {
         "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
-        "en": "Helpers plant these on tiles to shade and brighten your farm.",
-        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+        "en": "Shade and color for your farm.",
+        "ja": "農場に木陰と彩りを添えます。"
       },
       "cost": 12,
       "tier": 0,
@@ -169,8 +169,8 @@
       },
       "desc": {
         "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
-        "en": "Helpers plant these on tiles to shade and brighten your farm.",
-        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+        "en": "Shade and color for your farm.",
+        "ja": "農場に木陰と彩りを添えます。"
       },
       "cost": 15,
       "tier": 0,
@@ -189,8 +189,8 @@
       },
       "desc": {
         "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
-        "en": "Helpers plant these on tiles to shade and brighten your farm.",
-        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+        "en": "Shade and color for your farm.",
+        "ja": "農場に木陰と彩りを添えます。"
       },
       "cost": 18,
       "tier": 0,
@@ -209,8 +209,8 @@
       },
       "desc": {
         "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
-        "en": "Helpers plant these on tiles to shade and brighten your farm.",
-        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+        "en": "Shade and color for your farm.",
+        "ja": "農場に木陰と彩りを添えます。"
       },
       "cost": 21,
       "tier": 0,
@@ -229,8 +229,8 @@
       },
       "desc": {
         "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
-        "en": "Helpers plant these on tiles to shade and brighten your farm.",
-        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+        "en": "Shade and color for your farm.",
+        "ja": "農場に木陰と彩りを添えます。"
       },
       "cost": 24,
       "tier": 0,
@@ -249,8 +249,8 @@
       },
       "desc": {
         "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
-        "en": "Helpers plant these on tiles to shade and brighten your farm.",
-        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+        "en": "Shade and color for your farm.",
+        "ja": "農場に木陰と彩りを添えます。"
       },
       "cost": 27,
       "tier": 1,
@@ -269,8 +269,8 @@
       },
       "desc": {
         "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
-        "en": "Helpers plant these on tiles to shade and brighten your farm.",
-        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+        "en": "Shade and color for your farm.",
+        "ja": "農場に木陰と彩りを添えます。"
       },
       "cost": 30,
       "tier": 1,
@@ -289,8 +289,8 @@
       },
       "desc": {
         "zh": "伙伴会在方格上栽种，为你的农场遮荫添色。",
-        "en": "Helpers plant these on tiles to shade and brighten your farm.",
-        "ja": "仲間がマスに植え、農場に日陰と彩りを添えます。"
+        "en": "Shade and color for your farm.",
+        "ja": "農場に木陰と彩りを添えます。"
       },
       "cost": 33,
       "tier": 1,
@@ -309,8 +309,8 @@
       },
       "desc": {
         "zh": "弯弯的树干托起一把绿伞，椰子藏在叶子下面。",
-        "en": "A curved trunk, a green parasol and coconuts tucked beneath the fronds.",
-        "ja": "曲がった幹が緑の傘を支え、葉の陰にココナッツが隠れています。"
+        "en": "A curved trunk, green canopy and coconuts.",
+        "ja": "曲がった幹と緑の傘、葉陰のココナッツ。"
       },
       "cost": 36,
       "tier": 0,
@@ -329,8 +329,8 @@
       },
       "desc": {
         "zh": "一位举着小钳子的散步伙伴。安置后会自己四处溜达。",
-        "en": "A little companion with waving claws. Once settled in, it wanders around on its own.",
-        "ja": "小さなハサミを振る散歩仲間です。置くと、自分で歩き回ります。"
+        "en": "A claw-waving companion that wanders freely.",
+        "ja": "ハサミを振る、自由に歩き回る仲間。"
       },
       "cost": 45,
       "tier": 0,
@@ -349,8 +349,8 @@
       },
       "desc": {
         "zh": "只在珊瑚礁周围的水域活动，会在珊瑚礁上方来回游动；橙白条纹很醒目。",
-        "en": "Lives in the water around a coral reef and swims back and forth above the reef, with bold orange-and-white stripes.",
-        "ja": "サンゴ礁の周りの水域に住み、礁の上を行ったり来たりします。オレンジと白の縞が目立ちます。"
+        "en": "Reef fish with bold orange-white stripes.",
+        "ja": "オレンジと白の縞が目立つ礁の魚。"
       },
       "cost": 60,
       "tier": 0,
@@ -369,8 +369,8 @@
       },
       "desc": {
         "zh": "拖着黄色长背鳍的暖水鱼，会在水域里缓慢巡游，为海底添一抹亮色。",
-        "en": "A warm-water fish with a long yellow dorsal fin; it cruises slowly through the water.",
-        "ja": "黄色い長い背びれをなびかせる暖かい海の魚で、水中をゆっくり巡ります。"
+        "en": "A warm-water fish with a long yellow fin.",
+        "ja": "黄色い長い背びれの暖かい海の魚。"
       },
       "cost": 70,
       "tier": 0,
@@ -389,8 +389,8 @@
       },
       "desc": {
         "zh": "银白色的扁平鲳鱼，喜欢贴着水面成群游动。",
-        "en": "A flat silver pomfret that likes to glide just below the surface.",
-        "ja": "銀白色の平たいマナガツオで、水面すれすれを群れで泳ぐのが好きです。"
+        "en": "A flat silver fish gliding near the surface.",
+        "ja": "水面すれすれを泳ぐ銀色の平たい魚。"
       },
       "cost": 75,
       "tier": 0,
@@ -409,8 +409,8 @@
       },
       "desc": {
         "zh": "会在水底摆动触手缓慢移动，体型和配色各不相同。",
-        "en": "An octopus that drifts along the seabed, slowly waving its tentacles; individuals vary in size and colour.",
-        "ja": "海底で触手をゆらしながらゆっくり移動します。大きさや色は個体によって違います。"
+        "en": "An octopus drifting along the seabed.",
+        "ja": "海底をゆっくり漂うタコ。"
       },
       "cost": 110,
       "tier": 0,
@@ -429,8 +429,8 @@
       },
       "desc": {
         "zh": "圆滚滚的河豚，身上带着短刺，会慢慢摆着鳍在珊瑚浅海里巡游。",
-        "en": "A round little pufferfish covered in short spines, cruising through the coral shallows with slow fin beats.",
-        "ja": "短いトゲに覆われた丸いフグで、サンゴの浅瀬をゆっくりヒレを動かして泳ぎます。"
+        "en": "A round, spiny fish cruising the shallows.",
+        "ja": "短いトゲの丸いフグ。浅瀬を泳ぎます。"
       },
       "cost": 65,
       "tier": 0,
@@ -449,8 +449,8 @@
       },
       "desc": {
         "zh": "宽大的翼展像水下风筝，会缓慢扇动胸鳍滑翔，正面有两只好奇的大眼睛。",
-        "en": "A wide underwater kite that glides on slow wingbeats, with two curious big eyes at the front.",
-        "ja": "水中の凧のような大きな翼で、ゆっくり胸びれをはばたいて滑空します。正面には好奇心旺盛な大きな目が二つあります。"
+        "en": "A wide glider with two curious eyes.",
+        "ja": "大きな翼で滑空する水の凧。"
       },
       "cost": 180,
       "tier": 0,
@@ -469,8 +469,8 @@
       },
       "desc": {
         "zh": "半透明的伞状身体和细长触手，会在珊瑚浅海里缓慢漂浮、轻轻收缩。",
-        "en": "A translucent bell with long trailing tentacles, drifting and gently pulsing through the coral shallows.",
-        "ja": "半透明の傘のような体と長い触手を持ち、サンゴの浅瀬をゆっくり漂いながら脈動します。"
+        "en": "A translucent bell drifting in shallow reefs.",
+        "ja": "サンゴの浅瀬を漂う半透明の傘。"
       },
       "cost": 120,
       "tier": 0,
@@ -489,8 +489,8 @@
       },
       "desc": {
         "zh": "会在农场里散步、找地方打盹的猫。",
-        "en": "A cat that pads around the farm and finds sunny spots to nap.",
-        "ja": "農場を歩き回り、昼寝する場所を探す猫です。"
+        "en": "A cat that roams and naps in the sun.",
+        "ja": "農場を歩き、日向で眠る猫。"
       },
       "cost": 80,
       "tier": 0,
@@ -509,8 +509,8 @@
       },
       "desc": {
         "zh": "喜欢在院子附近转悠的狗。",
-        "en": "A dog that likes to potter around the yard.",
-        "ja": "庭の周りをうろうろするのが好きな犬です。"
+        "en": "A dog pottering around the yard.",
+        "ja": "庭の周りをうろうろする犬。"
       },
       "cost": 80,
       "tier": 0,
@@ -529,8 +529,8 @@
       },
       "desc": {
         "zh": "在草地上慢慢吃草的绵羊。",
-        "en": "A sheep that grazes slowly across the grass.",
-        "ja": "草の上をゆっくり食べ歩く羊です。"
+        "en": "A sheep grazing across the grass.",
+        "ja": "草をゆっくり食べ歩く羊。"
       },
       "cost": 90,
       "tier": 0,
@@ -549,8 +549,8 @@
       },
       "desc": {
         "zh": "在篱笆附近啄食的母鸡。",
-        "en": "A hen that pecks about near the fence.",
-        "ja": "柵の近くでついばんでいるめんどりです。"
+        "en": "A hen pecking near the fence.",
+        "ja": "柵の近くで啄むめんどり。"
       },
       "cost": 50,
       "tier": 0,
@@ -569,8 +569,8 @@
       },
       "desc": {
         "zh": "跟着母鸡跑的小鸡。",
-        "en": "A chick that follows the hen around.",
-        "ja": "めんどりの後を追いかけるひよこです。"
+        "en": "A chick following the hen.",
+        "ja": "めんどりについて歩くひよこ。"
       },
       "cost": 30,
       "tier": 0,
@@ -589,8 +589,8 @@
       },
       "desc": {
         "zh": "会在树梢和天空之间飞行的小鸟。",
-        "en": "A little bird that flits between the treetops and the sky.",
-        "ja": "木のてっぺんと空を行き来する小鳥です。"
+        "en": "A bird flitting between trees and sky.",
+        "ja": "木々と空を行き来する小鳥。"
       },
       "cost": 60,
       "tier": 0,
@@ -609,8 +609,8 @@
       },
       "desc": {
         "zh": "在农场角落慢慢踱步的北极熊。",
-        "en": "A polar bear that pads slowly around a quiet corner of the farm.",
-        "ja": "農場の隅をゆっくり歩き回るホッキョクグマです。"
+        "en": "A polar bear pacing a quiet corner.",
+        "ja": "農場の隅を歩くホッキョクグマ。"
       },
       "cost": 150,
       "tier": 0,
@@ -629,8 +629,8 @@
       },
       "desc": {
         "zh": "摇摇摆摆走路、偶尔停下来的企鹅。",
-        "en": "A penguin that waddles about and stops to look around.",
-        "ja": "よちよち歩き、時々立ち止まるペンギンです。"
+        "en": "A penguin that waddles and looks around.",
+        "ja": "よちよち歩きで周りを見るペンギン。"
       },
       "cost": 120,
       "tier": 0,
@@ -649,8 +649,8 @@
       },
       "desc": {
         "zh": "围着花丛和蜂箱转的蜜蜂。",
-        "en": "A bee that hums around flowers and the hive.",
-        "ja": "花畑と巣箱の周りを飛び回るミツバチです。"
+        "en": "A bee around flowers and the hive.",
+        "ja": "花と巣箱の周りを飛ぶミツバチ。"
       },
       "cost": 40,
       "tier": 0,
@@ -669,8 +669,8 @@
       },
       "desc": {
         "zh": "在池塘附近低空盘旋的蜻蜓。",
-        "en": "A dragonfly that skims low over the pond.",
-        "ja": "池の近くを低く飛び回るトンボです。"
+        "en": "A dragonfly skimming over the pond.",
+        "ja": "池の上を低く飛ぶトンボ。"
       },
       "cost": 40,
       "tier": 0,
@@ -689,10 +689,10 @@
       },
       "desc": {
         "zh": "侏罗纪的霸主，迈着沉重步子巡视农场。",
-        "en": "The Jurassic tyrant, patrolling the farm with heavy steps.",
-        "ja": "重い足取りで農場を巡回する、ジュラ紀の王者。"
+        "en": "The Jurassic tyrant patrolling the farm.",
+        "ja": "重い足取りで農場を巡回する王者。"
       },
-      "cost": 280,
+      "cost": 420,
       "tier": 0,
       "w": 0.72,
       "d": 0.72,
@@ -709,10 +709,10 @@
       },
       "desc": {
         "zh": "头戴三只角和宽大颈盾的植食恐龙。",
-        "en": "A plant-eater with three horns and a broad frill.",
-        "ja": "三本の角と幅広い襟首を持つ草食恐竜。"
+        "en": "Three horns and a broad frill.",
+        "ja": "三本の角と幅広い襟首の草食恐竜。"
       },
-      "cost": 190,
+      "cost": 290,
       "tier": 0,
       "w": 0.7,
       "d": 0.7,
@@ -729,10 +729,10 @@
       },
       "desc": {
         "zh": "伸长脖子就能吃到树冠的巨型恐龙。",
-        "en": "A giant that reaches the treetops with its long neck.",
-        "ja": "長い首で木のてっぺんの葉を食べる巨大恐竜。"
+        "en": "A giant reaching the treetops.",
+        "ja": "長い首で樹冠に届く巨大恐竜。"
       },
-      "cost": 340,
+      "cost": 510,
       "tier": 0,
       "w": 0.85,
       "d": 0.85,
@@ -749,10 +749,10 @@
       },
       "desc": {
         "zh": "背着两排骨板，尾尖带四根长刺。",
-        "en": "Two rows of back plates and four spikes on its tail.",
-        "ja": "背中に二列の骨板、尻尾に四本の棘を持つ。"
+        "en": "Two rows of back plates, four tail spikes.",
+        "ja": "二列の背骨板と四本の尾の棘。"
       },
-      "cost": 210,
+      "cost": 320,
       "tier": 0,
       "w": 0.7,
       "d": 0.7,
@@ -769,10 +769,10 @@
       },
       "desc": {
         "zh": "敏捷的小型猎手，后肢藏着镰刀爪。",
-        "en": "A nimble little hunter with sickle claws on its feet.",
-        "ja": "足に鎌のような爪を持つ、素早い小型の捕食者。"
+        "en": "A nimble hunter with sickle claws.",
+        "ja": "鎌爪を持つ素早い小型の捕食者。"
       },
-      "cost": 130,
+      "cost": 200,
       "tier": 0,
       "w": 0.45,
       "d": 0.45,
@@ -789,10 +789,10 @@
       },
       "desc": {
         "zh": "身披骨甲，尾巴末端是沉重的骨锤。",
-        "en": "Armoured hide and a heavy bone club at the tail.",
-        "ja": "全身を骨の装甲で覆い、尻尾の先に骨の槌を持つ。"
+        "en": "Armoured hide and a bone club tail.",
+        "ja": "骨の装甲と、槌状の尻尾。"
       },
-      "cost": 230,
+      "cost": 350,
       "tier": 0,
       "w": 0.68,
       "d": 0.68,
@@ -809,10 +809,10 @@
       },
       "desc": {
         "zh": "头顶伸出一根向后弯的长管状头冠。",
-        "en": "A long, backward-curving tube crest on its head.",
-        "ja": "頭から後ろへ伸びる長い管状のトサカを持つ。"
+        "en": "A long, backward-curving head crest.",
+        "ja": "後ろへ反る長い管状のトサカ。"
       },
-      "cost": 160,
+      "cost": 240,
       "tier": 0,
       "w": 0.6,
       "d": 0.6,
@@ -829,10 +829,10 @@
       },
       "desc": {
         "zh": "张开双翼在农场上空盘旋的史前飞行者。",
-        "en": "A prehistoric flyer circling above the farm.",
-        "ja": "農場の上空を舞う、太古の翼を持つ飛行生物。"
+        "en": "A prehistoric flyer above the farm.",
+        "ja": "農場の上を舞う太古の飛行生物。"
       },
-      "cost": 170,
+      "cost": 260,
       "tier": 0,
       "w": 0.45,
       "d": 0.45,
@@ -849,8 +849,8 @@
       },
       "desc": {
         "zh": "农场边上的风车，纯装饰，不产生收益。",
-        "en": "A decorative windmill for the edge of the farm.",
-        "ja": "農場の端に置く飾りの風車です。"
+        "en": "Decorative windmill; no income.",
+        "ja": "飾りの風車。収入はありません。"
       },
       "cost": 0,
       "tier": 0,
@@ -869,8 +869,8 @@
       },
       "desc": {
         "zh": "农场里的菜摊，摆着当季蔬果，纯装饰。",
-        "en": "A little produce stall with seasonal vegetables; decoration only.",
-        "ja": "季節の野菜を並べた屋台です。飾りだけです。"
+        "en": "Seasonal produce stall; decor only.",
+        "ja": "季節の野菜を並べた屋台（飾り）。"
       },
       "cost": 0,
       "tier": 0,
@@ -889,8 +889,8 @@
       },
       "desc": {
         "zh": "农场里的水井，能取水，也能拆掉换位置。",
-        "en": "The farm well; you can move or remove it.",
-        "ja": "農場の井戸です。移動も取り除きもできます。"
+        "en": "The farm well; move or remove it.",
+        "ja": "農場の井戸。移動や撤去ができます。"
       },
       "cost": 0,
       "tier": 0,
@@ -909,8 +909,8 @@
       },
       "desc": {
         "zh": "一簇四季小花，装点田间空地。",
-        "en": "A cluster of flowers all year round to brighten up open field space.",
-        "ja": "四季を通じて咲く小花の束で、空き畑を彩ります。"
+        "en": "Year-round flowers for open field space.",
+        "ja": "空き地を彩る、四季咲きの小花。"
       },
       "cost": 10,
       "tier": 0,
@@ -929,8 +929,8 @@
       },
       "desc": {
         "zh": "划分庭院与菜田，记得留下通行缺口。",
-        "en": "Divides the yard from the plots — remember to leave a gap to walk through.",
-        "ja": "庭と畑を区切ります。通り抜けられる隙間を残しましょう。"
+        "en": "Divides yard and plots — leave a walkway.",
+        "ja": "庭と畑を区切ります。通路を残しましょう。"
       },
       "cost": 8,
       "tier": 0,
@@ -949,8 +949,8 @@
       },
       "desc": {
         "zh": "按住拖动连续铺设，相邻的栅篱自动接上；把下一格铺到拐过去的位置，转角就长成 L 形拐角，拐角只占一格，拆掉这一格就拆掉了这个弯。",
-        "en": "Drag to lay a continuous run; neighbouring sections join automatically. To turn a corner, lay the next section on the square you want to turn into - the bend forms an L in a single square, and removing that square removes the bend.",
-        "ja": "ドラッグして連続に敷きます。隣り合う柵は自動でつながります。曲げたい時は次を曲がりたいマスに敷くと、曲がりが 1 マスで L 字になります。そのマスを壊せば曲がりも消えます。"
+        "en": "Drag to lay a run; adjacent fences join. Step sideways one tile to turn.",
+        "ja": "ドラッグで連続に敷くと隣と接続。1 マスずらして曲がります。"
       },
       "cost": 8,
       "tier": 0,
@@ -1009,8 +1009,8 @@
       },
       "desc": {
         "zh": "圆润的河滩石，占地 1 格，相邻摆放会自动连成一片。",
-        "en": "Smooth river stones. Takes 1 tile, and neighbours join into one patch.",
-        "ja": "丸い川原石で、1 マス占有します。隣り合うと一続きになります。"
+        "en": "1-tile river stones; adjacent ones merge.",
+        "ja": "1 マスの川原石。隣り合うと一続きになります。"
       },
       "cost": 6,
       "tier": 0,
@@ -1049,8 +1049,8 @@
       },
       "desc": {
         "zh": "一棵 8×8、全场最高的圣诞树，层层树冠上挂着会闪的彩灯，树下围着礼物。点击它，可以在树上留下永久保留的留言。",
-        "en": "The tallest object on the farm: an 8×8 Christmas tree with twinkling lights across its layered branches and gifts around the base. Tap it to leave a message that stays forever.",
-        "ja": "農場で最も高い 8×8 のクリスマスツリーです。何層にも重なった枝にきらめく電灯が飾られ、足元には贈り物が並びます。タップすると、残り続けるメッセージをツリーに掛けられます。"
+        "en": "An 8×8 tree with twinkling lights and gifts. Tap to leave a message.",
+        "ja": "電灯と贈り物に彩られた 8×8 のツリー。タップでメッセージを掛けられます。"
       },
       "cost": 888,
       "tier": 0,
@@ -1069,8 +1069,8 @@
       },
       "desc": {
         "zh": "由鹿角珊瑚、海扇、管状海绵、脑珊瑚和海葵组成的一片珊瑚群，刚种下时只是一小丛，会慢慢长成 4×4 的珊瑚礁；每一群的颜色和珊瑚构成都不太一样，水里和岸上都能种。附近树木、水面、装饰和菜田越多，环境越好，金币产出越高。",
-        "en": "A living reef cluster of staghorn coral, sea fans, tube sponges, brain coral and anemones. It starts as a small patch and grows into a 4×4 coral grove; each cluster gets its own colours and mix of corals. It can grow in water or on land. More nearby trees, water, decor and crops raise the environment and its coin yield.",
-        "ja": "ミドリイシ、ウミウチワ、管状スポンジ、脳サンゴ、イソギンチャクからなるサンゴ群です。植えたばかりは小さな塊ですが、やがて 4×4 のサンゴ礁に育ちます。群れごとに色やサンゴの構成が少しずつ違い、水中でも岸上でも植えられます。近くの木、水面、飾り、畑が多いほど環境が良くなり、ゴールドの生産量が上がります。"
+        "en": "Grows into a 4×4 reef; better surroundings mean more coins.",
+        "ja": "やがて 4×4 の礁に育ちます。周囲が整うほど産出が増えます。"
       },
       "cost": 1288,
       "tier": 0,
@@ -1089,8 +1089,8 @@
       },
       "desc": {
         "zh": "架在水面上的通行木桥，让伙伴跨越河流与池塘。",
-        "en": "A wooden bridge over water so helpers can cross rivers and ponds.",
-        "ja": "水面上にかける木橋で、仲間が川や池を渡れます。"
+        "en": "A wooden bridge so helpers can cross water.",
+        "ja": "仲間が川や池を渡るための木橋。"
       },
       "cost": 25,
       "tier": 0,
@@ -1109,8 +1109,8 @@
       },
       "desc": {
         "zh": "一格铺一条；相邻的轨道自动接成直轨、弯道、三通或十字。想拐弯就把下一格铺到拐过去的位置，弯道只占一格，拆掉这一格就拆掉了这个弯。",
-        "en": "One rail per square; neighbouring rails join straight or bend automatically. To turn, lay the next rail on the square you want to turn into. A bend takes one square, and removing that square removes the bend.",
-        "ja": "1 マスに 1 本のレール。隣り合うレールは自動で直線、曲がり、分岐、十字に接続します。曲げたい時は次を曲がりたいマスに敷きます。曲がりも 1 マスだけで、そのマスを壊せば曲がりも消えます。"
+        "en": "One rail per tile; neighbours join automatically. Lay the next rail on the turn tile.",
+        "ja": "1 マスに 1 本。隣と自動接続。曲げたい時は次のマスをずらして敷きます。"
       },
       "cost": 8,
       "tier": 0,
@@ -1129,8 +1129,8 @@
       },
       "desc": {
         "zh": "小火车是交通设施：轨道接成闭环才会出发。每列车载客 6 人，每 8 秒结算一次交通收成；闭环每多跨一个已开拓区域，收成再 +50%。同一条闭环上的多列火车会自动合并成更长的编队，载客和收成叠加；没成环的火车停在原地，不产生收入。",
-        "en": "Trains are a transport business: they only depart on a closed loop. Each train seats 6 passengers and settles transport income every 8 seconds; each extra owned region on the loop adds +50% income. Trains on the same loop merge into a longer consist, stacking seats and earnings. A train that is not on a closed loop stays parked and earns nothing.",
-        "ja": "列車は交通事業です。閉じた環状線でだけ出発します。1 編成は乗客 6 人で、8 秒ごとに交通収入を決済します。環が跨ぐ開拓済み地域が 1 つ増えるごとに収入が 50% 増えます。同じ環の列車は自動で長い編成に統合され、乗客数と収入が合算されます。環になっていない列車は停まったままで収入はありません。"
+        "en": "Trains run on closed loops: 6 seats, +50% income per extra region, settled every 8 s. Trains on one loop merge; open tracks earn nothing.",
+        "ja": "列車は閉じた環でだけ走ります。乗客 6 人、8 秒ごと決済、地区が増えるごとに収入 +50%。同じ環の列車は統合されます。"
       },
       "cost": 220,
       "tier": 1,
@@ -1138,6 +1138,186 @@
       "d": 0.5,
       "nameKey": "planning.062",
       "descKey": "planning.065"
+    },
+    {
+      "key": "trexEgg",
+      "category": "pets",
+      "name": {
+        "zh": "霸王龙蛋",
+        "en": "T. rex egg",
+        "ja": "ティラノサウルスの卵"
+      },
+      "desc": {
+        "zh": "恐龙蛋必须由科学家送进孵化器才能孵化；孵化器会自动完成清洁、保温、保湿，约 180 秒后孵化完成，再由科学家搬到空地破壳。每孵化一只奖励 60 金币并计入累计收入；幼体还会慢慢长大，成年后拆除返还更多金币。",
+        "en": "Scientists carry it to an incubator. Hatch: 60 coins in ~180 s.",
+        "ja": "科学者が孵化器へ運びます。約 180 秒で孵化、報酬 60 コイン。"
+      },
+      "cost": 250,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dinoEggName",
+      "descKey": "planning.dinoEggDescription"
+    },
+    {
+      "key": "triceratopsEgg",
+      "category": "pets",
+      "name": {
+        "zh": "三角龙蛋",
+        "en": "Triceratops egg",
+        "ja": "トリケラトプスの卵"
+      },
+      "desc": {
+        "zh": "恐龙蛋必须由科学家送进孵化器才能孵化；孵化器会自动完成清洁、保温、保湿，约 180 秒后孵化完成，再由科学家搬到空地破壳。每孵化一只奖励 60 金币并计入累计收入；幼体还会慢慢长大，成年后拆除返还更多金币。",
+        "en": "Scientists carry it to an incubator. Hatch: 60 coins in ~180 s.",
+        "ja": "科学者が孵化器へ運びます。約 180 秒で孵化、報酬 60 コイン。"
+      },
+      "cost": 170,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dinoEggName",
+      "descKey": "planning.dinoEggDescription"
+    },
+    {
+      "key": "brachiosaurusEgg",
+      "category": "pets",
+      "name": {
+        "zh": "腕龙蛋",
+        "en": "Brachiosaurus egg",
+        "ja": "ブラキオサウルスの卵"
+      },
+      "desc": {
+        "zh": "恐龙蛋必须由科学家送进孵化器才能孵化；孵化器会自动完成清洁、保温、保湿，约 180 秒后孵化完成，再由科学家搬到空地破壳。每孵化一只奖励 60 金币并计入累计收入；幼体还会慢慢长大，成年后拆除返还更多金币。",
+        "en": "Scientists carry it to an incubator. Hatch: 60 coins in ~180 s.",
+        "ja": "科学者が孵化器へ運びます。約 180 秒で孵化、報酬 60 コイン。"
+      },
+      "cost": 310,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dinoEggName",
+      "descKey": "planning.dinoEggDescription"
+    },
+    {
+      "key": "stegosaurusEgg",
+      "category": "pets",
+      "name": {
+        "zh": "剑龙蛋",
+        "en": "Stegosaurus egg",
+        "ja": "ステゴサウルスの卵"
+      },
+      "desc": {
+        "zh": "恐龙蛋必须由科学家送进孵化器才能孵化；孵化器会自动完成清洁、保温、保湿，约 180 秒后孵化完成，再由科学家搬到空地破壳。每孵化一只奖励 60 金币并计入累计收入；幼体还会慢慢长大，成年后拆除返还更多金币。",
+        "en": "Scientists carry it to an incubator. Hatch: 60 coins in ~180 s.",
+        "ja": "科学者が孵化器へ運びます。約 180 秒で孵化、報酬 60 コイン。"
+      },
+      "cost": 190,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dinoEggName",
+      "descKey": "planning.dinoEggDescription"
+    },
+    {
+      "key": "velociraptorEgg",
+      "category": "pets",
+      "name": {
+        "zh": "迅猛龙蛋",
+        "en": "Velociraptor egg",
+        "ja": "ヴェロキラプトルの卵"
+      },
+      "desc": {
+        "zh": "恐龙蛋必须由科学家送进孵化器才能孵化；孵化器会自动完成清洁、保温、保湿，约 180 秒后孵化完成，再由科学家搬到空地破壳。每孵化一只奖励 60 金币并计入累计收入；幼体还会慢慢长大，成年后拆除返还更多金币。",
+        "en": "Scientists carry it to an incubator. Hatch: 60 coins in ~180 s.",
+        "ja": "科学者が孵化器へ運びます。約 180 秒で孵化、報酬 60 コイン。"
+      },
+      "cost": 120,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dinoEggName",
+      "descKey": "planning.dinoEggDescription"
+    },
+    {
+      "key": "ankylosaurusEgg",
+      "category": "pets",
+      "name": {
+        "zh": "甲龙蛋",
+        "en": "Ankylosaurus egg",
+        "ja": "アンキロサウルスの卵"
+      },
+      "desc": {
+        "zh": "恐龙蛋必须由科学家送进孵化器才能孵化；孵化器会自动完成清洁、保温、保湿，约 180 秒后孵化完成，再由科学家搬到空地破壳。每孵化一只奖励 60 金币并计入累计收入；幼体还会慢慢长大，成年后拆除返还更多金币。",
+        "en": "Scientists carry it to an incubator. Hatch: 60 coins in ~180 s.",
+        "ja": "科学者が孵化器へ運びます。約 180 秒で孵化、報酬 60 コイン。"
+      },
+      "cost": 210,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dinoEggName",
+      "descKey": "planning.dinoEggDescription"
+    },
+    {
+      "key": "parasaurolophusEgg",
+      "category": "pets",
+      "name": {
+        "zh": "副栉龙蛋",
+        "en": "Parasaurolophus egg",
+        "ja": "パラサウロロフスの卵"
+      },
+      "desc": {
+        "zh": "恐龙蛋必须由科学家送进孵化器才能孵化；孵化器会自动完成清洁、保温、保湿，约 180 秒后孵化完成，再由科学家搬到空地破壳。每孵化一只奖励 60 金币并计入累计收入；幼体还会慢慢长大，成年后拆除返还更多金币。",
+        "en": "Scientists carry it to an incubator. Hatch: 60 coins in ~180 s.",
+        "ja": "科学者が孵化器へ運びます。約 180 秒で孵化、報酬 60 コイン。"
+      },
+      "cost": 140,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dinoEggName",
+      "descKey": "planning.dinoEggDescription"
+    },
+    {
+      "key": "pteranodonEgg",
+      "category": "pets",
+      "name": {
+        "zh": "翼龙蛋",
+        "en": "Pteranodon egg",
+        "ja": "プテラノドンの卵"
+      },
+      "desc": {
+        "zh": "恐龙蛋必须由科学家送进孵化器才能孵化；孵化器会自动完成清洁、保温、保湿，约 180 秒后孵化完成，再由科学家搬到空地破壳。每孵化一只奖励 60 金币并计入累计收入；幼体还会慢慢长大，成年后拆除返还更多金币。",
+        "en": "Scientists carry it to an incubator. Hatch: 60 coins in ~180 s.",
+        "ja": "科学者が孵化器へ運びます。約 180 秒で孵化、報酬 60 コイン。"
+      },
+      "cost": 160,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.dinoEggName",
+      "descKey": "planning.dinoEggDescription"
+    },
+    {
+      "key": "eggshell",
+      "category": "decor",
+      "name": {
+        "zh": "恐龙蛋壳",
+        "en": "Dinosaur eggshell",
+        "ja": "恐竜の卵の殻"
+      },
+      "desc": {
+        "zh": "孵化后留在草地上的蛋壳碎屑，可以清洁回收。",
+        "en": "Leftover shell after hatching; clean it up.",
+        "ja": "孵化後に残った殻。掃除して回収できます。"
+      },
+      "cost": 0,
+      "tier": 0,
+      "w": 0.45,
+      "d": 0.45,
+      "nameKey": "planning.eggshellName",
+      "descKey": "planning.eggshellDescription"
     },
     {
       "key": "sprinkler",
@@ -1149,8 +1329,8 @@
       },
       "desc": {
         "zh": "覆盖本区农田，持续自动补水，不消耗手持水壶储水。",
-        "en": "Covers this zone's fields and keeps them watered, without drawing on the watering can's stored water.",
-        "ja": "この地区の畑を覆い、じょうろの貯水を使わずに自動で水を補給し続けます。"
+        "en": "Waters this zone's fields without using the watering can.",
+        "ja": "じょうろを使わず、この地区の畑へ自動給水します。"
       },
       "cost": 180,
       "tier": 1,
@@ -1185,8 +1365,8 @@
       },
       "desc": {
         "zh": "部署一辆自动收割机，每 8 秒收获本区一块成熟作物，存入菜篮。",
-        "en": "Deploys an auto harvester that reaps one ripe crop in this zone every 8 s and stores it in the basket.",
-        "ja": "自動収穫機を 1 台配置します。8 秒ごとにこの地区の熟した作物を 1 つ収穫し、籠に収めます。"
+        "en": "Auto harvester: reaps 1 ripe crop per 8 s in this zone.",
+        "ja": "自動収穫機：8 秒ごとにこの地区の熟した作物を 1 つ収穫。"
       },
       "cost": 480,
       "tier": 2,
@@ -1203,8 +1383,8 @@
       },
       "desc": {
         "zh": "全场收割机每 4 秒作业；配备收割机的区域每 8 秒自动开垦或补种一块田，按作物分布轮换已解锁的种子，费用按作物计算。",
-        "en": "All harvesters work every 4 s; zones with a harvester automatically till or replant one plot every 8 s, rotating unlocked crops to balance the fields. Seed costs depend on the crop.",
-        "ja": "全ての収穫機が 4 秒ごとに作業します。収穫機のある地区では 8 秒ごとに畑を 1 枚耕すか種をまき、解放済みの作物を交互に選んで畑を均等に保ちます。種代は作物ごとに異なります。"
+        "en": "Harvesters work every 4 s; zones with one till or replant a plot every 8 s, rotating unlocked crops. Seed cost varies.",
+        "ja": "収穫機は 4 秒ごとに作業。設置地区は 8 秒ごとに 1 枚を耕すか補植し、作物を輪作します。"
       },
       "cost": 320,
       "tier": 2,
@@ -1221,8 +1401,8 @@
       },
       "desc": {
         "zh": "每 8 秒自动出售全场菜篮；蔬菜售价额外 +20%，同类加成不叠加。",
-        "en": "Sells every basket on the farm automatically every 8 s; vegetables sell for an extra +20%. Bonuses of the same type do not stack.",
-        "ja": "8 秒ごとに農場全ての籠を自動販売。野菜の売値がさらに 20% 上昇。同種のボーナスは重複しません。"
+        "en": "Auto-sells every basket every 8 s; vegetable prices +20%. Same-type bonuses do not stack.",
+        "ja": "8 秒ごとに全籠を自動販売、野菜の売値 +20%。同種効果は重複しません。"
       },
       "cost": 650,
       "tier": 3,
@@ -1239,8 +1419,8 @@
       },
       "desc": {
         "zh": "提供 6 个床位，支持最多 16 位伙伴分区协作。",
-        "en": "Provides 6 beds and supports up to 16 helpers working across zones.",
-        "ja": "ベッドが 6 床あり、最大 16 人の仲間が地区を分担して働けます。"
+        "en": "Adds 6 beds; up to 16 helpers across zones.",
+        "ja": "ベッド +6、最大 16 人の仲間が地区で協力。"
       },
       "cost": 360,
       "tier": 3,
@@ -1257,13 +1437,49 @@
       },
       "desc": {
         "zh": "全场作物生长速度再提高 25%，同类加成不叠加。",
-        "en": "All crops farm-wide grow another 25% faster. Bonuses of the same type do not stack.",
-        "ja": "農場全体の作物の生育がさらに 25% 速くなります。同種のボーナスは重複しません。"
+        "en": "Farm-wide crop growth +25%. Same-type bonuses do not stack.",
+        "ja": "農場全体の生育速度 +25%。同種効果は重複しません。"
       },
       "cost": 1000,
       "tier": 4,
       "nameKey": "evolution.033",
       "descKey": "evolution.032"
+    },
+    {
+      "key": "dinoResearch",
+      "category": "buildings",
+      "name": {
+        "zh": "恐龙研究院",
+        "en": "Dinosaur Research Institute",
+        "ja": "恐竜研究所"
+      },
+      "desc": {
+        "zh": "可以招募最多 4 名科学家。科学家不占普通伙伴床位，只负责搬运恐龙蛋、送进孵化器并搬到空地破壳。",
+        "en": "Up to 4 scientists. They use no helper beds and only handle dinosaur eggs.",
+        "ja": "科学者は最大 4 人。通常ベッドを使わず、恐竜の卵のみを扱います。"
+      },
+      "cost": 900,
+      "tier": 3,
+      "nameKey": "evolution.056",
+      "descKey": "evolution.057"
+    },
+    {
+      "key": "incubator",
+      "category": "buildings",
+      "name": {
+        "zh": "恐龙孵化器",
+        "en": "Dinosaur Incubator",
+        "ja": "恐竜孵化器"
+      },
+      "desc": {
+        "zh": "初始可同时孵化 3 枚恐龙蛋，升级后可容纳 6 枚。孵化器会自动清洁、保温、保湿；孵化完成后由科学家搬到空地破壳。",
+        "en": "Holds 3 eggs, upgradable to 6. Auto-cleans, warms and moistens; scientists move hatched eggs out.",
+        "ja": "卵を 3 個収容、アップグレードで 6 個。自動で掃除・保温・保湿し、科学者が孵化後に運びます。"
+      },
+      "cost": 500,
+      "tier": 3,
+      "nameKey": "evolution.058",
+      "descKey": "evolution.059"
     },
     {
       "key": "headquarters",
@@ -1275,8 +1491,8 @@
       },
       "desc": {
         "zh": "全场售价再提高 30%；解锁集团地标与完整的自动化生产链，同类加成不叠加。",
-        "en": "Sale prices farm-wide +30%; unlocks the group landmark and a fully automated production chain. Bonuses of the same type do not stack.",
-        "ja": "農場全体の売値がさらに 30% 上昇。グループのランドマークと完全な自動生産ラインが解放されます。同種のボーナスは重複しません。"
+        "en": "Farm-wide sale prices +30%; unlocks the group landmark and full automation. Same-type bonuses do not stack.",
+        "ja": "農場全体の売値 +30%、グループのランドマークと完全自動化を解放。同種効果は重複しません。"
       },
       "cost": 1400,
       "tier": 4,
@@ -1293,8 +1509,8 @@
       },
       "desc": {
         "zh": "固定建在本区北岸，配备一艘渔船。伙伴可乘船下水捕鱼，每航次最多带回 2 份鱼肉，返航后入库。",
-        "en": "Built on the north shore of this zone and comes with one fishing boat. Helpers can sail out to fish, bringing back up to 2 servings of fish per trip, stored on return.",
-        "ja": "この地区の北岸に固定で建ち、漁船が 1 艘付属します。仲間は船で漁に出られ、1 航海につき最大 2 品の魚肉を持ち帰り、帰港後に倉庫へ入ります。"
+        "en": "Fixed on the north shore with one boat; up to 2 fish per trip, stored on return.",
+        "ja": "北岸に固定、漁船 1 艘付き。1 航次最大 2 品を持ち帰ります。"
       },
       "cost": 180,
       "tier": "fishery",
@@ -1311,8 +1527,8 @@
       },
       "desc": {
         "zh": "出售全场鱼肉，基础售价每份 18 G，享受仓库与全场销售加成。",
-        "en": "Sells all fish on the farm at a base price of 18 G per serving, plus Warehouse and farm-wide sales bonuses.",
-        "ja": "農場の魚肉をすべて売ります。基本価格は 1 品 18 G で、倉庫と農場全体の販売ボーナスが適用されます。"
+        "en": "Sells all fish: 18 G base each, plus Warehouse and farm bonuses.",
+        "ja": "魚肉を一括販売。基本 1 品 18 G＋倉庫・農場ボーナス。"
       },
       "cost": 140,
       "tier": "fishery",

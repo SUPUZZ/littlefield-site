@@ -56,6 +56,20 @@ const reverse = (text) => {
   return null;
 };
 for (const [key, def] of Object.entries(P.EXTRAS)) {
+  // 恐龙蛋的名称与描述由模板拼出（"{0}蛋" / "{0} egg" / "{0}の卵"），
+  // 不能按中文全文反查词条，否则英文/日文页面会回退成中文。
+  if (P.isDinoEgg(key)) {
+    const species = P.DINO_EGGS[key], names = {}, descs = {};
+    for (const [c, code] of Object.entries(codes)) {
+      const bundle = bundles[code] || zhBundle;
+      const base = bundle['planning.' + species] ?? zhBundle['planning.' + species];
+      names[c] = (bundle['planning.dinoEggName'] ?? zhBundle['planning.dinoEggName']).replace('{0}', base);
+      descs[c] = (bundle['planning.dinoEggDescription'] ?? zhBundle['planning.dinoEggDescription'])
+        .replace('{0}', P.DINO_HATCH_REWARD).replace('{1}', P.DINO_HATCH_SECONDS);
+    }
+    add(key, def.category, names, descs, def.cost, { tier: def.tier, w: def.w, d: def.d, nameKey: 'planning.dinoEggName', descKey: 'planning.dinoEggDescription' });
+    continue;
+  }
   const nk = reverse(def.name);
   const dk = reverse(def.description);
   const names = nk ? map(nk) : { zh: def.name, en: def.name, ja: def.name };
